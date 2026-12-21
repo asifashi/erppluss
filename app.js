@@ -39,7 +39,7 @@ const AR = {
   demo: 'احجز عرضًا تجريبيًا', pill: 'الفوترة الإلكترونية لزاتكا (المرحلة الثانية) مدمجة',
   h1: 'المبيعات والمخزون والحسابات والرواتب في مكان واحد',
   lead: 'نظام أعمال صُمم للمتاجر والتجار وشركات الخدمات في السعودية: نقاط البيع، فواتير تُرسل إلى زاتكا، المخزون، إقرارات ضريبة القيمة المضافة والرواتب، بالعربية والإنجليزية، على الجوال والتابلت والكمبيوتر.',
-  see_prices: 'الباقات والأسعار', from_p: 'تبدأ من 99 ريالًا شهريًا', from_s: '+ الضريبة · تشمل 5 مستخدمين و5 جيجابايت',
+  see_prices: 'الباقات والأسعار', from_p: 'تبدأ من 150 ريالًا شهريًا', from_s: '+ الضريبة · تشمل 5 مستخدمين و5 جيجابايت',
   m_store: 'تجارة الواحة', m_kind: 'متجر عام', m_home: 'الرئيسية', m_sales: 'المبيعات', m_buy: 'المشتريات', m_stock: 'المخزون', m_money: 'الأموال',
   m_reports: 'التقارير', m_settings: 'الإعدادات', m_open: 'فتح نقطة البيع', m_title: 'نظرة عامة على الأعمال', m_live: 'مباشر',
   m_k1: 'مبيعات اليوم', m_k1s: 'فاتورة', m_k2: 'المقبوضات اليوم', m_k3: 'ديسمبر حتى الآن', m_k4: 'مستحقات على العملاء', m_k4s: '4 عملاء',
@@ -111,8 +111,8 @@ const FAQ = [
    'أين تُحفظ بياناتي؟', 'على خوادم في جدة بالمملكة العربية السعودية، مع نسخة احتياطية كل ليلة. ولكل منشأة قاعدة بيانات مستقلة.'],
   ['Can I use it on my phone?', 'Yes. It runs in the browser on phone, tablet and PC, and you can add it to your home screen like an app. The live sales screen is made for the phone.',
    'هل يمكنني استخدامه على الجوال؟', 'نعم. يعمل في المتصفح على الجوال والتابلت والكمبيوتر، ويمكنك إضافته إلى الشاشة الرئيسية مثل التطبيق. وشاشة المبيعات المباشرة مصممة للجوال.'],
-  ['How many users, branches and warehouses?', 'Basic includes 5 users and 5 GB of space. Branches and warehouses have no limit. An extra user is 15 SAR a month and an extra 5 GB is 10 SAR a month.',
-   'كم عدد المستخدمين والفروع والمستودعات؟', 'الباقة الأساسية تشمل 5 مستخدمين و5 جيجابايت. الفروع والمستودعات بلا حد. المستخدم الإضافي 15 ريالًا شهريًا، و5 جيجابايت إضافية بـ10 ريالات شهريًا.'],
+  ['How many users, branches and warehouses?', 'Basic includes 5 users and 5 GB of space. Branches and warehouses have no limit. An extra user is 25 SAR a month and an extra 5 GB is 15 SAR a month.',
+   'كم عدد المستخدمين والفروع والمستودعات؟', 'الباقة الأساسية تشمل 5 مستخدمين و5 جيجابايت. الفروع والمستودعات بلا حد. المستخدم الإضافي 25 ريالًا شهريًا، و5 جيجابايت إضافية بـ15 ريالًا شهريًا.'],
   ['Can you move my data from my current system?', 'Yes. You can import items, customers and suppliers from Excel yourself, or we do the full setup and data import for you, opening balances included, for 499 SAR once.',
    'هل تنقلون بياناتي من نظامي الحالي؟', 'نعم. يمكنك استيراد الأصناف والعملاء والموردين من Excel بنفسك، أو نقوم نحن بالإعداد الكامل واستيراد البيانات مع الأرصدة الافتتاحية مقابل 499 ريالًا لمرة واحدة.'],
   ['Can I pay yearly?', 'Yes. A yearly plan costs the same as 10 months, so you get 2 months free.',
@@ -121,13 +121,13 @@ const FAQ = [
    'هل يمكنني إضافة المزيد لاحقًا؟', 'نعم. أضف أي إضافة من داخل النظام عندما تحتاجها، وتدفع فقط عن المدة المتبقية من فترتك الحالية.']
 ];
 const INT_GROUPS = [
-  [['payments'], 'Payments and Card Terminals', 'المدفوعات وأجهزة الشبكة', 'i-wallet'],
+  [['payments'], 'Payments', 'المدفوعات', 'i-wallet'],
   [['channels'], 'Online Stores and Marketplaces', 'المتاجر الإلكترونية والأسواق', 'i-cart'],
   [['delivery'], 'Shipping and Messages', 'الشحن والرسائل', 'i-send'],
   [['people', 'saudi'], 'Attendance and National Address', 'الحضور والعنوان الوطني', 'i-users']
 ];
 const BUILD = [
-  [['pos', 'terminal', 'tabby', 'tamara'], 'Counters and Payments', 'نقاط البيع والمدفوعات'],
+  [['pos', 'tabby', 'tamara'], 'Counters and Payments', 'نقاط البيع والمدفوعات'],
   [['sales', 'buying', 'stock', 'acct', 'assets', 'crm', 'projects', 'mfg', 'subcon', 'quality', 'support', 'maint', 'company', 'assistant'], 'Modules', 'الوحدات'],
   [['hr', 'whatsapp'], 'People and Messages', 'الموظفون والرسائل'],
   [['users', 'storage'], 'More Users and Space', 'مستخدمون ومساحة إضافية']
