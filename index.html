@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>erppluss business system</title>
+<meta name="description" content="Point of sale, ZATCA Phase 2 invoices, stock, accounts, VAT and payroll for Saudi businesses, in Arabic and English. From 99 SAR a month.">
+<meta name="theme-color" content="#12070E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23702947'/%3E%3Crect x='9' y='9' width='10' height='10' rx='3' fill='%23fff'/%3E%3Crect x='21' y='9' width='10' height='10' rx='3' fill='%23E3B35C'/%3E%3Crect x='9' y='21' width='10' height='10' rx='3' fill='%23fff'/%3E%3Crect x='21' y='21' width='10' height='10' rx='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#702947"/><rect x="9" y="9" width="10" height="10" rx="3" fill="#fff"/><rect x="21" y="9" width="10" height="10" rx="3" fill="#E3B35C"/><rect x="9" y="21" width="10" height="10" rx="3" fill="#fff"/><rect x="21" y="21" width="10" height="10" rx="3" fill="#fff"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></symbol>
+  <symbol id="i-arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></g></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pos" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></g></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6"/></g></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></g></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></g></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14.5h2"/></g></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></g></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></g></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></g></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lang" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h9M7.5 3v2M5 5c.6 3 2.6 5.6 5.5 7M10 5c-.6 3.4-3 6.4-6.5 8"/><path d="M12.5 21l4-10 4 10M14 17.5h5"/></g></symbol>
+  <symbol id="i-device" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M5 18h8"/><rect x="17" y="8" width="5" height="12" rx="1.2"/></g></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></g></symbol>
+</svg>
+
+<header class="top" id="top">
+  <div class="bar">
+    <a class="logo" href="#" aria-label="erppluss home"><svg class="mk" aria-hidden="true"><use href="#mark"/></svg><b data-t="brand">erppluss</b></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#features" data-t="n_features">Features</a>
+      <a href="#business" data-t="n_business">Businesses</a>
+      <a href="#zatca" data-t="n_zatca">ZATCA</a>
+      <a href="#pricing" data-t="n_pricing">Pricing</a>
+      <a href="#faq" data-t="n_faq">Questions</a>
+    </nav>
+    <div class="acts">
+      <button class="chip" id="lang" type="button"><svg aria-hidden="true"><use href="#i-globe"/></svg><span data-t="lang">العربية</span></button>
+      <a class="btn sm gold" data-wa href="https://wa.me/966510381069"><span data-t="demo">Book a Demo</span></a>
+      <button class="chip ic" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+    <i class="prog" aria-hidden="true"></i>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="gridbg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hx">
+      <p class="pill"><i></i><span data-t="pill">ZATCA Phase 2 E-Invoicing Built In</span></p>
+      <h1 data-t="h1">Sales, Stock, Accounts and Payroll in One Place</h1>
+      <p class="lead" data-t="lead">A business system made for Saudi shops, traders and service companies: point of sale, invoices sent to ZATCA, stock, VAT returns and payroll, in Arabic and English, on phone, tablet and PC.</p>
+      <div class="ctas">
+        <a class="btn gold lg" data-wa href="https://wa.me/966510381069"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-t="demo">Book a Demo</span></a>
+        <a class="btn glass lg" href="#pricing"><span data-t="see_prices">See Plans and Prices</span><svg class="fl" aria-hidden="true"><use href="#i-arr"/></svg></a>
+      </div>
+      <p class="from"><b data-t="from_p">From 99 SAR a Month</b> <span data-t="from_s">+ VAT · 5 users and 5 GB included</span></p>
+      <ul class="trust">
+        <li><svg aria-hidden="true"><use href="#i-db"/></svg><span data-t="tr1">Data Kept in Jeddah</span></li>
+        <li><svg aria-hidden="true"><use href="#i-moon"/></svg><span data-t="tr2">Backup Every Night</span></li>
+        <li><svg aria-hidden="true"><use href="#i-lang"/></svg><span data-t="tr3">Arabic and English</span></li>
+        <li><svg aria-hidden="true"><use href="#i-device"/></svg><span data-t="tr4">Phone, Tablet and PC</span></li>
+      </ul>
+    </div>
+
+    <div class="shot" id="shot">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="win">
+        <div class="wbar" aria-hidden="true"><i></i><i></i><i></i><span><svg><use href="#i-lock"/></svg>erppluss</span></div>
+        <div class="app" aria-label="The Home screen of the system with sample figures" role="img">
+          <aside class="a-sb">
+            <div class="a-br"><svg aria-hidden="true"><use href="#mark"/></svg><b>erppluss</b></div>
+            <div class="a-co"><b data-t="m_store">Al Waha Trading</b><small data-t="m_kind">General shop</small></div>
+            <p class="on"><svg><use href="#i-home"/></svg><span data-t="m_home">Home</span></p>
+            <p><svg><use href="#i-pos"/></svg>POS</p>
+            <p><svg><use href="#i-doc"/></svg><span data-t="m_sales">Sales</span></p>
+            <p><svg><use href="#i-cart"/></svg><span data-t="m_buy">Purchases</span></p>
+            <p><svg><use href="#i-box"/></svg><span data-t="m_stock">Stock</span></p>
+            <p><svg><use href="#i-wallet"/></svg><span data-t="m_money">Money</span></p>
+            <p><svg><use href="#i-chart"/></svg><span data-t="m_reports">Reports</span></p>
+            <p><svg><use href="#i-gear"/></svg><span data-t="m_settings">Settings</span></p>
+          </aside>
+          <div class="a-mn">
+            <div class="a-tb"><span data-t="m_home">Home</span><em><svg><use href="#i-pos"/></svg><span data-t="m_open">Open POS</span></em></div>
+            <div class="a-hd"><b data-t="m_title">Business overview</b><span class="a-live"><i></i><span data-t="m_live">Live</span> <span id="m-time">17:24</span></span></div>
+            <div class="a-kp">
+              <div><small data-t="m_k1">Today's sales</small><b><span id="k-sales">12,480.50</span> <u data-t="cur">SAR</u></b><small><span id="k-inv">86</span> <span data-t="m_k1s">invoices</span></small></div>
+              <div><small data-t="m_k2">Money in today</small><b><span id="k-in">11,920.00</span> <u data-t="cur">SAR</u></b><small class="a-mix"><i style="width:58%"></i><i style="width:30%"></i><i style="width:12%"></i></small></div>
+              <div><small data-t="m_k3">December so far</small><b>184,215 <u data-t="cur">SAR</u></b><small class="up">+12.4%</small></div>
+              <div><small data-t="m_k4">Customers owe you</small><b>3,240.00 <u data-t="cur">SAR</u></b><small data-t="m_k4s">4 customers</small></div>
+            </div>
+            <div class="a-rw">
+              <div class="a-ch"><small data-t="m_hour">Sales by hour</small><div class="a-bars" id="bars"></div></div>
+              <div class="a-ls"><small data-t="m_latest">Latest invoices</small><ol id="inv"></ol></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rcpt" aria-hidden="true">
+        <b data-t="m_store">Al Waha Trading</b>
+        <small data-t="r_title">Simplified tax invoice</small>
+        <p><span data-t="r_i1">Water 330 ml × 12</span><span>18.00</span></p>
+        <p><span data-t="r_i2">Dates 1 kg</span><span>42.00</span></p>
+        <p><span data-t="r_vat">VAT 15%</span><span>7.83</span></p>
+        <p class="t"><span data-t="r_total">Total</span><span>60.00</span></p>
+        <svg class="qr" viewBox="0 0 21 21" id="qr"></svg>
+      </div>
+      <div class="toast" id="toast" aria-hidden="true"><svg><use href="#i-shield"/></svg><span><b data-t="t_h">Reported to ZATCA</b><small id="t-ref">INV-2026-01842</small></span></div>
+    </div>
+    <p class="note" data-t="sample">Sample Figures</p>
+  </div>
+</section>
+
+<section class="kinds" aria-label="Business types">
+  <div class="wrap"><p data-t="kinds_h">Set Up for Your Kind of Business</p></div>
+  <div class="mq"><div class="mq-in" id="mq"></div></div>
+  <div class="mq rev"><div class="mq-in" id="mq2"></div></div>
+</section>
+
+<section class="stats" aria-label="Key facts">
+  <div class="wrap sg">
+    <div class="st rv"><b><span data-n="99" id="st-price">99</span><u data-t="cur">SAR</u></b><span data-t="st1">A Month, Before VAT</span></div>
+    <div class="st rv"><b><span data-n="5" id="st-users">5</span></b><span data-t="st2">Users and 5 GB Included</span></div>
+    <div class="st rv"><b><span data-n="17" id="st-types">17</span></b><span data-t="st3">Business Types Ready Today</span></div>
+    <div class="st rv"><b><span>∞</span></b><span data-t="st4">Branches and Warehouses, No Limit</span></div>
+  </div>
+</section>
+
+<section class="band" id="features" aria-labelledby="f-h">
+  <div class="wrap">
+    <div class="sh rv">
+      <h2 id="f-h" data-t="f_h">One System From the Counter to the VAT Return</h2>
+      <p data-t="f_p">Every plan starts with sales, purchases, stock, accounts and VAT. Add what your business needs, when it needs it.</p>
+    </div>
+    <div class="bento">
+      <article class="card spot rv c-pos">
+        <div class="vis">
+          <div class="till">
+            <div class="t-items">
+              <p><b data-t="ti1">Water 330 ml</b><span>1.50</span></p><p><b data-t="ti2">Dates 1 kg</b><span>42.00</span></p><p><b data-t="ti3">Arabic coffee</b><span>35.00</span></p>
+              <p><b data-t="ti4">Tissues</b><span>9.75</span></p><p><b data-t="ti5">Milk 1 L</b><span>6.50</span></p><p><b data-t="ti6">Rice 5 kg</b><span>54.00</span></p>
+            </div>
+            <div class="t-cart">
+              <p><span data-t="ti2">Dates 1 kg</span><b>42.00</b></p><p><span data-t="ti3">Arabic coffee</span><b>35.00</b></p><p><span data-t="ti1">Water 330 ml</span><b>18.00</b></p>
+              <div class="t-pay"><span>Cash</span><span class="on">mada</span><span>Visa</span><span>Tabby</span><span>Tamara</span></div>
+              <em><span data-t="t_pay">Pay</span> 95.00 SAR</em>
+            </div>
+          </div>
+        </div>
+        <h3 data-t="c1_h">Point of Sale</h3>
+        <p data-t="c1_p">Scan, sell and print an 80 mm receipt in seconds. Cash, mada and cards, Tabby and Tamara, returns, and a shift close with a cash count. Shop plans include one counter.</p>
+      </article>
+      <article class="card spot rv c-zatca">
+        <div class="vis">
+          <div class="einv">
+            <div><small data-t="e_type">Tax invoice</small><b>INV-2026-01841</b><small>15% VAT · 1,437.50 SAR</small></div>
+            <svg class="qr" viewBox="0 0 21 21" id="qr2"></svg>
+            <span class="stamp"><svg><use href="#i-ok"/></svg><span data-t="e_ok">Cleared by ZATCA</span></span>
+          </div>
+        </div>
+        <h3 data-t="c2_h">ZATCA Phase 2</h3>
+        <p data-t="c2_p">Every invoice is signed and sent to Fatoora by itself. Tax invoices are cleared, simplified ones reported, and the QR code prints on every receipt.</p>
+      </article>
+      <article class="card spot rv c-live">
+        <div class="vis"><div class="spark"><b>12,480.50 <u data-t="cur">SAR</u></b><small data-t="m_k1">Today's sales</small><svg id="spark" preserveAspectRatio="none" viewBox="0 0 300 80"></svg></div></div>
+        <h3 data-t="c3_h">Live Sales on Your Phone</h3>
+        <p data-t="c3_p">Today's sales, money in, who owes you and your top items, updated with every sale, wherever you are.</p>
+      </article>
+      <article class="card spot rv c-stock">
+        <div class="vis">
+          <div class="wh">
+            <p><span data-t="w1">Main store</span><i style="--w:72%"></i><b>4,820</b></p>
+            <p><span data-t="w2">Olaya branch</span><i style="--w:46%"></i><b>3,105</b></p>
+            <p><span data-t="w3">Warehouse</span><i style="--w:88%"></i><b>5,930</b></p>
+            <p class="lo"><span data-t="w4">Low stock: USB-C cable, 4 left</span></p>
+          </div>
+        </div>
+        <h3 data-t="c4_h">Stock in Every Branch</h3>
+        <p data-t="c4_p">Barcodes, price lists, transfers, stock counts and low-stock alerts. No limit on branches or warehouses.</p>
+      </article>
+      <article class="card spot rv c-vat">
+        <div class="vis">
+          <div class="vat">
+            <p><span data-t="v1">VAT on sales</span><b>18,420.00</b></p>
+            <p><span data-t="v2">VAT on purchases</span><b>9,115.00</b></p>
+            <p class="t"><span data-t="v3">VAT due this quarter</span><b>9,305.00</b></p>
+          </div>
+        </div>
+        <h3 data-t="c5_h">Accounts and VAT Return</h3>
+        <p data-t="c5_p">Payments, expenses, customer and supplier statements, profit and loss, balance sheet and the VAT return, ready to file.</p>
+      </article>
+      <article class="card spot rv c-hr">
+        <div class="vis">
+          <div class="slip">
+            <p class="h"><b data-t="s_name">Payslip · November</b><span class="tag" data-t="addon">Add-On</span></p>
+            <p><span data-t="s1">Basic salary</span><b>6,000.00</b></p>
+            <p><span data-t="s2">Housing</span><b>1,500.00</b></p>
+            <p><span data-t="s3">GOSI</span><b>−585.00</b></p>
+            <p class="t"><span data-t="s4">Net pay</span><b>6,915.00</b></p>
+          </div>
+        </div>
+        <h3 data-t="c6_h">HR and Payroll</h3>
+        <p data-t="c6_p">Iqama expiry alerts, attendance, leave, payroll with GOSI, the WPS bank file and end of service.</p>
+      </article>
+      <article class="card spot rv c-ai">
+        <div class="vis">
+          <div class="chat">
+            <p class="me" data-t="q1">How much did we sell today?</p>
+            <p class="it" data-t="a1">12,480.50 SAR from 86 invoices, 9% more than last Thursday. Dates and coffee sold the most.</p>
+            <p class="me" data-t="q2">Record 120 SAR for shop cleaning, paid in cash.</p>
+            <p class="it cf"><span data-t="a2">Expense ready: Cleaning, 120.00 SAR, cash.</span><em data-t="a2b">Approve</em></p>
+          </div>
+        </div>
+        <h3><span data-t="c7_h">AI Assistant</span> <span class="tag" data-t="addon">Add-On</span></h3>
+        <p data-t="c7_p">Ask about sales, stock and money in your own words, or have it record a sale, an expense or a supplier's bill from a photo. Nothing is saved until you approve it.</p>
+      </article>
+      <article class="card spot rv c-lang">
+        <div class="vis"><div class="bil"><p><b>Tax invoice</b><b lang="ar" dir="rtl">فاتورة ضريبية</b></p><p><span>Total incl. VAT</span><span lang="ar" dir="rtl">الإجمالي شامل الضريبة</span></p></div></div>
+        <h3 data-t="c8_h">Arabic and English</h3>
+        <p data-t="c8_p">Every screen, invoice and receipt in both languages. Each person works in the one they prefer.</p>
+      </article>
+    </div>
+    <p class="note2" data-t="sample2">Names and figures in these pictures are samples.</p>
+  </div>
+</section>
+
+<section class="band alt" id="business" aria-labelledby="b-h">
+  <div class="wrap">
+    <div class="sh rv">
+      <h2 id="b-h" data-t="b_h">Ready for Your Kind of Business</h2>
+      <p data-t="b_p">Choose your business type when you start, and the right screens, receipts and ways to pay are switched on for you.</p>
+    </div>
+    <div class="tabs" role="tablist" id="fam"></div>
+    <div class="models" id="models"></div>
+  </div>
+</section>
+
+<section class="zband" id="zatca" aria-labelledby="z-h">
+  <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="gridbg" aria-hidden="true"></div>
+  <div class="wrap zg">
+    <div class="rv">
+      <h2 id="z-h" data-t="z_h">How Your Invoices Reach ZATCA</h2>
+      <p data-t="z_p">With the ZATCA add-on there is nothing to upload and nothing to remember. Each invoice goes to Fatoora the moment it is saved, from the counter or the office.</p>
+      <div class="zfig"><b>299 <u data-t="cur">SAR</u></b><span data-t="z_fig">One-Time Activation, Then Included in Your Plan</span></div>
+    </div>
+    <ol class="flow" id="flow">
+      <li><svg><use href="#i-doc"/></svg><b data-t="z1">You Save the Invoice</b><span data-t="z1p">At the counter, in the office or on your phone.</span></li>
+      <li><svg><use href="#i-key"/></svg><b data-t="z2">It Is Signed</b><span data-t="z2p">With your own e-invoicing certificate from ZATCA.</span></li>
+      <li><svg><use href="#i-send"/></svg><b data-t="z3">Sent to Fatoora</b><span data-t="z3p">Straight away, by itself.</span></li>
+      <li><svg><use href="#i-qr"/></svg><b data-t="z4">Cleared or Reported</b><span data-t="z4p">Tax invoices are cleared, simplified ones reported, and the QR code prints on the receipt.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="connect" aria-labelledby="i-h">
+  <div class="wrap">
+    <div class="sh rv">
+      <h2 id="i-h" data-t="i_h">Connect the Services You Already Use</h2>
+      <p data-t="i_p">Payments, online stores, deliveries and messages, each one switched on when you need it.</p>
+    </div>
+    <div class="ints" id="ints"></div>
+  </div>
+</section>
+
+<section class="band alt" id="pricing" aria-labelledby="p-h">
+  <div class="wrap">
+    <div class="sh rv">
+      <h2 id="p-h" data-t="p_h">Plans and Prices</h2>
+      <p data-t="p_p">One plan with everything a business needs every day. Add more only when you need it. Prices in SAR before 15% VAT.</p>
+    </div>
+    <div class="pg">
+      <div class="pl">
+      <div class="plan">
+        <div class="bill" role="radiogroup" aria-label="Billing">
+          <input type="radio" name="bill" id="b-m" value="m" checked><label for="b-m" data-t="monthly">Monthly</label>
+          <input type="radio" name="bill" id="b-y" value="y"><label for="b-y"><span data-t="yearly">Yearly</span> <em data-t="free2">2 Months Free</em></label>
+        </div>
+        <h3 data-t="basic">Basic</h3>
+        <p class="pr"><b id="p-basic">99</b> <span><u data-t="cur">SAR</u> <span id="p-per" data-t="per_m">a month</span></span></p>
+        <ul class="inc" id="inc"></ul>
+      </div>
+      <aside class="sum" aria-live="polite">
+        <h3 data-t="sum_h">Your Plan</h3>
+        <ul id="sum-l"></ul>
+        <p class="row"><span data-t="sub">Before VAT</span><b id="s-sub"></b></p>
+        <p class="row"><span data-t="vat15">VAT 15%</span><b id="s-vat"></b></p>
+        <p class="row tot"><span id="s-per"></span><b id="s-tot"></b></p>
+        <p class="row one" id="s-one-r"><span data-t="sum_once">One-Time, Incl. VAT</span><b id="s-one"></b></p>
+        <button class="btn gold wide" id="req" type="button"><svg aria-hidden="true"><use href="#i-send"/></svg><span data-t="req">Request This Plan</span></button>
+        <a class="btn wa wide" id="send" href="https://wa.me/966510381069" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-t="send">Send on WhatsApp</span></a>
+      </aside>
+      </div>
+      <div class="build">
+        <h3 data-t="build_h">Add What You Need</h3>
+        <div id="addons"></div>
+        <div class="once">
+          <h4 data-t="once_h">One-Time</h4>
+          <div class="opts">
+          <label class="opt"><input type="checkbox" id="o-zatca" checked><span><b data-t="o_zatca">ZATCA Phase 2 Activation</b><small data-t="o_zatca_s">Signs and sends every invoice to Fatoora</small></span><em>299</em></label>
+          <label class="opt"><input type="checkbox" id="o-setup"><span><b data-t="o_setup">Setup and Data Import</b><small data-t="o_setup_s">We set up your company and import items, customers and opening balances</small></span><em>499</em></label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="band" id="faq" aria-labelledby="q-h">
+  <div class="wrap qg">
+    <div class="sh col rv">
+      <h2 id="q-h" data-t="q_h">Questions</h2>
+      <p data-t="q_p">Anything else? Ask us on WhatsApp and we will show you on a call.</p>
+    </div>
+    <div class="qs" id="qs"></div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="cbox">
+      <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="gridbg" aria-hidden="true"></div>
+      <h2 data-t="cta_h">See It With Your Own Items and Prices</h2>
+      <p data-t="cta_p">We set up a demo for your kind of business and walk you through it.</p>
+      <div class="ctas">
+        <a class="btn gold lg" data-wa href="https://wa.me/966510381069"><svg aria-hidden="true"><use href="#i-send"/></svg><span data-t="demo">Book a Demo</span></a>
+        <a class="btn glass lg" href="https://wa.me/966510381069" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span dir="ltr">+966 51 038 1069</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="fg">
+      <div class="fb">
+        <a class="logo" href="#"><svg class="mk" aria-hidden="true"><use href="#mark"/></svg><b data-t="brand">erppluss</b></a>
+        <p data-t="foot_p">Business system for Saudi companies, in Arabic and English.</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="fh" data-t="ft_prod">Product</p>
+        <a href="#features" data-t="n_features">Features</a><a href="#business" data-t="n_business">Businesses</a><a href="#zatca" data-t="n_zatca">ZATCA</a><a href="#pricing" data-t="n_pricing">Pricing</a><a href="#faq" data-t="n_faq">Questions</a>
+      </nav>
+      <div class="fc">
+        <p class="fh" data-t="ft_data">Your Data</p>
+        <p data-t="ft_d1">Kept on servers in Jeddah, Saudi Arabia</p>
+        <p data-t="ft_d2">A backup every night</p>
+        <p data-t="ft_d3">A separate database for each business</p>
+      </div>
+      <div class="fc">
+        <p class="fh" data-t="ft_contact">Contact</p>
+        <a data-wa href="https://wa.me/966510381069" data-t="demo">Book a Demo</a>
+        <a href="https://wa.me/966510381069" target="_blank" rel="noopener" dir="ltr">+966 51 038 1069</a>
+      </div>
+    </div>
+    <div class="fbot"><p class="cp">© 2026 erppluss.com</p></div>
+  </div>
+</footer>
+
+<!-- Book a Demo (21 Dec 2026): the request is saved in the erppluss CRM (Lead + Opportunity); WhatsApp stays as the second way -->
+<dialog class="dm" id="demo" aria-labelledby="dm-h">
+  <form class="dm-in" id="dm-form" novalidate>
+    <div class="dm-top">
+      <h2 id="dm-h" data-t="dm_h">Book a Demo</h2>
+      <button class="dm-x" id="dm-x" type="button" aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <p class="dm-sub" data-t="dm_p">Tell us about your business. We call you and set up a demo with your own items and prices.</p>
+    <div class="dm-plan" id="dm-plan" hidden><h3 data-t="dm_plan">Your Plan</h3><ul id="dm-pl"></ul></div>
+    <div class="dm-g">
+      <label for="dm-name"><span data-t="f_name">Your Name</span><input id="dm-name" type="text" autocomplete="name" maxlength="80"></label>
+      <label for="dm-org"><span data-t="f_org">Business Name</span><input id="dm-org" type="text" autocomplete="organization" maxlength="140"></label>
+      <label for="dm-city"><span data-t="f_city">City</span><input id="dm-city" type="text" autocomplete="address-level2" maxlength="60"></label>
+      <label for="dm-phone"><span data-t="f_phone">Mobile (WhatsApp)</span><input id="dm-phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" dir="ltr"></label>
+      <label for="dm-email"><span data-t="f_email">E-mail (Optional)</span><input id="dm-email" type="email" autocomplete="email" maxlength="140" dir="ltr"></label>
+      <label for="dm-type"><span data-t="f_type">Kind of Business</span><select id="dm-type"></select></label>
+    </div>
+    <label class="dm-n" for="dm-notes"><span data-t="f_notes">Notes (Optional)</span><textarea id="dm-notes" rows="2" maxlength="1500"></textarea></label>
+    <input class="hp" id="dm-web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="dm-act">
+      <button class="btn gold" id="dm-send" type="submit"><svg aria-hidden="true"><use href="#i-send"/></svg><span data-t="f_send">Send Request</span></button>
+      <a class="btn wa" id="dm-wa" href="https://wa.me/966510381069" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-t="f_wa">Send on WhatsApp</span></a>
+    </div>
+    <p class="dm-msg" id="dm-msg" role="status" aria-live="polite"></p>
+  </form>
+</dialog>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
