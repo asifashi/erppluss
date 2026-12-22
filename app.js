@@ -11,7 +11,7 @@ const nf = (n, d) => n.toLocaleString('en-US', {minimumFractionDigits: d ?? (n %
 
 /* ---------- words used by the script ---------- */
 const W = {
-  en: {lang: 'العربية', soon: 'Coming Soon', sar: 'SAR', mo: 'a month', yr: 'a year', tot_m: 'Total a Month', tot_y: 'Total a Year',
+  en: {x_add: 'Add to Quote', x_in: 'Added', quote: 'Quoted', a_getr: 'Get It With Pro', a_getp: 'Get It With Premium', lang: 'العربية', soon: 'Coming Soon', sar: 'SAR', mo: 'a month', yr: 'a year', tot_m: 'Total a Month', tot_y: 'Total a Year',
     basic_l: 'Standard Plan', per: 'per', wa_demo: 'Hello, I would like a demo of erppluss.', wa_plan: 'Hello, I am interested in erppluss. This is the plan I built:',
     once: 'One-Time', incl: 'incl. VAT', x: '×', bill_m: 'monthly', bill_y: 'yearly', reported: 'Reported', cleared: 'Cleared', t_h: 'Reported to ZATCA', t_h2: 'Cleared by ZATCA',
     choose: 'Choose…', other: 'Other', bvat: 'Before VAT', sending: 'Sending…',
@@ -31,8 +31,8 @@ const W = {
     a_add: 'Add to My Plan', a_pos: 'Add a Counter', a_in: 'In Your Plan', a_more: 'See All Apps and What Each One Does', a_less: 'Hide the Details',
     std: 'Standard', prem: 'Premium', std_l: 'Standard Plan', prem_l: 'Premium Plan', incd: 'Included', all_inc: 'All apps and connections',
     d_country: 'Country', d_tax: 'Tax number', d_reg: 'Registration number', d_caddr: 'Address', d_notax: 'Not registered for tax',
-    bad_tax: 'Please enter your tax number, or tick Not Registered for Tax.', svc_msg: 'I would like: {s}', ctry_l: 'Country'},
-  ar: {lang: 'English', soon: 'قريبًا', sar: 'ريال', mo: 'شهريًا', yr: 'سنويًا', tot_m: 'الإجمالي شهريًا', tot_y: 'الإجمالي سنويًا',
+    bad_tax: 'Please enter your tax number, or tick Not Registered for Tax.', svc_msg: 'I would like a quotation for: {s}', ctry_l: 'Country'},
+  ar: {x_add: 'أضف للعرض', x_in: 'مضافة', quote: 'بعرض سعر', a_getr: 'احصل عليه مع الاحترافية', a_getp: 'احصل عليه مع المميزة', lang: 'English', soon: 'قريبًا', sar: 'ريال', mo: 'شهريًا', yr: 'سنويًا', tot_m: 'الإجمالي شهريًا', tot_y: 'الإجمالي سنويًا',
     basic_l: 'الباقة القياسية', per: 'لكل', wa_demo: 'مرحبًا، أرغب في عرض تجريبي لنظام erppluss.', wa_plan: 'مرحبًا، أنا مهتم بنظام erppluss. هذه الباقة التي اخترتها:',
     once: 'لمرة واحدة', incl: 'شامل الضريبة', x: '×', bill_m: 'شهري', bill_y: 'سنوي', reported: 'مُبلّغة', cleared: 'معتمدة', t_h: 'تم الإبلاغ إلى زاتكا', t_h2: 'اعتمدتها زاتكا',
     choose: 'اختر…', other: 'أخرى', bvat: 'قبل الضريبة', sending: 'جارٍ الإرسال…',
@@ -52,7 +52,7 @@ const W = {
     a_add: 'أضف إلى باقتي', a_pos: 'أضف نقطة بيع', a_in: 'ضمن باقتك', a_more: 'شاهد كل التطبيقات وما يقدمه كل منها', a_less: 'إخفاء التفاصيل',
     std: 'القياسية', prem: 'المميزة', std_l: 'الباقة القياسية', prem_l: 'الباقة المميزة', incd: 'مشمول', all_inc: 'كل التطبيقات والربط',
     d_country: 'الدولة', d_tax: 'الرقم الضريبي', d_reg: 'رقم التسجيل', d_caddr: 'العنوان', d_notax: 'غير مسجلة ضريبيًا',
-    bad_tax: 'يرجى إدخال الرقم الضريبي، أو اختيار «غير مسجلة ضريبيًا».', svc_msg: 'أرغب في: {s}', ctry_l: 'الدولة'}
+    bad_tax: 'يرجى إدخال الرقم الضريبي، أو اختيار «غير مسجلة ضريبيًا».', svc_msg: 'أرغب في عرض سعر لـ: {s}', ctry_l: 'الدولة'}
 };
 const w = k => W[lang][k];
 /* Title Case for English names from the price list (AP: short words stay lowercase; brand names as written) */
@@ -151,7 +151,7 @@ const AR = {
   c4_h: 'المخزون في كل فرع', c4_p: 'الباركود وقوائم الأسعار والتحويلات والجرد وتنبيهات نقص المخزون. بلا حد لعدد الفروع أو المستودعات.',
   v1: 'ضريبة المبيعات', v2: 'ضريبة المشتريات', v3: 'الضريبة المستحقة هذا الربع',
   c5_h: 'الحسابات والإقرار الضريبي', c5_p: 'المدفوعات والمصروفات وكشوف حسابات العملاء والموردين وقائمة الدخل والميزانية العمومية والإقرار الضريبي جاهزًا للتقديم.',
-  s_name: 'مسير الراتب · نوفمبر', addon: 'إضافة', s1: 'الراتب الأساسي', s2: 'بدل السكن', s3: 'التأمينات الاجتماعية', s4: 'صافي الراتب',
+  s_name: 'مسير الراتب · نوفمبر', tg_pro: 'الاحترافية والمميزة', tg_prem: 'المميزة', s1: 'الراتب الأساسي', s2: 'بدل السكن', s3: 'التأمينات الاجتماعية', s4: 'صافي الراتب',
   c6_h: 'الموارد البشرية والرواتب', c6_p: 'تنبيهات انتهاء الإقامة، الحضور، الإجازات، الرواتب مع التأمينات الاجتماعية، ملف حماية الأجور ونهاية الخدمة.',
   q1: 'كم بعنا اليوم؟', a1: '12,480.50 ريال من 86 فاتورة، بزيادة 9% عن الخميس الماضي. التمر والقهوة الأكثر مبيعًا.',
   q2: 'سجّل 120 ريالًا لتنظيف المحل، مدفوعة نقدًا.', a2: 'المصروف جاهز: تنظيف، 120.00 ريال، نقدًا.', a2b: 'اعتماد',
@@ -159,14 +159,14 @@ const AR = {
   c8_h: 'العربية والإنجليزية', c8_p: 'كل شاشة وفاتورة وإيصال باللغتين، وكل شخص يعمل باللغة التي يفضلها.',
   sample2: 'الأسماء والأرقام في هذه الصور توضيحية.',
   b_h: 'جاهز لنوع نشاطك', b_p: 'اختر نوع نشاطك عند البدء، فتُفعَّل لك الشاشات والإيصالات وطرق الدفع المناسبة.',
-  z_h: 'كيف تصل فواتيرك إلى زاتكا', z_p: 'مع إضافة زاتكا لا شيء ترفعه ولا شيء تتذكره. كل فاتورة تذهب إلى منصة فاتورة لحظة حفظها، من نقطة البيع أو المكتب.',
+  z_h: 'كيف تصل فواتيرك إلى زاتكا', z_p: 'مع erppluss لا شيء ترفعه ولا شيء تتذكره. كل فاتورة تذهب إلى منصة فاتورة لحظة حفظها، من نقطة البيع أو المكتب.',
   z_fig: 'تفعيل لمرة واحدة، ثم ضمن باقتك',
   z1: 'تحفظ الفاتورة', z1p: 'في نقطة البيع أو المكتب أو من جوالك.', z2: 'تُوقّع', z2p: 'بشهادة الفوترة الإلكترونية الخاصة بك من زاتكا.',
   z3: 'تُرسل إلى فاتورة', z3p: 'فورًا وتلقائيًا.', z4: 'تُعتمد أو تُبلّغ', z4p: 'الفواتير الضريبية تُعتمد، والمبسطة تُبلّغ، ويُطبع رمز QR على الإيصال.',
-  i_h: 'اربط الخدمات التي تستخدمها', i_p: 'المدفوعات والمتاجر الإلكترونية والتوصيل والرسائل، كلٌّ منها يُفعَّل عندما تحتاجه.',
-  p_h: 'الباقات والأسعار', p_p: 'اختر القياسية وأضف ما تحتاجه، أو المميزة وفيها كل شيء. الأسعار {cn}{tx}.',
+  i_h: 'الإضافات والربط', i_p: 'منشآت ونقاط بيع ومستخدمون إضافيون، وربط مع المدفوعات والمتاجر الإلكترونية والتوصيل والرسائل. كلٌّ منها يعمل داخل نفس النظام. أخبرنا بما تحتاجه ونرسل لك عرض سعر.',
+  p_h: 'الباقات والأسعار', p_p: 'اختر الأساسية أو الاحترافية أو المميزة. والإضافات والخدمات بعرض سعر حسب نشاطك. الأسعار {cn}{tx}.',
   monthly: 'شهري', yearly: 'سنوي', free2: 'شهران مجانًا', basic: 'القياسية', per_m: 'شهريًا',
-  build_h: 'أضف ما تحتاجه', once_h: 'لمرة واحدة', o_zatca: 'تفعيل زاتكا - المرحلة الثانية', o_zatca_s: 'توقيع كل فاتورة وإرسالها إلى منصة فاتورة',
+  build_h: 'إضافات لعرض السعر', once_h: 'لمرة واحدة', o_zatca: 'تفعيل زاتكا - المرحلة الثانية', o_zatca_s: 'توقيع كل فاتورة وإرسالها إلى منصة فاتورة',
   o_setup: 'الإعداد واستيراد البيانات', o_setup_s: 'نجهز منشأتك ونستورد أصنافك وعملاءك وأرصدتك الافتتاحية',
   sum_h: 'باقتك', sub: 'قبل الضريبة', vat15: 'ضريبة 15%', sum_once: 'لمرة واحدة شامل الضريبة', send: 'أرسل عبر واتساب', req: 'اطلب هذه الباقة',
   dm_h: 'احجز عرضًا تجريبيًا', dm_p: 'أخبرنا عن نشاطك، ونتصل بك لنجهز عرضًا تجريبيًا بأصنافك وأسعارك.', dm_plan: 'باقتك',
@@ -179,9 +179,9 @@ const AR = {
   st1: 'شهريًا، قبل الضريبة', st2: 'مستخدمين و5 جيجابايت ضمن الباقة', st3: 'نشاطًا جاهزًا للعمل اليوم', st4: 'فروع ومستودعات بلا حد',
   ft_prod: 'النظام', ft_data: 'بياناتك', ft_d1: 'محفوظة على خوادم في جدة بالمملكة العربية السعودية', ft_d2: 'نسخة احتياطية كل ليلة',
   ft_d3: 'قاعدة بيانات مستقلة لكل منشأة', ft_contact: 'تواصل معنا',
-  n_apps: 'التطبيقات', a_h: 'تطبيقًا تعمل كنظام واحد',
-  a_p: 'ابدأ بالتطبيقات التي يحتاجها كل نشاط، وهي ضمن الباقة القياسية، وفعّل المزيد كلما كبر نشاطك. كلها تعمل على نفس العملاء والأصناف والحسابات.',
-  a_lg: 'ضمن الباقة القياسية. والبقية إضافات تفعّلها عندما تحتاجها.',
+  n_apps: 'التطبيقات', a_h: 'تطبيقًا أساسيًا تعمل كنظام واحد',
+  a_p: 'الأساسية فيها التطبيقات التي يحتاجها كل نشاط، والاحترافية والمميزة تضيفان المزيد كلما كبر نشاطك، وكلها تعمل على نفس العملاء والأصناف والحسابات.',
+  a_lg: 'في كل الباقات. والبقية ضمن الاحترافية أو المميزة.',
   n_contact: 'تواصل معنا', e_link: 'أرسل استفسارًا', e_h: 'أرسل لنا سؤالك',
   e_p: 'أخبرنا بما تريد معرفته، واترك رقم جوالك وبريدك الإلكتروني ليتصل بك فريقنا أو يرد عليك عبر البريد الإلكتروني.',
   e_email: 'البريد الإلكتروني', e_org: 'اسم المنشأة (اختياري)', e_msg: 'سؤالك', e_send: 'أرسل الاستفسار', e_wa: 'اسأل عبر واتساب',
@@ -191,101 +191,130 @@ const AR = {
   f_novat: 'غير مسجلة في ضريبة القيمة المضافة', f_addr: 'العنوان الوطني', f_bno: 'رقم المبنى', f_street: 'الشارع', f_district: 'الحي', f_zip: 'الرمز البريدي',
   from_s_x: 'تشمل 5 مستخدمين و5 جيجابايت', st1_x: 'شهريًا', sum_once_x: 'لمرة واحدة', t_std: 'القياسية', t_prem: 'المميزة', pb: 'كل شيء مشمول',
   k_h: 'مُعدّ لبلدك', k_p: 'نجهز erppluss للمنشآت في السعودية والخليج وحول العالم. اختر بلدك لترى الضريبة والإعداد الذي نجهزه لك، وتتحول الأسعار في هذه الصفحة إلى عملتك.', k_l: 'بلدك',
-  w_h: 'المواقع والمتاجر الإلكترونية والأتمتة، نبنيها لك',
-  w_p: 'نبني البرامج التي يحتاجها نشاطك ونربطها بنظام erppluss: مواقع الشركات والمتاجر الإلكترونية وكتالوجات الجملة، فتصل الطلبات وعروض الأسعار والاستفسارات إلى نظامك تلقائيًا، مع فوترة آلية وسير عمل يناسب طريقة عملك.',
+  w_h: 'المواقع والتجارة الإلكترونية والأتمتة، نبنيها لك',
+  w_p: 'يبني فريقنا البرامج حول نشاطك ويربطها بنظامك: موقعك ومتجرك الإلكتروني والحسابات التي تبيع من خلالها، مع فوترة آلية وسير عمل يناسب طريقة عملك. وكلٌّ منها بعرض سعر بعد مراجعة احتياجك.',
   ft_k: 'الدول', ft_sv: 'المواقع والأتمتة',
   f_coN_x: 'اسم المنشأة (كما هو مسجل)', f_tax: 'الرقم الضريبي', f_reg: 'رقم التسجيل التجاري (اختياري)', f_notax: 'غير مسجلة ضريبيًا', f_caddr: 'عنوان المنشأة',
   f_line: 'العنوان', f_zipo: 'الرمز البريدي (اختياري)', f_ctry: 'الدولة',
   zn_x: 'نحتاج هذه البيانات لإصدار فواتيرك الضريبية: اسم المنشأة كما هو مسجل، والرقم الضريبي إن وجد، والعنوان.'
 };
+Object.assign(AR, {eb_apps: 'التطبيقات', eb_add: 'الإضافات', eb_feat: 'المزايا', eb_biz: 'أنواع الأنشطة', eb_ctry: 'الدول', eb_zatca: 'فوترة زاتكا',
+  eb_price: 'الأسعار', eb_svc: 'الخدمات', eb_faq: 'الأسئلة', eb_contact: 'تواصل معنا', a_x: 'شاهد الإضافات والربط', ft_add: 'الإضافات والربط',
+  t_basic: 'الأساسية', t_pro: 'الاحترافية', pb: 'كل التطبيقات الأساسية', s_qh: 'إضافات لعرض السعر',
+  build_n: 'اختر ما تحتاجه أيضًا، ونرسل لك عرض سعر لها بعد مراجعة احتياجك.', z_fig_b: 'مشمولة', z_fig: 'في كل الباقات، بشهادتك الخاصة من زاتكا'});
 const EN = {};
 $$('[data-t]').forEach(e => { EN[e.dataset.t] ??= e.textContent; });
 /* English text with prices or used outside Saudi Arabia (data-tx) */
 Object.assign(EN, {from_p: `From {p:${C.basic.monthly}} a Month`, from_s_x: '5 users and 5 GB included', st1_x: 'A Month', sum_once_x: 'One-Time',
-  p_p: 'Choose Standard and add what you need, or take Premium with everything in it. Prices in {cn}{tx}.',
+  p_p: 'Choose Basic, Pro or Premium. Add-ons and services are quoted for your business. Prices in {cn}{tx}.',
   f_coN_x: 'Company Name (as Registered)', f_tax: 'Tax Number', f_reg: 'Registration Number (Optional)', f_notax: 'Not Registered for Tax',
   f_caddr: 'Company Address', f_line: 'Address', f_zipo: 'Postal Code (Optional)',
   zn_x: 'We need these details for your tax invoices: the company name as registered, the tax number if you have one, and the address.'});
 
 /* ---------- content not in the price list ---------- */
-const INC = [
-  ['1 company, 5 users and 5 GB', 'منشأة واحدة و5 مستخدمين و5 جيجابايت'],
-  ['Sales, quotations and returns with QR invoices', 'المبيعات وعروض الأسعار والمرتجعات بفواتير QR'],
-  ['Purchases and expenses', 'المشتريات والمصروفات'],
-  ['Items, barcodes, price lists, stock, transfers and counts', 'الأصناف والباركود وقوائم الأسعار والمخزون والتحويلات والجرد'],
-  ['Customers, suppliers and statements', 'العملاء والموردون وكشوف الحساب'],
-  ['Payments and journal entries', 'المدفوعات والقيود اليومية'],
-  ['VAT return, profit and loss, balance sheet', 'الإقرار الضريبي وقائمة الدخل والميزانية العمومية'],
-  ['Live dashboard on your phone', 'لوحة مباشرة على جوالك'],
-  ['Excel import and a backup every night', 'الاستيراد من Excel ونسخة احتياطية كل ليلة'],
-  ['Shops: one POS counter included', 'المتاجر: نقطة بيع واحدة مشمولة']
-];
+/* plans (22 Dec 2026, owner: "only make basic, pro, premium plan and included services for erp ... for all other things
+   don't show prices, we give them quotations"): SAR before VAT, yearly = 10 months. Add-ons and services are quoted. */
+const TIERS = {
+  b: {monthly: C.basic.monthly, users: 5, gb: 5, pos: 1, en: 'Basic', ar: 'الأساسية'},
+  r: {monthly: 399, users: 10, gb: 15, pos: 2, en: 'Pro', ar: 'الاحترافية'},
+  p: {monthly: 799, users: 15, gb: 25, pos: 3, en: 'Premium', ar: 'المميزة'}
+};
+const RANK = {b: 0, r: 1, p: 2};
+const TIER_OF = {crm: 'r', sales: 'r', buying: 'r', stock: 'r', acct: 'r', assets: 'r', portal: 'r', hr: 'r', projects: 'r', support: 'r',
+  mfg: 'p', subcon: 'p', quality: 'p', maint: 'p', packing: 'p', wms: 'p', assistant: 'p'};
+/* services that come with a plan; on a smaller plan they can be asked for in the quotation */
+const SVC_IN = {'sv-setup': 'r', 'sv-training': 'r', 'sv-support': 'p'};
+const tier = () => $('#t-p').checked ? 'p' : $('#t-r').checked ? 'r' : 'b';
+const tierInc = t => {
+  const sa = K.id === 'SA', x = TIERS[t];
+  const size = [`${x.users} users, ${x.gb} GB and ${x.pos === 1 ? 'one POS counter' : x.pos + ' POS counters'}`,
+    `${x.users} ${x.users > 10 ? 'مستخدمًا' : 'مستخدمين'} و${x.gb} جيجابايت و${x.pos === 1 ? 'نقطة بيع واحدة' : x.pos === 2 ? 'نقطتا بيع' : x.pos + ' نقاط بيع'}`];
+  const L = {
+    b: [size, ['Invoicing, quotations and returns', 'الفواتير وعروض الأسعار والمرتجعات'],
+      ['Point of sale with receipts and shift close', 'نقطة البيع مع الإيصالات وإغلاق الوردية'],
+      ['Purchases, expenses and suppliers', 'المشتريات والمصروفات والموردون'],
+      ['Inventory with barcodes, transfers and counts', 'المخزون مع الباركود والتحويلات والجرد'],
+      ['Accounting, statements and the tax return', 'المحاسبة وكشوف الحساب والإقرار الضريبي'],
+      sa && ['ZATCA Phase 2 e-invoicing', 'الفوترة الإلكترونية لزاتكا - المرحلة الثانية'],
+      ['Live dashboard on your phone', 'لوحة مباشرة على جوالك'],
+      ['Branches and warehouses with no limit', 'فروع ومستودعات بلا حد'],
+      ['Excel import and a backup every night', 'الاستيراد من Excel ونسخة احتياطية كل ليلة']],
+    r: [size, ['Everything in Basic', 'كل ما في الأساسية'],
+      ['CRM, promotions, coupons and loyalty points', 'علاقات العملاء والعروض والكوبونات ونقاط الولاء'],
+      ['Purchase orders, batches, serial numbers and landed costs', 'أوامر الشراء والدفعات والأرقام التسلسلية وتكاليف الشحن'],
+      ['Budgets, bank reconciliation and fixed assets', 'الميزانيات والتسوية البنكية والأصول الثابتة'],
+      sa ? ['HR and payroll with GOSI and the WPS file', 'الموارد البشرية والرواتب مع التأمينات وملف حماية الأجور'] : ['HR and payroll', 'الموارد البشرية والرواتب'],
+      ['Projects, support desk and customer portal', 'المشاريع ومكتب الدعم وبوابة العملاء'],
+      ['Setup, data import and staff training', 'الإعداد واستيراد البيانات وتدريب الموظفين']],
+    p: [size, ['Everything in Pro', 'كل ما في الاحترافية'],
+      ['Manufacturing, subcontracting, quality and maintenance', 'التصنيع والتصنيع لدى الغير والجودة والصيانة'],
+      ['Packing App and warehouse management', 'تطبيق التغليف وإدارة المستودعات'],
+      ['AI assistant', 'المساعد الذكي'],
+      ['Setup, data import and staff training', 'الإعداد واستيراد البيانات وتدريب الموظفين'],
+      ['Priority support: a reply within 2 working hours', 'دعم مميز: رد خلال ساعتين عمل']]
+  };
+  return L[t].filter(Boolean);
+};
 const FAQ = [
-  ['Does it work with ZATCA Phase 2?', 'Yes. With the ZATCA add-on every invoice is signed and sent to Fatoora by itself: tax invoices are cleared, simplified ones reported, and the QR code prints on every invoice and receipt. Activation is {p:299} once, then it is part of your plan.',
-   'هل يعمل مع المرحلة الثانية من زاتكا؟', 'نعم. مع إضافة زاتكا تُوقّع كل فاتورة وتُرسل إلى منصة فاتورة تلقائيًا: الفواتير الضريبية تُعتمد والمبسطة تُبلّغ، ويُطبع رمز QR على كل فاتورة وإيصال. التفعيل {p:299} لمرة واحدة، ثم يصبح جزءًا من باقتك.', 'sa'],
+  ['Does it work with ZATCA Phase 2?', 'Yes. Every invoice is signed and sent to Fatoora by itself: tax invoices are cleared, simplified ones reported, and the QR code prints on every invoice and receipt. It is included in every plan.',
+   'هل يعمل مع المرحلة الثانية من زاتكا؟', 'نعم. تُوقّع كل فاتورة وتُرسل إلى منصة فاتورة تلقائيًا: الفواتير الضريبية تُعتمد والمبسطة تُبلّغ، ويُطبع رمز QR على كل فاتورة وإيصال. وهي مشمولة في كل الباقات.', 'sa'],
   ['Can I use erppluss outside Saudi Arabia?', "Yes. Choose your country at the top of the page or under Set Up for Your Country. We set up your country's tax rates, the tax number on your invoices, your currency and your chart of accounts, and this page shows prices in your currency. ZATCA e-invoicing is for Saudi Arabia.",
    'هل يمكنني استخدام erppluss خارج السعودية؟', 'نعم. اختر بلدك من أعلى الصفحة أو من قسم «مُعدّ لبلدك». نجهز نسب الضريبة في بلدك والرقم الضريبي على فواتيرك وعملتك ودليل الحسابات، وتظهر الأسعار في هذه الصفحة بعملتك. الفوترة الإلكترونية لزاتكا خاصة بالسعودية.'],
-  ['What is the difference between Standard and Premium?', 'Standard has the apps every business needs, and you add more when you need them. Premium includes every app and every connection, the Packing App and Warehouse Management, 15 users and 25 GB, with setup, data import and priority support included.',
-   'ما الفرق بين الباقة القياسية والمميزة؟', 'القياسية فيها التطبيقات التي يحتاجها كل نشاط، وتضيف المزيد عند الحاجة. المميزة تشمل كل التطبيقات وكل الربط وتطبيق التغليف وإدارة المستودعات و15 مستخدمًا و25 جيجابايت، مع الإعداد واستيراد البيانات والدعم المميز.'],
+  ['What is the difference between Basic, Pro and Premium?', 'Basic has the apps every business needs: invoicing, point of sale, purchasing, inventory, accounting and the tax return. Pro adds CRM, HR and payroll, projects, the support desk and the customer portal, with setup and staff training. Premium has every core app, including manufacturing, the Packing App, warehouse management and the AI assistant, with priority support.',
+   'ما الفرق بين الأساسية والاحترافية والمميزة؟', 'الأساسية فيها التطبيقات التي يحتاجها كل نشاط: الفواتير ونقطة البيع والمشتريات والمخزون والمحاسبة والإقرار الضريبي. الاحترافية تضيف إدارة علاقات العملاء والموارد البشرية والرواتب والمشاريع ومكتب الدعم وبوابة العملاء، مع الإعداد وتدريب الموظفين. المميزة فيها كل التطبيقات الأساسية، ومنها التصنيع وتطبيق التغليف وإدارة المستودعات والمساعد الذكي، مع الدعم المميز.'],
+  ['Why are add-ons and services not priced on this page?', 'Because they depend on your business: how many companies, counters and users you need, which stores and services you use, and what has to be connected. We look at your setup and send you a clear quotation.',
+   'لماذا لا تظهر أسعار الإضافات والخدمات في هذه الصفحة؟', 'لأنها تعتمد على نشاطك: عدد المنشآت ونقاط البيع والمستخدمين، والمتاجر والخدمات التي تستخدمها، وما يحتاج إلى ربط. نراجع احتياجك ونرسل لك عرض سعر واضحًا.'],
   ['Is everything in Arabic?', 'Every screen, invoice, receipt and report works in Arabic and English. Each user chooses their own language, so the cashier and the accountant can each work in theirs.',
    'هل كل شيء بالعربية؟', 'كل شاشة وفاتورة وإيصال وتقرير يعمل بالعربية والإنجليزية. كل مستخدم يختار لغته، فيعمل الكاشير والمحاسب كلٌّ بلغته.'],
   ['Where is my data kept?', 'On servers in Jeddah, Saudi Arabia, with a backup every night. Each business has its own separate database.',
    'أين تُحفظ بياناتي؟', 'على خوادم في جدة بالمملكة العربية السعودية، مع نسخة احتياطية كل ليلة. ولكل منشأة قاعدة بيانات مستقلة.'],
   ['Can I use it on my phone?', 'Yes. It runs in the browser on phone, tablet and PC, and you can add it to your home screen like an app. The live sales screen is made for the phone.',
    'هل يمكنني استخدامه على الجوال؟', 'نعم. يعمل في المتصفح على الجوال والتابلت والكمبيوتر، ويمكنك إضافته إلى الشاشة الرئيسية مثل التطبيق. وشاشة المبيعات المباشرة مصممة للجوال.'],
-  ['How many users, branches and warehouses?', 'Standard includes 5 users and 5 GB, Premium 15 users and 25 GB. Branches and warehouses have no limit. An extra user is {p:25} a month and an extra 5 GB is {p:15} a month.',
-   'كم عدد المستخدمين والفروع والمستودعات؟', 'القياسية تشمل 5 مستخدمين و5 جيجابايت، والمميزة 15 مستخدمًا و25 جيجابايت. الفروع والمستودعات بلا حد. المستخدم الإضافي {p:25} شهريًا، و5 جيجابايت إضافية بـ{p:15} شهريًا.'],
-  ['Can you move my data from my current system?', 'Yes. You can import items, customers and suppliers from Excel yourself, or we do the full setup and data import for you, opening balances included, for {p:499} once. Premium includes it.',
-   'هل تنقلون بياناتي من نظامي الحالي؟', 'نعم. يمكنك استيراد الأصناف والعملاء والموردين من Excel بنفسك، أو نقوم نحن بالإعداد الكامل واستيراد البيانات مع الأرصدة الافتتاحية مقابل {p:499} لمرة واحدة، وهو مشمول في المميزة.'],
+  ['How many users, branches and warehouses?', 'Basic includes 5 users and 5 GB, Pro 10 users and 15 GB, and Premium 15 users and 25 GB. Branches and warehouses have no limit. If you need more users or space, we add them to your quotation.',
+   'كم عدد المستخدمين والفروع والمستودعات؟', 'الأساسية تشمل 5 مستخدمين و5 جيجابايت، والاحترافية 10 مستخدمين و15 جيجابايت، والمميزة 15 مستخدمًا و25 جيجابايت. الفروع والمستودعات بلا حد. وإذا احتجت مستخدمين أو مساحة أكثر نضيفها إلى عرض السعر.'],
+  ['Can you move my data from my current system?', 'Yes. You can import items, customers and suppliers from Excel yourself. Pro and Premium include the full setup and data import, opening balances included. On Basic, ask for it and we add it to your quotation.',
+   'هل تنقلون بياناتي من نظامي الحالي؟', 'نعم. يمكنك استيراد الأصناف والعملاء والموردين من Excel بنفسك. والاحترافية والمميزة تشملان الإعداد الكامل واستيراد البيانات مع الأرصدة الافتتاحية. وفي الأساسية اطلبه ونضيفه إلى عرض السعر.'],
   ['Can I pay yearly?', 'Yes. A yearly plan costs the same as 10 months, so you get 2 months free.',
    'هل يمكنني الدفع سنويًا؟', 'نعم. الباقة السنوية بسعر 10 أشهر، أي شهران مجانًا.'],
-  ['Can I add more later?', 'Yes. Add any add-on from inside the system when you need it. You pay only for the rest of your current period.',
-   'هل يمكنني إضافة المزيد لاحقًا؟', 'نعم. أضف أي إضافة من داخل النظام عندما تحتاجها، وتدفع فقط عن المدة المتبقية من فترتك الحالية.'],
-  ['Do you build websites and online stores?', 'Yes. We build company websites, online stores and B2B catalogues and connect them to erppluss, so orders, quotations and enquiries arrive in your system by themselves.',
-   'هل تبنون المواقع والمتاجر الإلكترونية؟', 'نعم. نبني مواقع الشركات والمتاجر الإلكترونية وكتالوجات الجملة ونربطها بنظام erppluss، فتصل الطلبات وعروض الأسعار والاستفسارات إلى نظامك تلقائيًا.']
+  ['Can I add more later?', 'Yes. Move up to Pro or Premium at any time, and ask for any add-on when you need it.',
+   'هل يمكنني إضافة المزيد لاحقًا؟', 'نعم. انتقل إلى الاحترافية أو المميزة في أي وقت، واطلب أي إضافة عندما تحتاجها.'],
+  ['Do you build websites and online stores?', 'Yes. Our team builds websites and online stores and connects them to erppluss, so orders and enquiries arrive in your system by themselves. We also customise erppluss and connect it to the other software you use. Each one is quoted for your business.',
+   'هل تبنون المواقع والمتاجر الإلكترونية؟', 'نعم. يبني فريقنا المواقع والمتاجر الإلكترونية ويربطها بنظام erppluss، فتصل الطلبات والاستفسارات إلى نظامك تلقائيًا. كما نخصص erppluss ونربطه بالبرامج الأخرى التي تستخدمها، وكلٌّ منها بعرض سعر حسب نشاطك.']
 ];
+/* add-ons and connections (22 Dec 2026, owner: more companies and branches, National Address, Tabby, Tamara, Salla, Zid ...
+   shown apart from the core apps, without prices: we quote them) */
 const INT_GROUPS = [
-  [['payments'], 'Payments', 'المدفوعات', 'i-wallet'],
-  [['channels'], 'Online Stores and Marketplaces', 'المتاجر الإلكترونية والأسواق', 'i-cart'],
-  [['delivery'], 'Shipping and Messages', 'الشحن والرسائل', 'i-send'],
-  [['people', 'saudi'], 'Attendance and National Address', 'الحضور والعنوان الوطني', 'i-users']
+  [['company', 'branch', 'pos', 'users', 'storage'], 'Companies, Branches and Users', 'المنشآت والفروع والمستخدمون', 'i-bldg2'],
+  [['tabby', 'tamara', 'softpos', 'paylinks', 'stcpay'], 'Payments', 'المدفوعات', 'i-wallet'],
+  [['salla', 'zid', 'noon', 'trendyol', 'amazon'], 'Online Stores and Marketplaces', 'المتاجر الإلكترونية والأسواق', 'i-cart'],
+  [['shipping', 'whatsapp', 'sms'], 'Shipping and Messages', 'الشحن والرسائل', 'i-send'],
+  [['address', 'bio'], 'National Address and Fingerprint', 'العنوان الوطني والبصمة', 'i-pin']
 ];
+const BRANCH = {id: 'branch', inc: 1, en: 'Branches and warehouses', ar: 'الفروع والمستودعات',
+  de: 'As many branches and warehouses as you need, each with its own stock, in every plan.',
+  da: 'ما تحتاجه من الفروع والمستودعات، لكلٍّ منها مخزونه، في كل الباقات.'};
 const BUILD = [
-  [['pos', 'tabby', 'tamara'], 'Counters and Payments', 'نقاط البيع والمدفوعات'],
-  [['salla', 'zid', 'noon', 'trendyol', 'amazon', 'shipping', 'packing', 'wms', 'address'], 'Online Selling and Delivery', 'البيع الإلكتروني والتوصيل'],
-  [['sales', 'buying', 'stock', 'acct', 'assets', 'crm', 'projects', 'mfg', 'subcon', 'quality', 'support', 'maint', 'portal', 'company', 'assistant'], 'Modules', 'الوحدات'],
-  [['hr', 'bio', 'whatsapp'], 'People and Messages', 'الموظفون والرسائل'],
-  [['users', 'storage'], 'More Users and Space', 'مستخدمون ومساحة إضافية']
+  [['company', 'pos', 'users', 'storage'], 'Companies, Counters and Users', 'المنشآت ونقاط البيع والمستخدمون'],
+  [['tabby', 'tamara'], 'Payments', 'المدفوعات'],
+  [['salla', 'zid', 'noon', 'trendyol', 'amazon'], 'Online Stores and Marketplaces', 'المتاجر الإلكترونية والأسواق'],
+  [['shipping', 'whatsapp', 'address', 'bio'], 'Delivery, Messages and Devices', 'التوصيل والرسائل والأجهزة'],
+  [['sv-setup', 'sv-training', 'sv-support'], 'Services', 'الخدمات']
 ];
-/* Premium (22 Dec 2026, owner: "standard and premium"): every add-on below is included except more counters, companies,
-   users and space; ZATCA activation, setup and data import and priority support are included too */
-const PREM = {monthly: 799, users: 15, gb: 25};
-const PEXTRA = new Set(['pos', 'company', 'users', 'storage']);
 /* descriptions outside Saudi Arabia */
 const XDE = {hr: ['Attendance, leave, payroll, loans and end of service, with salary rules set up for your country.', 'الحضور والإجازات والرواتب والسلف ونهاية الخدمة، مع قواعد رواتب مُعدّة لبلدك.']};
 const SHORT = {tabby: ['Tabby', 'تابي'], tamara: ['Tamara', 'تمارا'], salla: ['Salla', 'سلة'], zid: ['Zid', 'زد'], noon: ['noon', 'نون'], trendyol: ['Trendyol', 'ترينديول'], amazon: ['Amazon', 'أمازون']};
 const joinL = (a, L) => a.length < 2 ? a.join('') : L === 'ar' ? `${a.slice(0, -1).join('، ')} و${a.at(-1)}` : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
-const connLine = () => { const c = Object.keys(SHORT).filter(avail); return c.length ? [`${joinL(c.map(i => SHORT[i][0]), 'en')} connected`, `ربط ${joinL(c.map(i => SHORT[i][1]), 'ar')}`] : null; };
-const PINC = () => [
-  [`${PREM.users} users and ${PREM.gb} GB`, `${PREM.users} مستخدمًا و${PREM.gb} جيجابايت`],
-  ['Every app: CRM, sales, purchasing, inventory, accounting, assets, projects, manufacturing, quality and support', 'كل التطبيقات: علاقات العملاء والمبيعات والمشتريات والمخزون والمحاسبة والأصول والمشاريع والتصنيع والجودة والدعم'],
-  ['HR and payroll with fingerprint attendance', 'الموارد البشرية والرواتب مع حضور البصمة'],
-  connLine(),
-  ['Packing App and Warehouse Management', 'تطبيق التغليف وإدارة المستودعات'],
-  ['WhatsApp messages and the AI assistant', 'رسائل واتساب والمساعد الذكي'],
-  K.id === 'SA' ? ['ZATCA Phase 2 activation, setup and data import', 'تفعيل زاتكا - المرحلة الثانية والإعداد واستيراد البيانات'] : ['Setup and data import', 'الإعداد واستيراد البيانات'],
-  ['Priority support: a reply within 2 working hours', 'دعم مميز: رد خلال ساعتين عمل'],
-  ['Shops: one POS counter included', 'المتاجر: نقطة بيع واحدة مشمولة']
-].filter(Boolean);
+const connLine = () => { const c = Object.keys(SHORT).filter(avail); return c.length ? [`Connections to ${joinL(c.map(i => SHORT[i][0]), 'en')}`, `الربط مع ${joinL(c.map(i => SHORT[i][1]), 'ar')}`] : null; };
 const A = Object.fromEntries(C.addons.map(a => [a.id, a]));
+/* services in the quotation list: setup, training and priority support (ids sv-...) */
+const SV = Object.fromEntries(C.services.map(s => ['sv-' + s.id, {...s, id: 'sv-' + s.id}]));
+const item = id => A[id] || SV[id];
 
 /* ---------- render ---------- */
 const ok = '<svg aria-hidden="true"><use href="#i-ok"/></svg>';
-$('#inc').innerHTML = INC.map(([e, a]) => `<li>${ok}${T(e, a)}</li>`).join('');
 const drawFaq = () => {
   $('#qs').innerHTML = FAQ.filter(f => !f[4] || K.id === 'SA').map(([q, p, qa, pa], i) => `<details${i ? '' : ' open'}><summary>${T(q, qa)}</summary>${T(p, pa, 'p')}</details>`).join('');
 };
-$('#svc').innerHTML = C.services.map(s => `<div class="spot">${T(tc(s.en), s.ar, 'b')}${T(s.de, s.da, 'p')}<em>${T(`{p:${s.p}}`, `{p:${s.p}}`)}${T(s.unit[0], s.unit[1], 'small')}</em></div>`).join('');
 
 const ready = C.cats.filter(c => !c.soon);
 $('#mq').innerHTML = [...ready, ...ready].map(c => T(tc(c.en), c.ar)).join('');
@@ -318,28 +347,43 @@ tabs.addEventListener('click', e => {
   nb.scrollIntoView({block: 'nearest', inline: 'nearest', behavior: RM ? 'auto' : 'smooth'});
 });
 
-const priceTag = a => a.one ? T(`{p:${a.one}} once`, `{p:${a.one}} مرة واحدة`) : T(`+{p:${a.m}}/mo`, `+{p:${a.m}}/شهر`);
-const intItem = a => `<li>${T(tc(a.en), a.ar, 'b')}<em>${priceTag(a)}</em>${T(a.de + (a.unit ? ` (${a.unit[0]})` : ''), a.da + (a.unit ? ` (${a.unit[1]})` : ''), 'small')}${a.soon ? T('Coming Soon', 'قريبًا', 'span', 'soon') : ''}</li>`;
-const grp = ([gs, en, ar, ic]) => {
-  const list = C.addons.filter(a => (gs.includes(a.g) && a.kind === 'integration' || (gs.includes(a.g) && a.id === 'bio')) && avail(a.id));
+const intItem = a => `<li>${T(tc(a.en), a.ar, 'b')}<em>${a.inc ? T('Included', 'مشمولة', 'span', 'inc') : ''}</em>${T(a.de, a.da, 'small')}` +
+  `${a.soon ? T('Coming Soon', 'قريبًا', 'span', 'soon') : a.inc ? '' : `<button type="button" class="aadd xb" data-xadd="${a.id}"></button>`}</li>`;
+const grp = ([ids, en, ar, ic]) => {
+  const list = ids.map(id => id === 'branch' ? BRANCH : A[id]).filter(a => a && avail(a.id));
   list.sort((x, y) => (x.soon ? 1 : 0) - (y.soon ? 1 : 0));
-  if (gs.includes('saudi') && !avail('address')) [en, ar] = ['Fingerprint Attendance', 'حضور البصمة'];
+  if (ids.includes('address') && !avail('address')) [en, ar] = ['Fingerprint Attendance', 'حضور البصمة'];
   return list.length ? `<div class="grp spot rv"><div class="gh"><svg aria-hidden="true"><use href="#${ic}"/></svg>${T(en, ar, 'h3')}</div><ul>${list.map(intItem).join('')}</ul></div>` : '';
 };
+/* three columns: companies + National Address | payments | online stores + shipping; then "Need something else?" */
 const drawInts = () => {
-  const g = INT_GROUPS.map(grp).filter(Boolean);
-  $('#ints').innerHTML = g.length > 3 ? g[0] + g[1] + `<div style="display:grid;gap:16px">${g[2]}${g[3]}</div>` : g.join('');
+  const g = INT_GROUPS.map(grp), cols = [g[0] + g[4], g[1], g[2] + g[3]].filter(Boolean);
+  $('#ints').style.setProperty('--n', cols.length);
+  $('#ints').innerHTML = cols.map(c => `<div class="icol">${c}</div>`).join('') +
+    `<div class="xc rv"><span class="ai c-mfg"><svg aria-hidden="true"><use href="#i-gear"/></svg></span><div>${T('Need Something Else?', 'تحتاج شيئًا آخر؟', 'h3')}` +
+    `${T('We customise erppluss to the way you work and connect it to the other software you use.', 'نخصص erppluss على طريقة عملك ونربطه بالبرامج الأخرى التي تستخدمها.', 'p')}</div>` +
+    `<a class="btn gold" href="#services">${T('See Our Services', 'شاهد خدماتنا')}<svg class="fl" aria-hidden="true"><use href="#i-arr"/></svg></a></div>`;
+  syncAdd();
 };
+/* "Add to Quote" ticks the add-on in the quotation list of the plan builder */
+$('#ints').addEventListener('click', e => {
+  const b = e.target.closest('[data-xadd]');
+  if (!b) return;
+  const box = $(`#a-${b.dataset.xadd}`);
+  if (!box || box.disabled) return;
+  box.checked = !box.checked;
+  box.dispatchEvent(new Event('input', {bubbles: true})); box.dispatchEvent(new Event('change', {bubbles: true}));
+});
 
-$('#addons').innerHTML = BUILD.map(([ids, en, ar]) => `<div class="bg">${T(en, ar, 'h4')}<div class="opts">` + ids.filter(id => A[id] && !A[id].soon).map(id => {
-  const a = A[id];
+$('#addons').innerHTML = BUILD.map(([ids, en, ar]) => `<div class="bg">${T(en, ar, 'h4')}<div class="opts">` + ids.filter(id => item(id) && !item(id).soon).map(id => {
+  const a = item(id);
   return `<label class="opt"><input type="checkbox" id="a-${id}" data-id="${id}"><span>${T(tc(a.en), a.ar, 'b')}${T(a.de, a.da, 'small').replace('<small', `<small id="d-${id}"`)}</span>` +
-    `<em>${a.qty ? `<input type="number" id="q-${id}" data-q="${id}" min="1" max="99" value="1" inputmode="numeric" aria-label="${esc(a.en)}: how many" disabled>` : ''}<span class="ap">+${nf(a.m)}</span></em></label>`;
+    `<em>${a.qty ? `<input type="number" id="q-${id}" data-q="${id}" min="1" max="99" value="1" inputmode="numeric" aria-label="${esc(a.en)}: how many" disabled>` : ''}<span class="ap"></span></em></label>`;
 }).join('') + '</div></div>').join('');
 
 /* ---------- apps (22 Dec 2026, owner: show everything erppluss has, as an app grid): included apps = the Basic plan list
    above; every other app comes from the price list (A), so names, prices and "Coming Soon" stay in step with it ---------- */
-const CATS = [['sales', 'Sales and Customers', 'المبيعات والعملاء'], ['ecom', 'Online Selling and Payments', 'البيع الإلكتروني والمدفوعات'], ['fin', 'Finance and Tax', 'المالية والضرائب'],
+const CATS = [['sales', 'Sales and Customers', 'المبيعات والعملاء'], ['fin', 'Finance and Tax', 'المالية والضرائب'],
   ['inv', 'Inventory and Purchasing', 'المخزون والمشتريات'], ['mfg', 'Manufacturing and Quality', 'التصنيع والجودة'],
   ['ppl', 'People and Services', 'الموظفون والخدمات'], ['prod', 'Productivity', 'الإنتاجية']];
 const APP_DEF = [
@@ -353,17 +397,6 @@ const APP_DEF = [
   {id: 'crm', c: 'sales', i: 'i-crm', s: ['CRM', 'علاقات العملاء']},
   {id: 'sales', c: 'sales', i: 'i-tag'},
   {id: 'portal', c: 'sales', i: 'i-portal'},
-  {id: 'salla', c: 'ecom', i: 'i-store'},
-  {id: 'zid', c: 'ecom', i: 'i-store'},
-  {id: 'noon', c: 'ecom', i: 'i-bag'},
-  {id: 'trendyol', c: 'ecom', i: 'i-bag'},
-  {id: 'amazon', c: 'ecom', i: 'i-bag'},
-  {id: 'tabby', c: 'ecom', i: 'i-card', s: ['Tabby', 'تابي']},
-  {id: 'tamara', c: 'ecom', i: 'i-card', s: ['Tamara', 'تمارا']},
-  {id: 'packing', c: 'ecom', i: 'i-scan'},
-  {id: 'wms', c: 'ecom', i: 'i-wh', s: ['Warehouse', 'المستودعات']},
-  {id: 'shipping', c: 'ecom', i: 'i-truck', s: ['Shipping', 'الشحن']},
-  {id: 'address', c: 'ecom', i: 'i-pin', s: ['National Address', 'العنوان الوطني']},
   {id: 'acc', c: 'fin', i: 'i-book', inc: 1, en: 'Accounting', ar: 'المحاسبة',
     de: 'Payments, journal entries, customer and supplier statements, profit and loss and the balance sheet.',
     da: 'المدفوعات والقيود اليومية وكشوف حساب العملاء والموردين وقائمة الدخل والميزانية العمومية.'},
@@ -372,7 +405,6 @@ const APP_DEF = [
   {id: 'zatca', c: 'fin', i: 'i-qr', s: ['ZATCA E‑Invoicing', 'فوترة زاتكا']},
   {id: 'acct', c: 'fin', i: 'i-bank'},
   {id: 'assets', c: 'fin', i: 'i-bldg'},
-  {id: 'company', c: 'fin', i: 'i-bldg2'},
   {id: 'stk', c: 'inv', i: 'i-box', inc: 1, en: 'Inventory', ar: 'المخزون',
     de: 'Items, barcodes, price lists, transfers and stock counts, with no limit on branches or warehouses.',
     da: 'الأصناف والباركود وقوائم الأسعار والتحويلات والجرد، بلا حد للفروع أو المستودعات.'},
@@ -380,50 +412,49 @@ const APP_DEF = [
     de: 'Supplier bills and expenses with their VAT, and what you owe each supplier.', da: 'فواتير الموردين والمصروفات مع ضريبتها، وما عليك لكل مورد.'},
   {id: 'stock', c: 'inv', i: 'i-layers'},
   {id: 'buying', c: 'inv', i: 'i-clip'},
+  {id: 'packing', c: 'inv', i: 'i-scan'},
+  {id: 'wms', c: 'inv', i: 'i-wh', s: ['Warehouse', 'المستودعات']},
   {id: 'mfg', c: 'mfg', i: 'i-factory'},
   {id: 'subcon', c: 'mfg', i: 'i-swap'},
   {id: 'quality', c: 'mfg', i: 'i-medal', s: ['Quality', 'الجودة']},
   {id: 'maint', c: 'mfg', i: 'i-wrench', s: ['Maintenance', 'الصيانة']},
   {id: 'hr', c: 'ppl', i: 'i-id'},
-  {id: 'bio', c: 'ppl', i: 'i-finger', s: ['Fingerprint', 'البصمة']},
   {id: 'projects', c: 'ppl', i: 'i-kanban', s: ['Projects', 'المشاريع']},
   {id: 'support', c: 'ppl', i: 'i-head', s: ['Support Desk', 'مكتب الدعم']},
   {id: 'dash', c: 'prod', i: 'i-chart', inc: 1, en: 'Live Dashboard', ar: 'اللوحة المباشرة',
     de: "Today's sales, money in, who owes you and your top items, on your phone.", da: 'مبيعات اليوم والمقبوضات ومن عليه مبالغ وأكثر الأصناف مبيعًا، على جوالك.'},
-  {id: 'assistant', c: 'prod', i: 'i-spark'},
-  {id: 'whatsapp', c: 'prod', i: 'i-wa', s: ['WhatsApp', 'واتساب']}
+  {id: 'assistant', c: 'prod', i: 'i-spark'}
 ];
 const APPS = APP_DEF.map(d => {
   const p = A[d.add || d.id];
   if (!d.inc && !p) return null;
   return {...d, en: d.en || tc(p.en), ar: d.ar || p.ar, de: d.de || p.de, da: d.da || p.da, soon: !d.inc && !!p.soon,
-    m: p && p.m, one: !d.inc && p && p.one, add: d.inc === 1 ? '' : (d.add || d.id)};
+    t: d.inc || d.id === 'zatca' ? 'b' : TIER_OF[d.id] || 'p'};
 }).filter(Boolean);
-const addBox = p => !p.add || p.soon ? null : p.add === 'zatca' ? $('#o-zatca') : $(`#a-${p.add}`);
 const appIco = p => `<span class="ai c-${p.c}"><svg aria-hidden="true"><use href="#${p.i}"/></svg>` +
-  (p.inc === 1 ? '<b class="ainc" aria-hidden="true"><svg><use href="#i-ok"/></svg></b>' : '') + '</span>';
+  (p.t === 'b' ? '<b class="ainc" aria-hidden="true"><svg><use href="#i-ok"/></svg></b>' : '') + '</span>';
 const appTag = p => p.soon ? T('Coming Soon', 'قريبًا', 'span', 'soon')
-  : p.inc === 1 ? T('Included', 'ضمن الباقة', 'span', 'atag inc')
-  : p.inc === 2 ? T('In Shop Plans', 'ضمن باقات المتاجر', 'span', 'atag inc')
-  : p.one ? T(`{p:${p.one}} once`, `{p:${p.one}} مرة واحدة`, 'span', 'atag')
-  : T(`+{p:${p.m}} a month`, `+{p:${p.m}} شهريًا`, 'span', 'atag');
+  : p.t === 'b' ? T('In Every Plan', 'في كل الباقات', 'span', 'atag inc')
+  : p.t === 'r' ? T('Pro and Premium', 'الاحترافية والمميزة', 'span', 'atag') : T('Premium', 'المميزة', 'span', 'atag');
 /* the apps offered in the visitor's country */
 const drawApps = () => {
   const out = K.id !== 'SA', shown = APPS.filter(p => avail(p.add || p.id)), live = shown.filter(p => !p.soon);
   const dsc = p => out && p.xde ? [p.xde, p.xda] : out && XDE[p.id] ? XDE[p.id] : [p.de, p.da];
   $('#a-n').textContent = live.length;
   $('#agrid').innerHTML = live.map(p => `<a class="at" href="#app-${p.id}" data-app="${p.id}">${appIco(p)}` +
-    `${T(p.s ? p.s[0] : p.en, p.s ? p.s[1] : p.ar, 'span', 'an')}${p.inc === 1 ? T(', included', '، ضمن الباقة', 'span', 'vh') : ''}</a>`).join('');
+    `${T(p.s ? p.s[0] : p.en, p.s ? p.s[1] : p.ar, 'span', 'an')}${p.t === 'b' ? T(', in every plan', '، في كل الباقات', 'span', 'vh') : ''}</a>`).join('');
   $('#a-all').innerHTML = CATS.map(([c, en, ar]) => { const ps = shown.filter(p => p.c === c); return !ps.length ? '' : `<div class="acat"><h3><i class="c-${c}" aria-hidden="true"></i>${T(en, ar)}</h3><div class="acards">` +
     ps.map(p => `<article class="ac" id="app-${p.id}">${appIco(p)}<div class="ah">${T(p.en, p.ar, 'h4')}${appTag(p)}</div>` +
-      `${T(...dsc(p), 'p')}${addBox(p) ? `<button type="button" class="aadd" data-add="${p.id}"></button>` : ''}</article>`).join('') + '</div></div>'; }).join('') +
-    `<a class="acon" href="#connect">${T('Payments, online stores, shipping and messages connect to erppluss too.', 'المدفوعات والمتاجر الإلكترونية والشحن والرسائل ترتبط أيضًا بنظام erppluss.')}` +
-    `<b>${T('See Connections', 'شاهد الربط')}<svg class="fl" aria-hidden="true"><use href="#i-arr"/></svg></b></a>`;
+      `${T(...dsc(p), 'p')}${p.t !== 'b' && !p.soon ? `<button type="button" class="aadd" data-tier="${p.t}"></button>` : ''}</article>`).join('') + '</div></div>'; }).join('') +
+    `<a class="acon" href="#connect">${T('More companies, branches and users, payments, online stores, shipping and messages are add-ons.', 'المنشآت والفروع والمستخدمون الإضافيون والمدفوعات والمتاجر الإلكترونية والشحن والرسائل تأتي كإضافات.')}` +
+    `<b>${T('See Add-Ons', 'شاهد الإضافات')}<svg class="fl" aria-hidden="true"><use href="#i-arr"/></svg></b></a>`;
 };
 const syncAdd = () => $$('.aadd').forEach(b => {
-  const p = APPS.find(x => x.id === b.dataset.add), on = addBox(p).checked;
+  const t = b.dataset.tier, box = t ? null : $(`#a-${b.dataset.xadd}`);
+  if (!t && !box) return;
+  const on = t ? RANK[tier()] >= RANK[t] : box.checked;
   b.classList.toggle('on', on);
-  b.innerHTML = on ? `<svg aria-hidden="true"><use href="#i-ok"/></svg>${esc(w('a_in'))}` : esc(w(p.id === 'pos' ? 'a_pos' : 'a_add'));
+  b.innerHTML = on ? `<svg aria-hidden="true"><use href="#i-ok"/></svg>${esc(w(t ? 'a_in' : 'x_in'))}` : esc(w(t ? (t === 'p' ? 'a_getp' : 'a_getr') : 'x_add'));
 });
 const aMore = $('#a-more');
 const showAll = open => { $('#a-all').hidden = !open; aMore.setAttribute('aria-expanded', String(open)); aMore.querySelector('span').textContent = w(open ? 'a_less' : 'a_more'); };
@@ -439,44 +470,40 @@ $('#agrid').addEventListener('click', e => {
   card.classList.remove('hl'); void card.offsetWidth; card.classList.add('hl');
 });
 $('#a-all').addEventListener('click', e => {
-  const b = e.target.closest('.aadd');
+  const b = e.target.closest('[data-tier]');
   if (!b) return;
-  const box = addBox(APPS.find(x => x.id === b.dataset.add));
-  if (!box.checked) { box.checked = true; box.dispatchEvent(new Event('change', {bubbles: true})); }
+  if (RANK[tier()] < RANK[b.dataset.tier]) { const r = $(b.dataset.tier === 'p' ? '#t-p' : '#t-r'); r.checked = true; r.dispatchEvent(new Event('change', {bubbles: true})); }
   syncAdd();
-  const opt = box.closest('.opt');
-  opt.scrollIntoView({block: 'center', behavior: RM ? 'auto' : 'smooth'});
-  opt.classList.remove('flash'); void opt.offsetWidth; opt.classList.add('flash');
+  $('.plan').scrollIntoView({block: 'center', behavior: RM ? 'auto' : 'smooth'});
 });
 
-/* ---------- websites, online stores and automations we build (22 Dec 2026, owner: "we will set up all the software they
-   need ... connected to the ERP with automatic billing and all automations"); one-time prices in SAR ---------- */
+/* ---------- websites, online stores and automations we build (22 Dec 2026): common service names, no prices on the
+   page; each one is quoted after we look at the customer's setup ---------- */
 const SITES = [
-  {id: 'web', i: 'i-web', c: 'c-sales', p: 2499, from: 1, u: ['one time', 'مرة واحدة'], en: 'Company Website', ar: 'موقع الشركة',
-    de: 'A fast company website in Arabic and English on your own domain. Its enquiry and quotation forms create the lead in your erppluss CRM.',
-    da: 'موقع سريع لشركتك بالعربية والإنجليزية على نطاقك الخاص، ونماذج الاستفسار وطلب عرض السعر فيه تُنشئ العميل المحتمل في نظام erppluss.'},
-  {id: 'store', i: 'i-store', c: 'c-ecom', p: 2999, from: 1, need: 'salla', u: ['one time', 'مرة واحدة'], en: 'Online Store on Salla or Zid', ar: 'متجر إلكتروني على سلة أو زد',
-    de: 'Your store set up with products, photos, categories, payments and delivery, and connected, so every order becomes an invoice and stock stays in step.',
-    da: 'نجهز متجرك بالمنتجات والصور والتصنيفات والدفع والتوصيل ونربطه، فتتحول كل طلبية إلى فاتورة ويبقى المخزون متطابقًا.'},
-  {id: 'b2b', i: 'i-book', c: 'c-inv', p: 3999, from: 1, u: ['one time', 'مرة واحدة'], en: 'B2B Catalogue Website', ar: 'موقع كتالوج للجملة',
-    de: 'A catalogue for business customers: they choose items and ask for a quotation, and erppluss creates the customer, the quotation and the follow-up.',
-    da: 'كتالوج لعملاء المنشآت: يختارون الأصناف ويطلبون عرض سعر، فيُنشئ erppluss العميل وعرض السعر والمتابعة.'},
-  {id: 'acc', i: 'i-card', c: 'c-fin', p: 499, u: ['per account', 'لكل حساب'], en: 'Seller and Payment Accounts', ar: 'حسابات البيع والدفع',
-    de: 'We open your marketplace seller accounts and apply for payment and instalment accounts, then connect them. Accounts you already have are connected free.',
-    da: 'نفتح حساباتك كبائع في الأسواق الإلكترونية ونقدّم على حسابات الدفع والتقسيط، ثم نربطها. والحسابات الموجودة لديك نربطها مجانًا.'},
-  {id: 'upload', i: 'i-tag', c: 'c-prod', p: 499, u: ['per 100 products', 'لكل 100 منتج'], en: 'Product Upload', ar: 'رفع المنتجات',
-    de: 'Titles and descriptions in Arabic and English written for search, photos on a white background, categories and prices on every channel.',
-    da: 'عناوين وأوصاف بالعربية والإنجليزية مكتوبة لمحركات البحث، وصور بخلفية بيضاء، والتصنيفات والأسعار في كل قناة.'},
-  {id: 'auto', i: 'i-flow', c: 'c-mfg', p: 250, u: ['per hour', 'للساعة'], en: 'Automations and Workflows', ar: 'الأتمتة وسير العمل',
-    de: 'Automatic billing, approvals, payment reminders, WhatsApp messages, daily reports and workflows made for the way your business works.',
-    da: 'فوترة آلية، واعتمادات، وتذكيرات دفع، ورسائل واتساب، وتقارير يومية، وسير عمل مصمم لطريقة عمل نشاطك.'}
+  {id: 'web', i: 'i-web', c: 'c-sales', en: 'Website Design', ar: 'تصميم المواقع',
+    de: 'A fast, modern website for your business in Arabic and English, on your own domain. Enquiries and orders from it go straight into erppluss.',
+    da: 'موقع حديث وسريع لنشاطك بالعربية والإنجليزية على نطاقك الخاص، وتصل الاستفسارات والطلبات منه مباشرة إلى erppluss.'},
+  {id: 'store', i: 'i-store', c: 'c-ecom', en: 'E-Commerce Store', ar: 'المتجر الإلكتروني',
+    de: 'Your online store set up with products, payments and delivery, and connected to erppluss, so every order becomes an invoice and stock stays in step.',
+    da: 'نجهز متجرك الإلكتروني بالمنتجات والدفع والتوصيل ونربطه بنظام erppluss، فتتحول كل طلبية إلى فاتورة ويبقى المخزون متطابقًا.'},
+  {id: 'acc', i: 'i-card', c: 'c-fin', en: 'Seller and Payment Accounts', ar: 'حسابات البيع والدفع',
+    de: 'We open your seller accounts on online marketplaces and apply for payment and instalment accounts, then connect them. Accounts you already have are connected for you.',
+    da: 'نفتح حساباتك كبائع في الأسواق الإلكترونية ونقدّم على حسابات الدفع والتقسيط، ثم نربطها. والحسابات الموجودة لديك نربطها لك.'},
+  {id: 'upload', i: 'i-tag', c: 'c-prod', en: 'Product Listing', ar: 'إدراج المنتجات',
+    de: 'Product titles and descriptions in Arabic and English, clear photos, categories and prices, listed on your store and marketplaces.',
+    da: 'عناوين وأوصاف المنتجات بالعربية والإنجليزية، وصور واضحة، والتصنيفات والأسعار، مُدرجة في متجرك والأسواق الإلكترونية.'},
+  {id: 'custom', i: 'i-gear', c: 'c-inv', en: 'Customisation and Integrations', ar: 'التخصيص والربط',
+    de: 'Your own screens, fields, reports and print formats, and erppluss connected to the other software you use.',
+    da: 'شاشات وحقول وتقارير ونماذج طباعة خاصة بك، وربط erppluss بالبرامج الأخرى التي تستخدمها.'},
+  {id: 'auto', i: 'i-flow', c: 'c-mfg', en: 'Automation and Workflows', ar: 'الأتمتة وسير العمل',
+    de: 'Automatic billing, approvals, payment reminders, WhatsApp messages, daily reports and workflows set up for the way your business works.',
+    da: 'فوترة آلية وموافقات وتذكيرات دفع ورسائل واتساب وتقارير يومية وسير عمل نجهزه حسب طريقة عمل نشاطك.'}
 ];
 const drawSites = () => {
-  $('#sites').innerHTML = SITES.filter(s => !s.need || avail(s.need)).map(s => `<article class="site spot rv"><span class="ai ${s.c}"><svg aria-hidden="true"><use href="#${s.i}"/></svg></span>` +
-    `${T(s.en, s.ar, 'h3')}${T(s.de, s.da, 'p')}<p class="sp">${s.from ? T(`From {p:${s.p}}`, `تبدأ من {p:${s.p}}`, 'b') : T(`{p:${s.p}}`, `{p:${s.p}}`, 'b')}${T(s.u[0], s.u[1], 'small')}</p>` +
-    `<button type="button" class="sbtn" data-s="${s.id}">${T('Ask About This', 'اسأل عن هذه الخدمة')}</button></article>`).join('');
+  $('#sites').innerHTML = SITES.map(s => `<article class="site spot rv"><span class="ai ${s.c}"><svg aria-hidden="true"><use href="#${s.i}"/></svg></span>` +
+    `${T(s.en, s.ar, 'h3')}${T(s.de, s.da, 'p')}<button type="button" class="sbtn" data-s="${s.id}">${T('Ask for a Quote', 'اطلب عرض سعر')}</button></article>`).join('');
 };
-/* "Ask About This" fills the enquiry with the service and goes to it */
+/* "Ask for a Quote" fills the enquiry with the service and goes to it */
 $('#sites').addEventListener('click', e => {
   const b = e.target.closest('[data-s]');
   if (!b) return;
@@ -515,11 +542,16 @@ const kSetup = () => {
   if (sa) s.push(['VAT return figures for each period, ready to file', 'أرقام الإقرار الضريبي لكل فترة، جاهزة للتقديم']);
   else if (K.tax || xx) s.push([`${xx ? 'A tax' : K.tax[0]} report for each filing period`, `تقرير ${xx ? 'ضريبي' : K.tax[1]} لكل فترة إقرار`]);
   s.push(xx ? ['Your own currency, with other currencies for imports', 'عملتك، مع عملات أخرى للاستيراد'] : [`${K.lc[0]} as your main currency, with other currencies for imports`, `${K.lc[1]} عملةً رئيسية، مع عملات أخرى للاستيراد`]);
+  if (xx) s.push(['Tell us your country and we confirm the setup on a call', 'أخبرنا ببلدك ونؤكد لك الإعداد في مكالمة']);
+  return s;
+};
+/* country extras that come with Pro/Premium or as quoted add-ons */
+const kExtra = () => {
+  const sa = K.id === 'SA', s = [];
+  s.push(sa ? ['Payroll with GOSI and the WPS bank file, with Pro and Premium', 'الرواتب مع التأمينات الاجتماعية وملف حماية الأجور، في الباقتين الاحترافية والمميزة'] : ['Payroll with your salary rules and end of service, with Pro and Premium', 'الرواتب بقواعد رواتبك ونهاية الخدمة، في الباقتين الاحترافية والمميزة']);
   if (sa) s.push(['National Address lookup from the short address', 'البحث في العنوان الوطني بالعنوان المختصر']);
-  s.push(sa ? ['Payroll with GOSI and the WPS bank file', 'الرواتب مع التأمينات الاجتماعية وملف حماية الأجور'] : ['Payroll with your salary rules and end of service', 'الرواتب بقواعد رواتبك ونهاية الخدمة']);
   const c = connLine();
   if (c) s.push(c);
-  if (xx) s.push(['Tell us your country and we confirm the setup on a call', 'أخبرنا ببلدك ونؤكد لك الإعداد في مكالمة']);
   return s;
 };
 const drawCountry = () => {
@@ -530,7 +562,8 @@ const drawCountry = () => {
   $('#ctry-k').textContent = K.s[L];
   $('#ctry').setAttribute('aria-label', `${w('ctry_l')}: ${K[lang]}`);
   $('#k-card').innerHTML = `${T(K.en, K.ar, 'h3')}<dl class="kf">${kRows().map(r => `<div>${T(r[0], r[1], 'dt')}${T(r[2], r[3], 'dd')}</div>`).join('')}</dl>` +
-    `${T('We Set Up for You', 'نجهز لك', 'h4')}<ul class="ks">${kSetup().map(([e, a]) => `<li>${ok}${T(e, a)}</li>`).join('')}</ul>`;
+    `${T('We Set Up for You', 'نجهز لك', 'h4')}<ul class="ks">${kSetup().map(([e, a]) => `<li>${ok}${T(e, a)}</li>`).join('')}</ul>` +
+    `${T('Also Available', 'متاح أيضًا', 'h4', 'kxh')}<ul class="ks kx">${kExtra().map(([e, a]) => `<li><svg aria-hidden="true"><use href="#i-plus"/></svg>${T(e, a)}</li>`).join('')}</ul>`;
   $('#zatca').hidden = !sa;
   $$('a[href="#zatca"]').forEach(a => { a.hidden = !sa; });
   if (!sa) {
@@ -605,7 +638,6 @@ step(); if (!RM) setInterval(step, 1500);
 /* ---------- plan builder ---------- */
 let plan = null, planWa = '';
 const yearly = () => $('#b-y').checked;
-const prem = () => $('#t-p').checked;
 /* the country name for the request (Other Country: what the visitor typed in the form) */
 const cName = L => K.id === 'XX' ? ($('#dm-ctry').value.trim() || K[L]) : K[L];
 /* Premium ticks (and locks) every add-on it includes; going back to Standard gives back the visitor's own choice */
@@ -614,66 +646,52 @@ const lockTo = (cb, on) => {
   else if (!on && cb.disabled) { cb.disabled = false; cb.checked = cb.dataset.u === '1'; }
 };
 const syncBuild = () => {
-  const P = prem(), sa = K.id === 'SA';
+  const t = tier();
   $$('#addons .opt').forEach(o => {
-    const cb = o.querySelector('input[type=checkbox]'), id = cb.dataset.id, inc = P && !PEXTRA.has(id), x = XDE[id];
+    const cb = o.querySelector('input[type=checkbox]'), id = cb.dataset.id, inc = !!SVC_IN[id] && RANK[t] >= RANK[SVC_IN[id]];
     o.hidden = !avail(id);
     lockTo(cb, inc);
     if (o.hidden && !inc) cb.checked = false;
     o.classList.toggle('inc', inc);
-    o.querySelector('.ap').textContent = inc ? w('incd') : `+${nf(conv(A[id].m))}`;
-    if (x) { const d = $(`#d-${id}`); d.dataset.en = sa ? A[id].de : x[0]; d.dataset.ar = sa ? A[id].da : x[1]; }
+    o.querySelector('.ap').textContent = inc ? w('incd') : '';
   });
   $$('#addons .bg').forEach(g => { g.hidden = !g.querySelector('.opt:not([hidden])'); });
-  $('#o-zatca').closest('.opt').hidden = !sa;
-  ['#o-zatca', '#o-setup'].forEach(id => {
-    const cb = $(id), o = cb.closest('.opt'), em = o.querySelector('em');
-    lockTo(cb, P);
-    o.classList.toggle('inc', P);
-    em.textContent = P ? w('incd') : nf(conv(+em.dataset.pn));
-  });
-  $('#inc').innerHTML = (P ? PINC() : INC).map(([e, a]) => `<li>${ok}${T(e, a)}</li>`).join('');
-  $('#p-badge').hidden = !P;
+  $('#inc').innerHTML = tierInc(t).map(([e, a]) => `<li>${ok}${T(e, a)}</li>`).join('');
+  $('#p-badge').hidden = t !== 'p';
 };
 const calc = () => {
-  const y = yearly(), k = y ? C.yearly : 1, P = prem(), sa = K.id === 'SA', lines = [], cur = v => `${nf(v, 2)} ${CC[lang]}`;
-  let sub = conv(P ? PREM.monthly : C.basic.monthly) * k;
-  lines.push({en: W.en[P ? 'prem_l' : 'std_l'], ar: W.ar[P ? 'prem_l' : 'std_l'], p: sub});
-  if (P) lines.push({en: W.en.all_inc, ar: W.ar.all_inc, p: null});
+  const y = yearly(), k = y ? C.yearly : 1, t = tier(), x = TIERS[t], sa = K.id === 'SA', cur = v => `${nf(v, 2)} ${CC[lang]}`;
+  const sub = conv(x.monthly) * k, lines = [{en: `${x.en} Plan`, ar: `الباقة ${x.ar}`, p: sub}], quote = [];
   $$('#addons input[type=checkbox]').forEach(cb => {
-    const a = A[cb.dataset.id], q = $(`#q-${a.id}`), inc = P && !PEXTRA.has(a.id), off = cb.closest('.opt').hidden;
+    const a = item(cb.dataset.id), q = $(`#q-${cb.dataset.id}`), off = cb.closest('.opt').hidden, inc = cb.disabled;
     if (q) q.disabled = !cb.checked || inc || off;
-    if (!cb.checked || inc || off) return;
-    const n = q ? Math.max(1, Math.min(99, parseInt(q.value, 10) || 1)) : 1, p = conv(a.m) * n * k;
-    sub += p; lines.push({en: tc(a.en) + (n > 1 ? ` × ${n}` : ''), ar: a.ar + (n > 1 ? ` × ${n}` : ''), p});
+    if (!cb.checked || off) return;
+    const n = q ? Math.max(1, Math.min(99, parseInt(q.value, 10) || 1)) : 1;
+    (inc ? lines : quote).push({en: tc(a.en) + (n > 1 ? ` × ${n}` : ''), ar: a.ar + (n > 1 ? ` × ${n}` : ''), p: null});
   });
   const vat = sa ? sub * C.vat / 100 : 0;
-  const one = P ? 0 : (sa && $('#o-zatca').checked ? conv(A.zatca.one) : 0) + ($('#o-setup').checked ? conv(C.services[0].p) : 0);
   $('#sum-l').innerHTML = lines.map(l => `<li>${T(l.en, l.ar)}<b>${l.p == null ? T(W.en.incd, W.ar.incd) : nf(l.p, 2)}</b></li>`).join('');
-  applyText($('#sum-l'));
+  $('#sum-q').innerHTML = quote.map(l => `<li>${T(l.en, l.ar)}<b>${T(W.en.quote, W.ar.quote)}</b></li>`).join('');
+  $('#s-q').hidden = !quote.length;
+  applyText($('#sum-l')); applyText($('#sum-q'));
   $('#s-sub-r').hidden = $('#s-vat-r').hidden = !sa;
   $('#s-sub').textContent = cur(sub);
   $('#s-vat').textContent = cur(vat);
   $('#s-tot').textContent = cur(sub + vat);
   $('#s-per').textContent = w(y ? 'tot_y' : 'tot_m');
-  $('#s-one-r').hidden = !one;
-  $('#s-one').textContent = cur(one * (sa ? 1 + C.vat / 100 : 1));
-  $('#p-name').textContent = w(P ? 'prem' : 'std');
-  $('#p-basic').textContent = nf(conv(P ? PREM.monthly : C.basic.monthly) * k);
+  $('#p-name').textContent = x[lang === 'ar' ? 'ar' : 'en'];
+  $('#p-basic').textContent = nf(conv(x.monthly) * k);
   $('#p-per').textContent = w(y ? 'yr' : 'mo');
-  $('#t-sp').textContent = mny(conv(C.basic.monthly) * k);
-  $('#t-pp').textContent = mny(conv(PREM.monthly) * k);
-  plan = {y, P, sa, lines, sub, vat, one};
+  $('#t-bp').textContent = mny(conv(TIERS.b.monthly) * k);
+  $('#t-rp').textContent = mny(conv(TIERS.r.monthly) * k);
+  $('#t-pp').textContent = mny(conv(TIERS.p.monthly) * k);
+  plan = {y, t, sa, lines, quote, sub, vat};
   planWa = [w('wa_plan'), `${w('d_country')}: ${cName(lang)}`, ...planRows(lang).map(([a, b]) => `${a}: ${b}`)].join('\n');
   $('#send').href = `https://wa.me/${WA}?text=${encodeURIComponent(planWa)}`;
 };
 $('.pg').addEventListener('input', e => {
   const t = e.target;
   if (t.dataset.q) { const cb = $(`#a-${t.dataset.q}`); if (!cb.checked && !cb.disabled) cb.checked = true; }
-  if (t.id === 'a-subcon' && t.checked) $('#a-mfg').checked = true;
-  if (t.id === 'a-mfg' && !t.checked && !$('#a-subcon').disabled) $('#a-subcon').checked = false;
-  if (t.id === 'a-bio' && t.checked) $('#a-hr').checked = true;
-  if (t.id === 'a-hr' && !t.checked && !$('#a-bio').disabled) $('#a-bio').checked = false;
   calc();
 });
 $('.pg').addEventListener('change', e => {
@@ -733,9 +751,9 @@ const drawTypes = () => {
 /* the plan built on the page: rows for the form, and text for the CRM (always English, the team reads it there) */
 const planRows = L => {
   const p = plan, V = W[L], cur = v => `${nf(v, 2)} ${CC[L]}`, per = V[p.y ? 'tot_y' : 'tot_m'];
-  return [[`${p.lines[0][L]} (${V[p.y ? 'bill_y' : 'bill_m']})`, cur(p.lines[0].p)], ...p.lines.slice(1).map(l => [`+ ${l[L]}`, l.p == null ? V.incd : cur(l.p)]),
+  return [[`${p.lines[0][L]} (${V[p.y ? 'bill_y' : 'bill_m']})`, cur(p.lines[0].p)],
     ...(p.sa ? [[V.bvat, cur(p.sub)], [`${per} (${V.incl})`, cur(p.sub + p.vat)]] : [[per, cur(p.sub)]]),
-    ...(p.one ? [[p.sa ? `${V.once} (${V.incl})` : V.once, cur(p.one * (p.sa ? 1 + C.vat / 100 : 1))]] : [])];
+    ...p.lines.slice(1).map(l => [`+ ${l[L]}`, V.incd]), ...p.quote.map(l => [`+ ${l[L]}`, V.quote])];
 };
 const planText = L => [`${W[L].d_country}: ${cName(L)}`, ...planRows(L).map(([a, b]) => `${a}: ${b}`)].join('\n');
 const dmPlan = () => {
