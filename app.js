@@ -12,7 +12,7 @@ const nf = (n, d) => n.toLocaleString('en-US', {minimumFractionDigits: d ?? (n %
 /* ---------- words used by the script ---------- */
 const W = {
   en: {lang: 'العربية', soon: 'Coming Soon', sar: 'SAR', mo: 'a month', yr: 'a year', tot_m: 'Total a Month', tot_y: 'Total a Year',
-    basic_l: 'Basic Plan', per: 'per', wa_demo: 'Hello, I would like a demo of erppluss.', wa_plan: 'Hello, I am interested in erppluss. This is the plan I built:',
+    basic_l: 'Standard Plan', per: 'per', wa_demo: 'Hello, I would like a demo of erppluss.', wa_plan: 'Hello, I am interested in erppluss. This is the plan I built:',
     once: 'One-Time', incl: 'incl. VAT', x: '×', bill_m: 'monthly', bill_y: 'yearly', reported: 'Reported', cleared: 'Cleared', t_h: 'Reported to ZATCA', t_h2: 'Cleared by ZATCA',
     choose: 'Choose…', other: 'Other', bvat: 'Before VAT', sending: 'Sending…',
     sent_msg: 'Thank you. Your request {ref} has reached our team. We will call you to book your demo.',
@@ -28,9 +28,12 @@ const W = {
     bad_type: 'Please choose Company or Individual.', ph_vat: '15 digits', ph_cr: '10 digits', ph_bno: '4 digits', ph_zip: '5 digits',
     d_req: 'Request as', d_co: 'Company', d_in: 'Individual', d_coN: 'Company (as in CR)', d_vat: 'VAT number', d_novat: 'Not registered for VAT',
     d_cr: 'CR number', d_addr: 'National address', d_email: 'E-mail', wa_enq: 'Hello, I have a question about erppluss.', e_q: 'Question',
-    a_add: 'Add to My Plan', a_pos: 'Add a Counter', a_in: 'In Your Plan', a_more: 'See All Apps and What Each One Does', a_less: 'Hide the Details'},
+    a_add: 'Add to My Plan', a_pos: 'Add a Counter', a_in: 'In Your Plan', a_more: 'See All Apps and What Each One Does', a_less: 'Hide the Details',
+    std: 'Standard', prem: 'Premium', std_l: 'Standard Plan', prem_l: 'Premium Plan', incd: 'Included', all_inc: 'All apps and connections',
+    d_country: 'Country', d_tax: 'Tax number', d_reg: 'Registration number', d_caddr: 'Address', d_notax: 'Not registered for tax',
+    bad_tax: 'Please enter your tax number, or tick Not Registered for Tax.', svc_msg: 'I would like: {s}', ctry_l: 'Country'},
   ar: {lang: 'English', soon: 'قريبًا', sar: 'ريال', mo: 'شهريًا', yr: 'سنويًا', tot_m: 'الإجمالي شهريًا', tot_y: 'الإجمالي سنويًا',
-    basic_l: 'الباقة الأساسية', per: 'لكل', wa_demo: 'مرحبًا، أرغب في عرض تجريبي لنظام erppluss.', wa_plan: 'مرحبًا، أنا مهتم بنظام erppluss. هذه الباقة التي اخترتها:',
+    basic_l: 'الباقة القياسية', per: 'لكل', wa_demo: 'مرحبًا، أرغب في عرض تجريبي لنظام erppluss.', wa_plan: 'مرحبًا، أنا مهتم بنظام erppluss. هذه الباقة التي اخترتها:',
     once: 'لمرة واحدة', incl: 'شامل الضريبة', x: '×', bill_m: 'شهري', bill_y: 'سنوي', reported: 'مُبلّغة', cleared: 'معتمدة', t_h: 'تم الإبلاغ إلى زاتكا', t_h2: 'اعتمدتها زاتكا',
     choose: 'اختر…', other: 'أخرى', bvat: 'قبل الضريبة', sending: 'جارٍ الإرسال…',
     sent_msg: 'شكرًا لك. وصل طلبك {ref} إلى فريقنا، وسنتصل بك لحجز العرض التجريبي.',
@@ -46,11 +49,82 @@ const W = {
     bad_type: 'يرجى اختيار شركة أو فرد.', ph_vat: '15 رقمًا', ph_cr: '10 أرقام', ph_bno: '4 أرقام', ph_zip: '5 أرقام',
     d_req: 'نوع الطلب', d_co: 'شركة أو مؤسسة', d_in: 'فرد', d_coN: 'المنشأة (كما في السجل التجاري)', d_vat: 'الرقم الضريبي', d_novat: 'غير مسجلة في ضريبة القيمة المضافة',
     d_cr: 'رقم السجل التجاري', d_addr: 'العنوان الوطني', d_email: 'البريد الإلكتروني', wa_enq: 'مرحبًا، لدي سؤال عن نظام erppluss.', e_q: 'السؤال',
-    a_add: 'أضف إلى باقتي', a_pos: 'أضف نقطة بيع', a_in: 'ضمن باقتك', a_more: 'شاهد كل التطبيقات وما يقدمه كل منها', a_less: 'إخفاء التفاصيل'}
+    a_add: 'أضف إلى باقتي', a_pos: 'أضف نقطة بيع', a_in: 'ضمن باقتك', a_more: 'شاهد كل التطبيقات وما يقدمه كل منها', a_less: 'إخفاء التفاصيل',
+    std: 'القياسية', prem: 'المميزة', std_l: 'الباقة القياسية', prem_l: 'الباقة المميزة', incd: 'مشمول', all_inc: 'كل التطبيقات والربط',
+    d_country: 'الدولة', d_tax: 'الرقم الضريبي', d_reg: 'رقم التسجيل', d_caddr: 'العنوان', d_notax: 'غير مسجلة ضريبيًا',
+    bad_tax: 'يرجى إدخال الرقم الضريبي، أو اختيار «غير مسجلة ضريبيًا».', svc_msg: 'أرغب في: {s}', ctry_l: 'الدولة'}
 };
 const w = k => W[lang][k];
 /* Title Case for English names from the price list (AP: short words stay lowercase; brand names as written) */
 const SMALL = new Set(['a', 'an', 'and', 'as', 'at', 'but', 'by', 'for', 'in', 'nor', 'of', 'on', 'or', 'the', 'to', 'via']), KEEP = new Set(['noon', 'erppluss', 'mm', 'kg', 'ml']);
+/* ---------- countries (22 Dec 2026, owner: "we can set this up anywhere in the world"): each country's tax, tax number,
+   currency and what we set up. The price list stays in SAR; prices show in the visitor's currency: the Gulf currencies at
+   their rate, US dollars everywhere else. Tax facts checked 22 Dec 2026. ---------- */
+const CUR = {
+  SAR: {r: 1, d: 0, en: 'SAR', ar: 'ريال', ne: 'Saudi riyals', na: 'بالريال السعودي'},
+  AED: {r: 3.6725 / 3.75, d: 0, en: 'AED', ar: 'درهم', ne: 'UAE dirhams', na: 'بالدرهم الإماراتي'},
+  QAR: {r: 3.64 / 3.75, d: 0, en: 'QAR', ar: 'ريال قطري', ne: 'Qatari riyals', na: 'بالريال القطري'},
+  KWD: {r: 0.307 / 3.75, d: 1, en: 'KWD', ar: 'دينار كويتي', ne: 'Kuwaiti dinars', na: 'بالدينار الكويتي'},
+  BHD: {r: 0.376 / 3.75, d: 1, en: 'BHD', ar: 'دينار بحريني', ne: 'Bahraini dinars', na: 'بالدينار البحريني'},
+  OMR: {r: 0.3845 / 3.75, d: 1, en: 'OMR', ar: 'ريال عماني', ne: 'Omani rials', na: 'بالريال العماني'},
+  USD: {r: 1 / 3.75, d: 0, en: 'USD', ar: 'دولار', ne: 'US dollars', na: 'بالدولار الأمريكي'}
+};
+const VAT_ = ['VAT', 'ضريبة القيمة المضافة'], ZERO = ['0% and exempt supplies', 'نسبة صفرية وتوريدات معفاة'], GST = ['GST', 'ضريبة السلع والخدمات (GST)'];
+/* f = the country's name in erppluss (the server knows the same list); s = short name for the header; a = Arabic is an
+   official language there; lc = its currency */
+const KS = [
+  {id: 'SA', f: 'Saudi Arabia', en: 'Saudi Arabia', ar: 'المملكة العربية السعودية', s: ['KSA', 'السعودية'], cur: 'SAR', a: 1, tax: VAT_, rate: 15, more: ZERO,
+    tid: ['VAT number (15 digits)', 'الرقم الضريبي (15 رقمًا)'], lc: ['Saudi riyal (SAR)', 'الريال السعودي'], tz: ['Asia/Riyadh']},
+  {id: 'AE', f: 'United Arab Emirates', en: 'United Arab Emirates', ar: 'الإمارات العربية المتحدة', s: ['UAE', 'الإمارات'], cur: 'AED', a: 1, tax: VAT_, rate: 5, more: ZERO,
+    tid: ['TRN (tax registration number)', 'رقم التسجيل الضريبي (TRN)'], lc: ['UAE dirham (AED)', 'الدرهم الإماراتي'], tz: ['Asia/Dubai']},
+  {id: 'QA', f: 'Qatar', en: 'Qatar', ar: 'قطر', s: ['Qatar', 'قطر'], cur: 'QAR', a: 1, lc: ['Qatari riyal (QAR)', 'الريال القطري'], tz: ['Asia/Qatar']},
+  {id: 'KW', f: 'Kuwait', en: 'Kuwait', ar: 'الكويت', s: ['Kuwait', 'الكويت'], cur: 'KWD', a: 1, lc: ['Kuwaiti dinar (KWD)', 'الدينار الكويتي'], tz: ['Asia/Kuwait']},
+  {id: 'BH', f: 'Bahrain', en: 'Bahrain', ar: 'البحرين', s: ['Bahrain', 'البحرين'], cur: 'BHD', a: 1, tax: VAT_, rate: 10, more: ZERO,
+    tid: ['VAT account number', 'رقم حساب ضريبة القيمة المضافة'], lc: ['Bahraini dinar (BHD)', 'الدينار البحريني'], tz: ['Asia/Bahrain']},
+  {id: 'OM', f: 'Oman', en: 'Oman', ar: 'سلطنة عُمان', s: ['Oman', 'عُمان'], cur: 'OMR', a: 1, tax: VAT_, rate: 5, more: ZERO,
+    tid: ['VATIN (VAT number)', 'رقم التعريف الضريبي (VATIN)'], lc: ['Omani rial (OMR)', 'الريال العماني'], tz: ['Asia/Muscat']},
+  {id: 'EG', f: 'Egypt', en: 'Egypt', ar: 'مصر', s: ['Egypt', 'مصر'], cur: 'USD', a: 1, tax: VAT_, rate: 14, more: ['5% on some goods', '5% على بعض السلع'],
+    tid: ['Tax registration number', 'رقم التسجيل الضريبي'], lc: ['Egyptian pound (EGP)', 'الجنيه المصري'], tz: ['Africa/Cairo']},
+  {id: 'JO', f: 'Jordan', en: 'Jordan', ar: 'الأردن', s: ['Jordan', 'الأردن'], cur: 'USD', a: 1, tax: ['General Sales Tax', 'الضريبة العامة على المبيعات'], rate: 16,
+    more: ['Lower rates on some goods', 'نسب أقل على بعض السلع'], tid: ['Tax number', 'الرقم الضريبي'], lc: ['Jordanian dinar (JOD)', 'الدينار الأردني'], tz: ['Asia/Amman']},
+  {id: 'PK', f: 'Pakistan', en: 'Pakistan', ar: 'باكستان', s: ['Pakistan', 'باكستان'], cur: 'USD', tax: ['Sales Tax', 'ضريبة المبيعات'], rate: 18,
+    more: ['Provincial sales tax on services', 'ضريبة مبيعات إقليمية على الخدمات'], tid: ['NTN and STRN', 'الرقم الضريبي الوطني (NTN) ورقم ضريبة المبيعات (STRN)'],
+    lc: ['Pakistani rupee (PKR)', 'الروبية الباكستانية'], tz: ['Asia/Karachi']},
+  {id: 'IN', f: 'India', en: 'India', ar: 'الهند', s: ['India', 'الهند'], cur: 'USD', tax: GST, rate: 18,
+    more: ['5% and 40%; CGST + SGST in your state, IGST between states', '5% و40%؛ CGST وSGST داخل الولاية وIGST بين الولايات'], tid: ['GSTIN', 'رقم GSTIN'],
+    lc: ['Indian rupee (INR)', 'الروبية الهندية'], tz: ['Asia/Kolkata', 'Asia/Calcutta']},
+  {id: 'BD', f: 'Bangladesh', en: 'Bangladesh', ar: 'بنغلاديش', s: ['Bangladesh', 'بنغلاديش'], cur: 'USD', tax: VAT_, rate: 15,
+    more: ['7.5% and 5% on some supplies', '7.5% و5% على بعض التوريدات'], tid: ['BIN (business identification number)', 'رقم التعريف التجاري (BIN)'],
+    lc: ['Bangladeshi taka (BDT)', 'التاكا البنغلاديشية'], tz: ['Asia/Dhaka']},
+  {id: 'SG', f: 'Singapore', en: 'Singapore', ar: 'سنغافورة', s: ['Singapore', 'سنغافورة'], cur: 'USD', tax: GST, rate: 9, more: ['0% on exports', 'نسبة صفرية على الصادرات'],
+    tid: ['GST registration number', 'رقم التسجيل في GST'], lc: ['Singapore dollar (SGD)', 'الدولار السنغافوري'], tz: ['Asia/Singapore']},
+  {id: 'GB', f: 'United Kingdom', en: 'United Kingdom', ar: 'المملكة المتحدة', s: ['UK', 'بريطانيا'], cur: 'USD', tax: VAT_, rate: 20,
+    more: ['5% reduced rate and 0%', 'نسبة مخفضة 5% ونسبة صفرية'], tid: ['VAT registration number', 'رقم التسجيل في ضريبة القيمة المضافة'],
+    lc: ['Pound sterling (GBP)', 'الجنيه الإسترليني'], tz: ['Europe/London']},
+  {id: 'US', f: 'United States', en: 'United States', ar: 'الولايات المتحدة', s: ['USA', 'أمريكا'], cur: 'USD', tax: ['Sales tax', 'ضريبة المبيعات'],
+    more: ['Set by each state and city', 'تحددها كل ولاية ومدينة'], tid: ['Sales tax permit', 'تصريح ضريبة المبيعات'], lc: ['US dollar (USD)', 'الدولار الأمريكي'],
+    tz: ['America/New_York', 'America/Chicago', 'America/Denver', 'America/Los_Angeles', 'America/Phoenix', 'America/Anchorage', 'Pacific/Honolulu', 'America/Detroit']},
+  {id: 'XX', f: '', en: 'Other Country', ar: 'دولة أخرى', s: ['Other', 'أخرى'], cur: 'USD', tz: []}
+];
+/* add-ons offered only in some countries (anything not listed works everywhere) */
+const REG = {zatca: ['SA'], address: ['SA'], softpos: ['SA'], paylinks: ['SA'], stcpay: ['SA'], sms: ['SA'], shipping: ['SA'], salla: ['SA'], zid: ['SA'],
+  tabby: ['SA', 'AE', 'KW'], tamara: ['SA', 'AE', 'KW'], noon: ['SA', 'AE', 'EG'], trendyol: ['SA', 'AE'], amazon: ['SA', 'AE', 'EG', 'IN', 'SG', 'GB', 'US']};
+/* the visitor's country: ?country=ae in a link, else the one they chose before, else their time zone, else Saudi Arabia */
+let K = (() => {
+  const has = id => KS.find(c => c.id === id);
+  let id = '';
+  try { id = (new URLSearchParams(location.search).get('country') || '').toUpperCase(); } catch (e) {}
+  if (!has(id)) { try { id = localStorage.getItem('erpl_ctry') || ''; } catch (e) {} }
+  if (!has(id)) { let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {} id = (KS.find(c => c.tz.includes(tz)) || KS[0]).id; }
+  return has(id);
+})();
+let CC = CUR[K.cur];
+const avail = id => !REG[id] || REG[id].includes(K.id);
+const conv = v => CC.d ? Math.round(v * CC.r * 10) / 10 : Math.round(v * CC.r);
+const mny = v => `${nf(v)} ${CC[lang]}`;
+/* {p:150} = a price list amount in the visitor's currency; {cn} = the currency in words; {tx} = the tax note */
+const fill = s => String(s ?? '').replace(/\{p:([\d.]+)\}/g, (m, v) => mny(conv(+v))).replace(/\{cn\}/g, () => CC[lang === 'ar' ? 'na' : 'ne'])
+  .replace(/\{tx\}/g, () => K.id === 'SA' ? (lang === 'ar' ? ' قبل ضريبة 15%' : ' before 15% VAT') : (lang === 'ar' ? '، قبل أي ضرائب محلية' : ', before any local tax'));
 const tc = s => String(s ?? '').split(' ').map((x, i, a) => (i && i < a.length - 1 && SMALL.has(x)) || KEEP.has(x) ? x : x.replace(/(^|[-(\/])([a-z])/g, (m, p, c) => p + c.toUpperCase())).join(' ');
 
 /* ---------- Arabic for the fixed text in the page ---------- */
@@ -58,8 +132,8 @@ const AR = {
   n_features: 'المزايا', n_business: 'الأنشطة', n_zatca: 'زاتكا', n_pricing: 'الأسعار', n_faq: 'الأسئلة', lang: 'English',
   demo: 'احجز عرضًا تجريبيًا', pill: 'الفوترة الإلكترونية لزاتكا (المرحلة الثانية) مدمجة',
   h1: 'كل تطبيقات أعمالك في نظام واحد',
-  lead: 'نقاط البيع، والفوترة مع زاتكا، وإدارة علاقات العملاء، والمشتريات، والمخزون، والحسابات والضريبة، والموارد البشرية والرواتب، والمشاريع، والتصنيع وغيرها، مصمم للمنشآت السعودية. بالعربية والإنجليزية، على الجوال والتابلت والكمبيوتر.',
-  see_prices: 'الباقات والأسعار', from_p: 'تبدأ من 150 ريالًا شهريًا', from_s: '+ الضريبة · تشمل 5 مستخدمين و5 جيجابايت',
+  lead: 'نقاط البيع والفواتير وإدارة علاقات العملاء والمشتريات والمخزون والحسابات والضرائب والموارد البشرية والرواتب والمتاجر الإلكترونية والأسواق والتغليف والمستودعات والمشاريع والتصنيع وغيرها. مُعدّ لبلدك، بالعربية والإنجليزية، على الجوال والتابلت والكمبيوتر.',
+  see_prices: 'الباقات والأسعار', from_p: `تبدأ من {p:${C.basic.monthly}} شهريًا`, from_s: '+ الضريبة · تشمل 5 مستخدمين و5 جيجابايت',
   m_store: 'تجارة الواحة', m_kind: 'متجر عام', m_home: 'الرئيسية', m_sales: 'المبيعات', m_buy: 'المشتريات', m_stock: 'المخزون', m_money: 'الأموال',
   m_reports: 'التقارير', m_settings: 'الإعدادات', m_open: 'فتح نقطة البيع', m_title: 'نظرة عامة على الأعمال', m_live: 'مباشر',
   m_k1: 'مبيعات اليوم', m_k1s: 'فاتورة', m_k2: 'المقبوضات اليوم', m_k3: 'ديسمبر حتى الآن', m_k4: 'مستحقات على العملاء', m_k4s: '4 عملاء',
@@ -90,8 +164,8 @@ const AR = {
   z1: 'تحفظ الفاتورة', z1p: 'في نقطة البيع أو المكتب أو من جوالك.', z2: 'تُوقّع', z2p: 'بشهادة الفوترة الإلكترونية الخاصة بك من زاتكا.',
   z3: 'تُرسل إلى فاتورة', z3p: 'فورًا وتلقائيًا.', z4: 'تُعتمد أو تُبلّغ', z4p: 'الفواتير الضريبية تُعتمد، والمبسطة تُبلّغ، ويُطبع رمز QR على الإيصال.',
   i_h: 'اربط الخدمات التي تستخدمها', i_p: 'المدفوعات والمتاجر الإلكترونية والتوصيل والرسائل، كلٌّ منها يُفعَّل عندما تحتاجه.',
-  p_h: 'الباقات والأسعار', p_p: 'باقة واحدة فيها كل ما يحتاجه النشاط يوميًا. أضف المزيد فقط عند الحاجة. الأسعار بالريال قبل ضريبة 15%.',
-  monthly: 'شهري', yearly: 'سنوي', free2: 'شهران مجانًا', basic: 'الأساسية', per_m: 'شهريًا',
+  p_h: 'الباقات والأسعار', p_p: 'اختر القياسية وأضف ما تحتاجه، أو المميزة وفيها كل شيء. الأسعار {cn}{tx}.',
+  monthly: 'شهري', yearly: 'سنوي', free2: 'شهران مجانًا', basic: 'القياسية', per_m: 'شهريًا',
   build_h: 'أضف ما تحتاجه', once_h: 'لمرة واحدة', o_zatca: 'تفعيل زاتكا - المرحلة الثانية', o_zatca_s: 'توقيع كل فاتورة وإرسالها إلى منصة فاتورة',
   o_setup: 'الإعداد واستيراد البيانات', o_setup_s: 'نجهز منشأتك ونستورد أصنافك وعملاءك وأرصدتك الافتتاحية',
   sum_h: 'باقتك', sub: 'قبل الضريبة', vat15: 'ضريبة 15%', sum_once: 'لمرة واحدة شامل الضريبة', send: 'أرسل عبر واتساب', req: 'اطلب هذه الباقة',
@@ -100,24 +174,38 @@ const AR = {
   f_type: 'نوع النشاط', f_notes: 'ملاحظات (اختياري)', f_send: 'أرسل الطلب', f_wa: 'أرسل عبر واتساب',
   q_h: 'الأسئلة', q_p: 'لديك سؤال آخر؟ راسلنا على واتساب ونريك النظام في مكالمة.',
   cta_h: 'شاهده بأصنافك وأسعارك', cta_p: 'نجهز عرضًا تجريبيًا لنوع نشاطك ونأخذك في جولة عليه.', demo_wa: 'احجز عرضًا عبر واتساب',
-  foot_p: 'نظام أعمال للمنشآت السعودية، بالعربية والإنجليزية.', cur: 'ريال',
+  foot_p: 'نظام أعمال للمنشآت في السعودية وحول العالم، بالعربية والإنجليزية.', cur: 'ريال',
   tr1: 'البيانات محفوظة في جدة', tr2: 'نسخة احتياطية كل ليلة', tr3: 'العربية والإنجليزية', tr4: 'الجوال والتابلت والكمبيوتر',
   st1: 'شهريًا، قبل الضريبة', st2: 'مستخدمين و5 جيجابايت ضمن الباقة', st3: 'نشاطًا جاهزًا للعمل اليوم', st4: 'فروع ومستودعات بلا حد',
   ft_prod: 'النظام', ft_data: 'بياناتك', ft_d1: 'محفوظة على خوادم في جدة بالمملكة العربية السعودية', ft_d2: 'نسخة احتياطية كل ليلة',
   ft_d3: 'قاعدة بيانات مستقلة لكل منشأة', ft_contact: 'تواصل معنا',
   n_apps: 'التطبيقات', a_h: 'تطبيقًا تعمل كنظام واحد',
-  a_p: 'ابدأ بالتطبيقات التي يحتاجها كل نشاط، وهي ضمن الباقة الأساسية، وفعّل المزيد كلما كبر نشاطك. كلها تعمل على نفس العملاء والأصناف والحسابات.',
-  a_lg: 'ضمن الباقة الأساسية. والبقية إضافات تفعّلها عندما تحتاجها.',
+  a_p: 'ابدأ بالتطبيقات التي يحتاجها كل نشاط، وهي ضمن الباقة القياسية، وفعّل المزيد كلما كبر نشاطك. كلها تعمل على نفس العملاء والأصناف والحسابات.',
+  a_lg: 'ضمن الباقة القياسية. والبقية إضافات تفعّلها عندما تحتاجها.',
   n_contact: 'تواصل معنا', e_link: 'أرسل استفسارًا', e_h: 'أرسل لنا سؤالك',
   e_p: 'أخبرنا بما تريد معرفته، واترك رقم جوالك وبريدك الإلكتروني ليتصل بك فريقنا أو يرد عليك عبر البريد الإلكتروني.',
   e_email: 'البريد الإلكتروني', e_org: 'اسم المنشأة (اختياري)', e_msg: 'سؤالك', e_send: 'أرسل الاستفسار', e_wa: 'اسأل عبر واتساب',
   bt_l: 'نوع الطلب', bt_co: 'شركة أو مؤسسة', bt_in: 'فرد',
   zn: 'نحتاج هذه البيانات لإصدار الفاتورة الإلكترونية للشركات حسب متطلبات هيئة الزكاة والضريبة والجمارك (زاتكا): الاسم كما في السجل التجاري، والرقم الضريبي، ورقم السجل التجاري، والعنوان الوطني.',
   f_coN: 'اسم المنشأة (كما في السجل التجاري)', f_email2: 'البريد الإلكتروني', f_vat: 'الرقم الضريبي', f_cr: 'رقم السجل التجاري',
-  f_novat: 'غير مسجلة في ضريبة القيمة المضافة', f_addr: 'العنوان الوطني', f_bno: 'رقم المبنى', f_street: 'الشارع', f_district: 'الحي', f_zip: 'الرمز البريدي'
+  f_novat: 'غير مسجلة في ضريبة القيمة المضافة', f_addr: 'العنوان الوطني', f_bno: 'رقم المبنى', f_street: 'الشارع', f_district: 'الحي', f_zip: 'الرمز البريدي',
+  from_s_x: 'تشمل 5 مستخدمين و5 جيجابايت', st1_x: 'شهريًا', sum_once_x: 'لمرة واحدة', t_std: 'القياسية', t_prem: 'المميزة', pb: 'كل شيء مشمول',
+  k_h: 'مُعدّ لبلدك', k_p: 'نجهز erppluss للمنشآت في السعودية والخليج وحول العالم. اختر بلدك لترى الضريبة والإعداد الذي نجهزه لك، وتتحول الأسعار في هذه الصفحة إلى عملتك.', k_l: 'بلدك',
+  w_h: 'المواقع والمتاجر الإلكترونية والأتمتة، نبنيها لك',
+  w_p: 'نبني البرامج التي يحتاجها نشاطك ونربطها بنظام erppluss: مواقع الشركات والمتاجر الإلكترونية وكتالوجات الجملة، فتصل الطلبات وعروض الأسعار والاستفسارات إلى نظامك تلقائيًا، مع فوترة آلية وسير عمل يناسب طريقة عملك.',
+  ft_k: 'الدول', ft_sv: 'المواقع والأتمتة',
+  f_coN_x: 'اسم المنشأة (كما هو مسجل)', f_tax: 'الرقم الضريبي', f_reg: 'رقم التسجيل التجاري (اختياري)', f_notax: 'غير مسجلة ضريبيًا', f_caddr: 'عنوان المنشأة',
+  f_line: 'العنوان', f_zipo: 'الرمز البريدي (اختياري)', f_ctry: 'الدولة',
+  zn_x: 'نحتاج هذه البيانات لإصدار فواتيرك الضريبية: اسم المنشأة كما هو مسجل، والرقم الضريبي إن وجد، والعنوان.'
 };
 const EN = {};
 $$('[data-t]').forEach(e => { EN[e.dataset.t] ??= e.textContent; });
+/* English text with prices or used outside Saudi Arabia (data-tx) */
+Object.assign(EN, {from_p: `From {p:${C.basic.monthly}} a Month`, from_s_x: '5 users and 5 GB included', st1_x: 'A Month', sum_once_x: 'One-Time',
+  p_p: 'Choose Standard and add what you need, or take Premium with everything in it. Prices in {cn}{tx}.',
+  f_coN_x: 'Company Name (as Registered)', f_tax: 'Tax Number', f_reg: 'Registration Number (Optional)', f_notax: 'Not Registered for Tax',
+  f_caddr: 'Company Address', f_line: 'Address', f_zipo: 'Postal Code (Optional)',
+  zn_x: 'We need these details for your tax invoices: the company name as registered, the tax number if you have one, and the address.'});
 
 /* ---------- content not in the price list ---------- */
 const INC = [
@@ -133,22 +221,28 @@ const INC = [
   ['Shops: one POS counter included', 'المتاجر: نقطة بيع واحدة مشمولة']
 ];
 const FAQ = [
-  ['Does it work with ZATCA Phase 2?', 'Yes. With the ZATCA add-on every invoice is signed and sent to Fatoora by itself: tax invoices are cleared, simplified ones reported, and the QR code prints on every invoice and receipt. Activation is 299 SAR once, then it is part of your plan.',
-   'هل يعمل مع المرحلة الثانية من زاتكا؟', 'نعم. مع إضافة زاتكا تُوقّع كل فاتورة وتُرسل إلى منصة فاتورة تلقائيًا: الفواتير الضريبية تُعتمد والمبسطة تُبلّغ، ويُطبع رمز QR على كل فاتورة وإيصال. التفعيل 299 ريالًا لمرة واحدة، ثم يصبح جزءًا من باقتك.'],
+  ['Does it work with ZATCA Phase 2?', 'Yes. With the ZATCA add-on every invoice is signed and sent to Fatoora by itself: tax invoices are cleared, simplified ones reported, and the QR code prints on every invoice and receipt. Activation is {p:299} once, then it is part of your plan.',
+   'هل يعمل مع المرحلة الثانية من زاتكا؟', 'نعم. مع إضافة زاتكا تُوقّع كل فاتورة وتُرسل إلى منصة فاتورة تلقائيًا: الفواتير الضريبية تُعتمد والمبسطة تُبلّغ، ويُطبع رمز QR على كل فاتورة وإيصال. التفعيل {p:299} لمرة واحدة، ثم يصبح جزءًا من باقتك.', 'sa'],
+  ['Can I use erppluss outside Saudi Arabia?', "Yes. Choose your country at the top of the page or under Set Up for Your Country. We set up your country's tax rates, the tax number on your invoices, your currency and your chart of accounts, and this page shows prices in your currency. ZATCA e-invoicing is for Saudi Arabia.",
+   'هل يمكنني استخدام erppluss خارج السعودية؟', 'نعم. اختر بلدك من أعلى الصفحة أو من قسم «مُعدّ لبلدك». نجهز نسب الضريبة في بلدك والرقم الضريبي على فواتيرك وعملتك ودليل الحسابات، وتظهر الأسعار في هذه الصفحة بعملتك. الفوترة الإلكترونية لزاتكا خاصة بالسعودية.'],
+  ['What is the difference between Standard and Premium?', 'Standard has the apps every business needs, and you add more when you need them. Premium includes every app and every connection, the Packing App and Warehouse Management, 15 users and 25 GB, with setup, data import and priority support included.',
+   'ما الفرق بين الباقة القياسية والمميزة؟', 'القياسية فيها التطبيقات التي يحتاجها كل نشاط، وتضيف المزيد عند الحاجة. المميزة تشمل كل التطبيقات وكل الربط وتطبيق التغليف وإدارة المستودعات و15 مستخدمًا و25 جيجابايت، مع الإعداد واستيراد البيانات والدعم المميز.'],
   ['Is everything in Arabic?', 'Every screen, invoice, receipt and report works in Arabic and English. Each user chooses their own language, so the cashier and the accountant can each work in theirs.',
    'هل كل شيء بالعربية؟', 'كل شاشة وفاتورة وإيصال وتقرير يعمل بالعربية والإنجليزية. كل مستخدم يختار لغته، فيعمل الكاشير والمحاسب كلٌّ بلغته.'],
   ['Where is my data kept?', 'On servers in Jeddah, Saudi Arabia, with a backup every night. Each business has its own separate database.',
    'أين تُحفظ بياناتي؟', 'على خوادم في جدة بالمملكة العربية السعودية، مع نسخة احتياطية كل ليلة. ولكل منشأة قاعدة بيانات مستقلة.'],
   ['Can I use it on my phone?', 'Yes. It runs in the browser on phone, tablet and PC, and you can add it to your home screen like an app. The live sales screen is made for the phone.',
    'هل يمكنني استخدامه على الجوال؟', 'نعم. يعمل في المتصفح على الجوال والتابلت والكمبيوتر، ويمكنك إضافته إلى الشاشة الرئيسية مثل التطبيق. وشاشة المبيعات المباشرة مصممة للجوال.'],
-  ['How many users, branches and warehouses?', 'Basic includes 5 users and 5 GB of space. Branches and warehouses have no limit. An extra user is 25 SAR a month and an extra 5 GB is 15 SAR a month.',
-   'كم عدد المستخدمين والفروع والمستودعات؟', 'الباقة الأساسية تشمل 5 مستخدمين و5 جيجابايت. الفروع والمستودعات بلا حد. المستخدم الإضافي 25 ريالًا شهريًا، و5 جيجابايت إضافية بـ15 ريالًا شهريًا.'],
-  ['Can you move my data from my current system?', 'Yes. You can import items, customers and suppliers from Excel yourself, or we do the full setup and data import for you, opening balances included, for 499 SAR once.',
-   'هل تنقلون بياناتي من نظامي الحالي؟', 'نعم. يمكنك استيراد الأصناف والعملاء والموردين من Excel بنفسك، أو نقوم نحن بالإعداد الكامل واستيراد البيانات مع الأرصدة الافتتاحية مقابل 499 ريالًا لمرة واحدة.'],
+  ['How many users, branches and warehouses?', 'Standard includes 5 users and 5 GB, Premium 15 users and 25 GB. Branches and warehouses have no limit. An extra user is {p:25} a month and an extra 5 GB is {p:15} a month.',
+   'كم عدد المستخدمين والفروع والمستودعات؟', 'القياسية تشمل 5 مستخدمين و5 جيجابايت، والمميزة 15 مستخدمًا و25 جيجابايت. الفروع والمستودعات بلا حد. المستخدم الإضافي {p:25} شهريًا، و5 جيجابايت إضافية بـ{p:15} شهريًا.'],
+  ['Can you move my data from my current system?', 'Yes. You can import items, customers and suppliers from Excel yourself, or we do the full setup and data import for you, opening balances included, for {p:499} once. Premium includes it.',
+   'هل تنقلون بياناتي من نظامي الحالي؟', 'نعم. يمكنك استيراد الأصناف والعملاء والموردين من Excel بنفسك، أو نقوم نحن بالإعداد الكامل واستيراد البيانات مع الأرصدة الافتتاحية مقابل {p:499} لمرة واحدة، وهو مشمول في المميزة.'],
   ['Can I pay yearly?', 'Yes. A yearly plan costs the same as 10 months, so you get 2 months free.',
    'هل يمكنني الدفع سنويًا؟', 'نعم. الباقة السنوية بسعر 10 أشهر، أي شهران مجانًا.'],
   ['Can I add more later?', 'Yes. Add any add-on from inside the system when you need it. You pay only for the rest of your current period.',
-   'هل يمكنني إضافة المزيد لاحقًا؟', 'نعم. أضف أي إضافة من داخل النظام عندما تحتاجها، وتدفع فقط عن المدة المتبقية من فترتك الحالية.']
+   'هل يمكنني إضافة المزيد لاحقًا؟', 'نعم. أضف أي إضافة من داخل النظام عندما تحتاجها، وتدفع فقط عن المدة المتبقية من فترتك الحالية.'],
+  ['Do you build websites and online stores?', 'Yes. We build company websites, online stores and B2B catalogues and connect them to erppluss, so orders, quotations and enquiries arrive in your system by themselves.',
+   'هل تبنون المواقع والمتاجر الإلكترونية؟', 'نعم. نبني مواقع الشركات والمتاجر الإلكترونية وكتالوجات الجملة ونربطها بنظام erppluss، فتصل الطلبات وعروض الأسعار والاستفسارات إلى نظامك تلقائيًا.']
 ];
 const INT_GROUPS = [
   [['payments'], 'Payments', 'المدفوعات', 'i-wallet'],
@@ -158,17 +252,40 @@ const INT_GROUPS = [
 ];
 const BUILD = [
   [['pos', 'tabby', 'tamara'], 'Counters and Payments', 'نقاط البيع والمدفوعات'],
-  [['sales', 'buying', 'stock', 'acct', 'assets', 'crm', 'projects', 'mfg', 'subcon', 'quality', 'support', 'maint', 'company', 'assistant'], 'Modules', 'الوحدات'],
-  [['hr', 'whatsapp'], 'People and Messages', 'الموظفون والرسائل'],
+  [['salla', 'zid', 'noon', 'trendyol', 'amazon', 'shipping', 'packing', 'wms', 'address'], 'Online Selling and Delivery', 'البيع الإلكتروني والتوصيل'],
+  [['sales', 'buying', 'stock', 'acct', 'assets', 'crm', 'projects', 'mfg', 'subcon', 'quality', 'support', 'maint', 'portal', 'company', 'assistant'], 'Modules', 'الوحدات'],
+  [['hr', 'bio', 'whatsapp'], 'People and Messages', 'الموظفون والرسائل'],
   [['users', 'storage'], 'More Users and Space', 'مستخدمون ومساحة إضافية']
 ];
+/* Premium (22 Dec 2026, owner: "standard and premium"): every add-on below is included except more counters, companies,
+   users and space; ZATCA activation, setup and data import and priority support are included too */
+const PREM = {monthly: 799, users: 15, gb: 25};
+const PEXTRA = new Set(['pos', 'company', 'users', 'storage']);
+/* descriptions outside Saudi Arabia */
+const XDE = {hr: ['Attendance, leave, payroll, loans and end of service, with salary rules set up for your country.', 'الحضور والإجازات والرواتب والسلف ونهاية الخدمة، مع قواعد رواتب مُعدّة لبلدك.']};
+const SHORT = {tabby: ['Tabby', 'تابي'], tamara: ['Tamara', 'تمارا'], salla: ['Salla', 'سلة'], zid: ['Zid', 'زد'], noon: ['noon', 'نون'], trendyol: ['Trendyol', 'ترينديول'], amazon: ['Amazon', 'أمازون']};
+const joinL = (a, L) => a.length < 2 ? a.join('') : L === 'ar' ? `${a.slice(0, -1).join('، ')} و${a.at(-1)}` : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+const connLine = () => { const c = Object.keys(SHORT).filter(avail); return c.length ? [`${joinL(c.map(i => SHORT[i][0]), 'en')} connected`, `ربط ${joinL(c.map(i => SHORT[i][1]), 'ar')}`] : null; };
+const PINC = () => [
+  [`${PREM.users} users and ${PREM.gb} GB`, `${PREM.users} مستخدمًا و${PREM.gb} جيجابايت`],
+  ['Every app: CRM, sales, purchasing, inventory, accounting, assets, projects, manufacturing, quality and support', 'كل التطبيقات: علاقات العملاء والمبيعات والمشتريات والمخزون والمحاسبة والأصول والمشاريع والتصنيع والجودة والدعم'],
+  ['HR and payroll with fingerprint attendance', 'الموارد البشرية والرواتب مع حضور البصمة'],
+  connLine(),
+  ['Packing App and Warehouse Management', 'تطبيق التغليف وإدارة المستودعات'],
+  ['WhatsApp messages and the AI assistant', 'رسائل واتساب والمساعد الذكي'],
+  K.id === 'SA' ? ['ZATCA Phase 2 activation, setup and data import', 'تفعيل زاتكا - المرحلة الثانية والإعداد واستيراد البيانات'] : ['Setup and data import', 'الإعداد واستيراد البيانات'],
+  ['Priority support: a reply within 2 working hours', 'دعم مميز: رد خلال ساعتين عمل'],
+  ['Shops: one POS counter included', 'المتاجر: نقطة بيع واحدة مشمولة']
+].filter(Boolean);
 const A = Object.fromEntries(C.addons.map(a => [a.id, a]));
 
 /* ---------- render ---------- */
 const ok = '<svg aria-hidden="true"><use href="#i-ok"/></svg>';
 $('#inc').innerHTML = INC.map(([e, a]) => `<li>${ok}${T(e, a)}</li>`).join('');
-$('#qs').innerHTML = FAQ.map(([q, p, qa, pa], i) => `<details${i ? '' : ' open'}><summary>${T(q, qa)}</summary>${T(p, pa, 'p')}</details>`).join('');
-$('#svc').innerHTML = C.services.map(s => `<div class="spot">${T(tc(s.en), s.ar, 'b')}${T(s.de, s.da, 'p')}<em>${nf(s.p)} ${T('SAR', 'ريال')}${T(s.unit[0], s.unit[1], 'small')}</em></div>`).join('');
+const drawFaq = () => {
+  $('#qs').innerHTML = FAQ.filter(f => !f[4] || K.id === 'SA').map(([q, p, qa, pa], i) => `<details${i ? '' : ' open'}><summary>${T(q, qa)}</summary>${T(p, pa, 'p')}</details>`).join('');
+};
+$('#svc').innerHTML = C.services.map(s => `<div class="spot">${T(tc(s.en), s.ar, 'b')}${T(s.de, s.da, 'p')}<em>${T(`{p:${s.p}}`, `{p:${s.p}}`)}${T(s.unit[0], s.unit[1], 'small')}</em></div>`).join('');
 
 const ready = C.cats.filter(c => !c.soon);
 $('#mq').innerHTML = [...ready, ...ready].map(c => T(tc(c.en), c.ar)).join('');
@@ -201,40 +318,57 @@ tabs.addEventListener('click', e => {
   nb.scrollIntoView({block: 'nearest', inline: 'nearest', behavior: RM ? 'auto' : 'smooth'});
 });
 
-const priceTag = a => a.one ? `${nf(a.one)} ${T('SAR once', 'ريال مرة واحدة')}` : `+${nf(a.m)} ${T('SAR/mo', 'ريال/شهر')}`;
+const priceTag = a => a.one ? T(`{p:${a.one}} once`, `{p:${a.one}} مرة واحدة`) : T(`+{p:${a.m}}/mo`, `+{p:${a.m}}/شهر`);
 const intItem = a => `<li>${T(tc(a.en), a.ar, 'b')}<em>${priceTag(a)}</em>${T(a.de + (a.unit ? ` (${a.unit[0]})` : ''), a.da + (a.unit ? ` (${a.unit[1]})` : ''), 'small')}${a.soon ? T('Coming Soon', 'قريبًا', 'span', 'soon') : ''}</li>`;
 const grp = ([gs, en, ar, ic]) => {
-  const list = C.addons.filter(a => gs.includes(a.g) && a.kind === 'integration' || (gs.includes(a.g) && a.id === 'bio'));
+  const list = C.addons.filter(a => (gs.includes(a.g) && a.kind === 'integration' || (gs.includes(a.g) && a.id === 'bio')) && avail(a.id));
   list.sort((x, y) => (x.soon ? 1 : 0) - (y.soon ? 1 : 0));
-  return `<div class="grp spot rv"><div class="gh"><svg aria-hidden="true"><use href="#${ic}"/></svg>${T(en, ar, 'h3')}</div><ul>${list.map(intItem).join('')}</ul></div>`;
+  if (gs.includes('saudi') && !avail('address')) [en, ar] = ['Fingerprint Attendance', 'حضور البصمة'];
+  return list.length ? `<div class="grp spot rv"><div class="gh"><svg aria-hidden="true"><use href="#${ic}"/></svg>${T(en, ar, 'h3')}</div><ul>${list.map(intItem).join('')}</ul></div>` : '';
 };
-$('#ints').innerHTML = grp(INT_GROUPS[0]) + grp(INT_GROUPS[1]) + `<div style="display:grid;gap:16px">${grp(INT_GROUPS[2])}${grp(INT_GROUPS[3])}</div>`;
+const drawInts = () => {
+  const g = INT_GROUPS.map(grp).filter(Boolean);
+  $('#ints').innerHTML = g.length > 3 ? g[0] + g[1] + `<div style="display:grid;gap:16px">${g[2]}${g[3]}</div>` : g.join('');
+};
 
-$('#addons').innerHTML = BUILD.map(([ids, en, ar]) => `${T(en, ar, 'h4')}<div class="opts">` + ids.filter(id => A[id] && !A[id].soon).map(id => {
+$('#addons').innerHTML = BUILD.map(([ids, en, ar]) => `<div class="bg">${T(en, ar, 'h4')}<div class="opts">` + ids.filter(id => A[id] && !A[id].soon).map(id => {
   const a = A[id];
-  return `<label class="opt"><input type="checkbox" id="a-${id}" data-id="${id}"><span>${T(tc(a.en), a.ar, 'b')}${T(a.de, a.da, 'small')}</span>` +
-    `<em>${a.qty ? `<input type="number" id="q-${id}" data-q="${id}" min="1" max="99" value="1" inputmode="numeric" aria-label="${esc(a.en)}: how many" disabled>` : ''}+${nf(a.m)}</em></label>`;
-}).join('') + '</div>').join('');
+  return `<label class="opt"><input type="checkbox" id="a-${id}" data-id="${id}"><span>${T(tc(a.en), a.ar, 'b')}${T(a.de, a.da, 'small').replace('<small', `<small id="d-${id}"`)}</span>` +
+    `<em>${a.qty ? `<input type="number" id="q-${id}" data-q="${id}" min="1" max="99" value="1" inputmode="numeric" aria-label="${esc(a.en)}: how many" disabled>` : ''}<span class="ap">+${nf(a.m)}</span></em></label>`;
+}).join('') + '</div></div>').join('');
 
 /* ---------- apps (22 Dec 2026, owner: show everything erppluss has, as an app grid): included apps = the Basic plan list
    above; every other app comes from the price list (A), so names, prices and "Coming Soon" stay in step with it ---------- */
-const CATS = [['sales', 'Sales and Customers', 'المبيعات والعملاء'], ['fin', 'Finance and ZATCA', 'المالية وزاتكا'],
+const CATS = [['sales', 'Sales and Customers', 'المبيعات والعملاء'], ['ecom', 'Online Selling and Payments', 'البيع الإلكتروني والمدفوعات'], ['fin', 'Finance and Tax', 'المالية والضرائب'],
   ['inv', 'Inventory and Purchasing', 'المخزون والمشتريات'], ['mfg', 'Manufacturing and Quality', 'التصنيع والجودة'],
   ['ppl', 'People and Services', 'الموظفون والخدمات'], ['prod', 'Productivity', 'الإنتاجية']];
 const APP_DEF = [
   {id: 'inv', c: 'sales', i: 'i-doc', inc: 1, en: 'Invoicing', ar: 'الفوترة',
-    de: 'Sales invoices, quotations and returns, each with the ZATCA QR code.', da: 'فواتير المبيعات وعروض الأسعار والمرتجعات، كلها برمز QR لزاتكا.'},
+    de: 'Sales invoices, quotations and returns as tax invoices with a QR code.', da: 'فواتير المبيعات وعروض الأسعار والمرتجعات كفواتير ضريبية برمز QR.'},
   {id: 'pos', c: 'sales', i: 'i-pos', inc: 2, add: 'pos', en: 'Point of Sale', ar: 'نقاط البيع',
     de: 'Scan, sell and print the receipt. Cash, mada and cards, returns and a shift close with a cash count. Shop plans include one counter.',
-    da: 'امسح وبِع واطبع الإيصال. نقدًا ومدى والبطاقات، والمرتجعات، وإغلاق الوردية مع جرد النقد. باقات المتاجر تشمل نقطة بيع واحدة.'},
+    da: 'امسح وبِع واطبع الإيصال. نقدًا ومدى والبطاقات، والمرتجعات، وإغلاق الوردية مع جرد النقد. باقات المتاجر تشمل نقطة بيع واحدة.',
+    xde: 'Scan, sell and print the receipt. Cash and cards, returns and a shift close with a cash count. Shop plans include one counter.',
+    xda: 'امسح وبِع واطبع الإيصال. نقدًا وبالبطاقات، والمرتجعات، وإغلاق الوردية مع جرد النقد. باقات المتاجر تشمل نقطة بيع واحدة.'},
   {id: 'crm', c: 'sales', i: 'i-crm', s: ['CRM', 'علاقات العملاء']},
   {id: 'sales', c: 'sales', i: 'i-tag'},
   {id: 'portal', c: 'sales', i: 'i-portal'},
+  {id: 'salla', c: 'ecom', i: 'i-store'},
+  {id: 'zid', c: 'ecom', i: 'i-store'},
+  {id: 'noon', c: 'ecom', i: 'i-bag'},
+  {id: 'trendyol', c: 'ecom', i: 'i-bag'},
+  {id: 'amazon', c: 'ecom', i: 'i-bag'},
+  {id: 'tabby', c: 'ecom', i: 'i-card', s: ['Tabby', 'تابي']},
+  {id: 'tamara', c: 'ecom', i: 'i-card', s: ['Tamara', 'تمارا']},
+  {id: 'packing', c: 'ecom', i: 'i-scan'},
+  {id: 'wms', c: 'ecom', i: 'i-wh', s: ['Warehouse', 'المستودعات']},
+  {id: 'shipping', c: 'ecom', i: 'i-truck', s: ['Shipping', 'الشحن']},
+  {id: 'address', c: 'ecom', i: 'i-pin', s: ['National Address', 'العنوان الوطني']},
   {id: 'acc', c: 'fin', i: 'i-book', inc: 1, en: 'Accounting', ar: 'المحاسبة',
     de: 'Payments, journal entries, customer and supplier statements, profit and loss and the balance sheet.',
     da: 'المدفوعات والقيود اليومية وكشوف حساب العملاء والموردين وقائمة الدخل والميزانية العمومية.'},
-  {id: 'vat', c: 'fin', i: 'i-pct', inc: 1, en: 'VAT Return', ar: 'الإقرار الضريبي',
-    de: 'VAT on sales and purchases added up for each period, ready to file.', da: 'ضريبة المبيعات والمشتريات محسوبة لكل فترة وجاهزة للتقديم.'},
+  {id: 'vat', c: 'fin', i: 'i-pct', inc: 1, en: 'Tax Return', ar: 'الإقرار الضريبي',
+    de: 'Tax on sales and purchases added up for each period, ready to file.', da: 'ضريبة المبيعات والمشتريات محسوبة لكل فترة وجاهزة للتقديم.'},
   {id: 'zatca', c: 'fin', i: 'i-qr', s: ['ZATCA E‑Invoicing', 'فوترة زاتكا']},
   {id: 'acct', c: 'fin', i: 'i-bank'},
   {id: 'assets', c: 'fin', i: 'i-bldg'},
@@ -271,17 +405,21 @@ const appIco = p => `<span class="ai c-${p.c}"><svg aria-hidden="true"><use href
 const appTag = p => p.soon ? T('Coming Soon', 'قريبًا', 'span', 'soon')
   : p.inc === 1 ? T('Included', 'ضمن الباقة', 'span', 'atag inc')
   : p.inc === 2 ? T('In Shop Plans', 'ضمن باقات المتاجر', 'span', 'atag inc')
-  : p.one ? T(`${nf(p.one)} SAR once`, `${nf(p.one)} ريال مرة واحدة`, 'span', 'atag')
-  : T(`+${nf(p.m)} SAR a month`, `+${nf(p.m)} ريال شهريًا`, 'span', 'atag');
-const live = APPS.filter(p => !p.soon);
-$('#a-n').textContent = live.length;
-$('#agrid').innerHTML = live.map(p => `<a class="at" href="#app-${p.id}" data-app="${p.id}">${appIco(p)}` +
-  `${T(p.s ? p.s[0] : p.en, p.s ? p.s[1] : p.ar, 'span', 'an')}${p.inc === 1 ? T(', included', '، ضمن الباقة', 'span', 'vh') : ''}</a>`).join('');
-$('#a-all').innerHTML = CATS.map(([c, en, ar]) => `<div class="acat"><h3><i class="c-${c}" aria-hidden="true"></i>${T(en, ar)}</h3><div class="acards">` +
-  APPS.filter(p => p.c === c).map(p => `<article class="ac" id="app-${p.id}">${appIco(p)}<div class="ah">${T(p.en, p.ar, 'h4')}${appTag(p)}</div>` +
-    `${T(p.de, p.da, 'p')}${addBox(p) ? `<button type="button" class="aadd" data-add="${p.id}"></button>` : ''}</article>`).join('') + '</div></div>').join('') +
-  `<a class="acon" href="#connect">${T('Payments, online stores, shipping and messages connect to erppluss too.', 'المدفوعات والمتاجر الإلكترونية والشحن والرسائل ترتبط أيضًا بنظام erppluss.')}` +
-  `<b>${T('See Connections', 'شاهد الربط')}<svg class="fl" aria-hidden="true"><use href="#i-arr"/></svg></b></a>`;
+  : p.one ? T(`{p:${p.one}} once`, `{p:${p.one}} مرة واحدة`, 'span', 'atag')
+  : T(`+{p:${p.m}} a month`, `+{p:${p.m}} شهريًا`, 'span', 'atag');
+/* the apps offered in the visitor's country */
+const drawApps = () => {
+  const out = K.id !== 'SA', shown = APPS.filter(p => avail(p.add || p.id)), live = shown.filter(p => !p.soon);
+  const dsc = p => out && p.xde ? [p.xde, p.xda] : out && XDE[p.id] ? XDE[p.id] : [p.de, p.da];
+  $('#a-n').textContent = live.length;
+  $('#agrid').innerHTML = live.map(p => `<a class="at" href="#app-${p.id}" data-app="${p.id}">${appIco(p)}` +
+    `${T(p.s ? p.s[0] : p.en, p.s ? p.s[1] : p.ar, 'span', 'an')}${p.inc === 1 ? T(', included', '، ضمن الباقة', 'span', 'vh') : ''}</a>`).join('');
+  $('#a-all').innerHTML = CATS.map(([c, en, ar]) => { const ps = shown.filter(p => p.c === c); return !ps.length ? '' : `<div class="acat"><h3><i class="c-${c}" aria-hidden="true"></i>${T(en, ar)}</h3><div class="acards">` +
+    ps.map(p => `<article class="ac" id="app-${p.id}">${appIco(p)}<div class="ah">${T(p.en, p.ar, 'h4')}${appTag(p)}</div>` +
+      `${T(...dsc(p), 'p')}${addBox(p) ? `<button type="button" class="aadd" data-add="${p.id}"></button>` : ''}</article>`).join('') + '</div></div>'; }).join('') +
+    `<a class="acon" href="#connect">${T('Payments, online stores, shipping and messages connect to erppluss too.', 'المدفوعات والمتاجر الإلكترونية والشحن والرسائل ترتبط أيضًا بنظام erppluss.')}` +
+    `<b>${T('See Connections', 'شاهد الربط')}<svg class="fl" aria-hidden="true"><use href="#i-arr"/></svg></b></a>`;
+};
 const syncAdd = () => $$('.aadd').forEach(b => {
   const p = APPS.find(x => x.id === b.dataset.add), on = addBox(p).checked;
   b.classList.toggle('on', on);
@@ -310,7 +448,100 @@ $('#a-all').addEventListener('click', e => {
   opt.scrollIntoView({block: 'center', behavior: RM ? 'auto' : 'smooth'});
   opt.classList.remove('flash'); void opt.offsetWidth; opt.classList.add('flash');
 });
-$('.pg').addEventListener('change', syncAdd);
+
+/* ---------- websites, online stores and automations we build (22 Dec 2026, owner: "we will set up all the software they
+   need ... connected to the ERP with automatic billing and all automations"); one-time prices in SAR ---------- */
+const SITES = [
+  {id: 'web', i: 'i-web', c: 'c-sales', p: 2499, from: 1, u: ['one time', 'مرة واحدة'], en: 'Company Website', ar: 'موقع الشركة',
+    de: 'A fast company website in Arabic and English on your own domain. Its enquiry and quotation forms create the lead in your erppluss CRM.',
+    da: 'موقع سريع لشركتك بالعربية والإنجليزية على نطاقك الخاص، ونماذج الاستفسار وطلب عرض السعر فيه تُنشئ العميل المحتمل في نظام erppluss.'},
+  {id: 'store', i: 'i-store', c: 'c-ecom', p: 2999, from: 1, need: 'salla', u: ['one time', 'مرة واحدة'], en: 'Online Store on Salla or Zid', ar: 'متجر إلكتروني على سلة أو زد',
+    de: 'Your store set up with products, photos, categories, payments and delivery, and connected, so every order becomes an invoice and stock stays in step.',
+    da: 'نجهز متجرك بالمنتجات والصور والتصنيفات والدفع والتوصيل ونربطه، فتتحول كل طلبية إلى فاتورة ويبقى المخزون متطابقًا.'},
+  {id: 'b2b', i: 'i-book', c: 'c-inv', p: 3999, from: 1, u: ['one time', 'مرة واحدة'], en: 'B2B Catalogue Website', ar: 'موقع كتالوج للجملة',
+    de: 'A catalogue for business customers: they choose items and ask for a quotation, and erppluss creates the customer, the quotation and the follow-up.',
+    da: 'كتالوج لعملاء المنشآت: يختارون الأصناف ويطلبون عرض سعر، فيُنشئ erppluss العميل وعرض السعر والمتابعة.'},
+  {id: 'acc', i: 'i-card', c: 'c-fin', p: 499, u: ['per account', 'لكل حساب'], en: 'Seller and Payment Accounts', ar: 'حسابات البيع والدفع',
+    de: 'We open your marketplace seller accounts and apply for payment and instalment accounts, then connect them. Accounts you already have are connected free.',
+    da: 'نفتح حساباتك كبائع في الأسواق الإلكترونية ونقدّم على حسابات الدفع والتقسيط، ثم نربطها. والحسابات الموجودة لديك نربطها مجانًا.'},
+  {id: 'upload', i: 'i-tag', c: 'c-prod', p: 499, u: ['per 100 products', 'لكل 100 منتج'], en: 'Product Upload', ar: 'رفع المنتجات',
+    de: 'Titles and descriptions in Arabic and English written for search, photos on a white background, categories and prices on every channel.',
+    da: 'عناوين وأوصاف بالعربية والإنجليزية مكتوبة لمحركات البحث، وصور بخلفية بيضاء، والتصنيفات والأسعار في كل قناة.'},
+  {id: 'auto', i: 'i-flow', c: 'c-mfg', p: 250, u: ['per hour', 'للساعة'], en: 'Automations and Workflows', ar: 'الأتمتة وسير العمل',
+    de: 'Automatic billing, approvals, payment reminders, WhatsApp messages, daily reports and workflows made for the way your business works.',
+    da: 'فوترة آلية، واعتمادات، وتذكيرات دفع، ورسائل واتساب، وتقارير يومية، وسير عمل مصمم لطريقة عمل نشاطك.'}
+];
+const drawSites = () => {
+  $('#sites').innerHTML = SITES.filter(s => !s.need || avail(s.need)).map(s => `<article class="site spot rv"><span class="ai ${s.c}"><svg aria-hidden="true"><use href="#${s.i}"/></svg></span>` +
+    `${T(s.en, s.ar, 'h3')}${T(s.de, s.da, 'p')}<p class="sp">${s.from ? T(`From {p:${s.p}}`, `تبدأ من {p:${s.p}}`, 'b') : T(`{p:${s.p}}`, `{p:${s.p}}`, 'b')}${T(s.u[0], s.u[1], 'small')}</p>` +
+    `<button type="button" class="sbtn" data-s="${s.id}">${T('Ask About This', 'اسأل عن هذه الخدمة')}</button></article>`).join('');
+};
+/* "Ask About This" fills the enquiry with the service and goes to it */
+$('#sites').addEventListener('click', e => {
+  const b = e.target.closest('[data-s]');
+  if (!b) return;
+  const s = SITES.find(x => x.id === b.dataset.s), m = $('#e-msg');
+  m.value = w('svc_msg').replace('{s}', lang === 'ar' ? s.ar : s.en);
+  m.dispatchEvent(new Event('input', {bubbles: true}));
+  $('#contact').scrollIntoView({behavior: RM ? 'auto' : 'smooth'});
+  setTimeout(() => $(ev('name') ? '#e-msg' : '#e-name').focus({preventScroll: true}), RM ? 0 : 600);
+});
+
+/* ---------- the country card, the header chip and what changes with the country ---------- */
+const kRows = () => {
+  const r = [], sa = K.id === 'SA';
+  if (K.id === 'XX') r.push(['Tax', 'الضريبة', "Your country's tax rates", 'نسب الضريبة في بلدك']);
+  else if (!K.tax) r.push(['Tax', 'الضريبة', 'No VAT yet', 'لا توجد ضريبة قيمة مضافة حتى الآن']);
+  else r.push(['Tax', 'الضريبة', K.rate ? `${K.tax[0]} ${K.rate}%` : K.tax[0], K.rate ? `${K.tax[1]} ${K.rate}%` : K.tax[1]]);
+  if (K.more) r.push(['Other Rates', 'نسب أخرى', ...K.more]);
+  if (K.tid) r.push(['Tax Number on Invoices', 'الرقم الضريبي على الفواتير', ...K.tid]);
+  r.push(['Currency', 'العملة', ...(K.lc || ['Your currency', 'عملتك'])]);
+  r.push(['Prices on This Page', 'الأسعار في هذه الصفحة', CC.ne, CC.na]);
+  if (sa) r.push(['E-Invoicing', 'الفوترة الإلكترونية', 'ZATCA Phase 2, built in', 'زاتكا - المرحلة الثانية، مدمجة']);
+  return r;
+};
+const kSetup = () => {
+  const sa = K.id === 'SA', xx = K.id === 'XX', us = K.id === 'US', s = [];
+  if (xx) s.push(["Your country's tax rates on sales and purchases", 'نسب الضريبة في بلدك على المبيعات والمشتريات']);
+  else if (us) s.push(['Sales tax rates for the states and cities you sell in', 'نسب ضريبة المبيعات للولايات والمدن التي تبيع فيها']);
+  else if (!K.tax) s.push(['A chart of accounts ready to add VAT when it starts', 'دليل حسابات جاهز لإضافة ضريبة القيمة المضافة عند تطبيقها']);
+  else s.push([`${K.tax[0]} ${K.rate}% on sales and purchases, with the tax accounts in your chart of accounts`, `${K.tax[1]} ${K.rate}% على المبيعات والمشتريات، مع حسابات الضريبة في دليل حساباتك`]);
+  if (sa) s.push(['ZATCA Phase 2: every invoice signed, then cleared or reported, with the QR code', 'زاتكا - المرحلة الثانية: كل فاتورة تُوقّع ثم تُعتمد أو تُبلّغ، مع رمز QR']);
+  if (xx) s.push(['Tax invoices with your tax number', 'فواتير ضريبية برقمك الضريبي']);
+  else if (us) s.push(['Invoices and receipts with the sales tax shown', 'فواتير وإيصالات تظهر فيها ضريبة المبيعات']);
+  else if (!K.tax) s.push(['Invoices in Arabic and English with your commercial registration number', 'فواتير بالعربية والإنجليزية برقم سجلك التجاري']);
+  else if (K.a) s.push([`Tax invoices in Arabic and English with your ${K.tid[0]}`, `فواتير ضريبية بالعربية والإنجليزية تحمل ${K.tid[1]}`]);
+  else s.push([`Tax invoices with your ${K.tid[0]}`, `فواتير ضريبية تحمل ${K.tid[1]}`]);
+  if (sa) s.push(['VAT return figures for each period, ready to file', 'أرقام الإقرار الضريبي لكل فترة، جاهزة للتقديم']);
+  else if (K.tax || xx) s.push([`${xx ? 'A tax' : K.tax[0]} report for each filing period`, `تقرير ${xx ? 'ضريبي' : K.tax[1]} لكل فترة إقرار`]);
+  s.push(xx ? ['Your own currency, with other currencies for imports', 'عملتك، مع عملات أخرى للاستيراد'] : [`${K.lc[0]} as your main currency, with other currencies for imports`, `${K.lc[1]} عملةً رئيسية، مع عملات أخرى للاستيراد`]);
+  if (sa) s.push(['National Address lookup from the short address', 'البحث في العنوان الوطني بالعنوان المختصر']);
+  s.push(sa ? ['Payroll with GOSI and the WPS bank file', 'الرواتب مع التأمينات الاجتماعية وملف حماية الأجور'] : ['Payroll with your salary rules and end of service', 'الرواتب بقواعد رواتبك ونهاية الخدمة']);
+  const c = connLine();
+  if (c) s.push(c);
+  if (xx) s.push(['Tell us your country and we confirm the setup on a call', 'أخبرنا ببلدك ونؤكد لك الإعداد في مكالمة']);
+  return s;
+};
+const drawCountry = () => {
+  const sa = K.id === 'SA', L = lang === 'ar' ? 1 : 0;
+  const opts = KS.map(c => `<option value="${c.id}"${c.id === K.id ? ' selected' : ''}>${esc(c[lang])}</option>`).join('');
+  $('#ctry').innerHTML = opts; $('#k-sel').innerHTML = opts;
+  $('#ctry').value = $('#k-sel').value = K.id;
+  $('#ctry-k').textContent = K.s[L];
+  $('#ctry').setAttribute('aria-label', `${w('ctry_l')}: ${K[lang]}`);
+  $('#k-card').innerHTML = `${T(K.en, K.ar, 'h3')}<dl class="kf">${kRows().map(r => `<div>${T(r[0], r[1], 'dt')}${T(r[2], r[3], 'dd')}</div>`).join('')}</dl>` +
+    `${T('We Set Up for You', 'نجهز لك', 'h4')}<ul class="ks">${kSetup().map(([e, a]) => `<li>${ok}${T(e, a)}</li>`).join('')}</ul>`;
+  $('#zatca').hidden = !sa;
+  $$('a[href="#zatca"]').forEach(a => { a.hidden = !sa; });
+  if (!sa) {
+    const tx = K.tax ? ` · ${K.tax[L]}${K.rate ? ` ${K.rate}%` : ''}` : '';
+    $('.pill span').textContent = K.id === 'XX' ? (L ? 'مُعدّ لضريبة بلدك' : "Set Up for Your Country's Tax") : (L ? `مُعدّ لبلدك: ${K.s[1]}${tx}` : `Set Up for ${K.s[0]}${tx}`);
+  }
+  $$('.cc').forEach(e => { e.textContent = CC[lang]; });
+  const st = $('#st-price'), sp = conv(C.basic.monthly);
+  st.dataset.n = sp; st.textContent = nf(sp);
+  ['#dm-vat', '#dm-cr', '#dm-zip'].forEach(id => { $(id).inputMode = sa ? 'numeric' : 'text'; });
+};
 
 /* ---------- mock-up: live sales ---------- */
 const NAMES = [['Cash customer', 'عميل نقدي', 0], ['Al Noor Cafe', 'مقهى النور', 1], ['Cash customer', 'عميل نقدي', 0], ['Riyadh Grocers', 'بقالات الرياض', 1],
@@ -374,44 +605,81 @@ step(); if (!RM) setInterval(step, 1500);
 /* ---------- plan builder ---------- */
 let plan = null, planWa = '';
 const yearly = () => $('#b-y').checked;
+const prem = () => $('#t-p').checked;
+/* the country name for the request (Other Country: what the visitor typed in the form) */
+const cName = L => K.id === 'XX' ? ($('#dm-ctry').value.trim() || K[L]) : K[L];
+/* Premium ticks (and locks) every add-on it includes; going back to Standard gives back the visitor's own choice */
+const lockTo = (cb, on) => {
+  if (on && !cb.disabled) { cb.dataset.u = cb.checked ? '1' : ''; cb.checked = true; cb.disabled = true; }
+  else if (!on && cb.disabled) { cb.disabled = false; cb.checked = cb.dataset.u === '1'; }
+};
+const syncBuild = () => {
+  const P = prem(), sa = K.id === 'SA';
+  $$('#addons .opt').forEach(o => {
+    const cb = o.querySelector('input[type=checkbox]'), id = cb.dataset.id, inc = P && !PEXTRA.has(id), x = XDE[id];
+    o.hidden = !avail(id);
+    lockTo(cb, inc);
+    if (o.hidden && !inc) cb.checked = false;
+    o.classList.toggle('inc', inc);
+    o.querySelector('.ap').textContent = inc ? w('incd') : `+${nf(conv(A[id].m))}`;
+    if (x) { const d = $(`#d-${id}`); d.dataset.en = sa ? A[id].de : x[0]; d.dataset.ar = sa ? A[id].da : x[1]; }
+  });
+  $$('#addons .bg').forEach(g => { g.hidden = !g.querySelector('.opt:not([hidden])'); });
+  $('#o-zatca').closest('.opt').hidden = !sa;
+  ['#o-zatca', '#o-setup'].forEach(id => {
+    const cb = $(id), o = cb.closest('.opt'), em = o.querySelector('em');
+    lockTo(cb, P);
+    o.classList.toggle('inc', P);
+    em.textContent = P ? w('incd') : nf(conv(+em.dataset.pn));
+  });
+  $('#inc').innerHTML = (P ? PINC() : INC).map(([e, a]) => `<li>${ok}${T(e, a)}</li>`).join('');
+  $('#p-badge').hidden = !P;
+};
 const calc = () => {
-  const y = yearly(), k = y ? C.yearly : 1, lines = [];
-  let sub = C.basic.monthly * k;
-  lines.push({en: W.en.basic_l, ar: W.ar.basic_l, p: sub});
+  const y = yearly(), k = y ? C.yearly : 1, P = prem(), sa = K.id === 'SA', lines = [], cur = v => `${nf(v, 2)} ${CC[lang]}`;
+  let sub = conv(P ? PREM.monthly : C.basic.monthly) * k;
+  lines.push({en: W.en[P ? 'prem_l' : 'std_l'], ar: W.ar[P ? 'prem_l' : 'std_l'], p: sub});
+  if (P) lines.push({en: W.en.all_inc, ar: W.ar.all_inc, p: null});
   $$('#addons input[type=checkbox]').forEach(cb => {
-    const a = A[cb.dataset.id], q = $(`#q-${a.id}`);
-    if (q) q.disabled = !cb.checked;
-    if (!cb.checked) return;
-    const n = q ? Math.max(1, Math.min(99, parseInt(q.value, 10) || 1)) : 1, p = a.m * n * k;
+    const a = A[cb.dataset.id], q = $(`#q-${a.id}`), inc = P && !PEXTRA.has(a.id), off = cb.closest('.opt').hidden;
+    if (q) q.disabled = !cb.checked || inc || off;
+    if (!cb.checked || inc || off) return;
+    const n = q ? Math.max(1, Math.min(99, parseInt(q.value, 10) || 1)) : 1, p = conv(a.m) * n * k;
     sub += p; lines.push({en: tc(a.en) + (n > 1 ? ` × ${n}` : ''), ar: a.ar + (n > 1 ? ` × ${n}` : ''), p});
   });
-  const vat = sub * C.vat / 100;
-  const one = ($('#o-zatca').checked ? A.zatca.one : 0) + ($('#o-setup').checked ? C.services[0].p : 0);
-  $('#sum-l').innerHTML = lines.map(l => `<li>${T(l.en, l.ar)}<b>${nf(l.p, 2)}</b></li>`).join('');
+  const vat = sa ? sub * C.vat / 100 : 0;
+  const one = P ? 0 : (sa && $('#o-zatca').checked ? conv(A.zatca.one) : 0) + ($('#o-setup').checked ? conv(C.services[0].p) : 0);
+  $('#sum-l').innerHTML = lines.map(l => `<li>${T(l.en, l.ar)}<b>${l.p == null ? T(W.en.incd, W.ar.incd) : nf(l.p, 2)}</b></li>`).join('');
   applyText($('#sum-l'));
-  $('#s-sub').textContent = `${nf(sub, 2)} ${w('sar')}`;
-  $('#s-vat').textContent = `${nf(vat, 2)} ${w('sar')}`;
-  $('#s-tot').textContent = `${nf(sub + vat, 2)} ${w('sar')}`;
+  $('#s-sub-r').hidden = $('#s-vat-r').hidden = !sa;
+  $('#s-sub').textContent = cur(sub);
+  $('#s-vat').textContent = cur(vat);
+  $('#s-tot').textContent = cur(sub + vat);
   $('#s-per').textContent = w(y ? 'tot_y' : 'tot_m');
   $('#s-one-r').hidden = !one;
-  $('#s-one').textContent = `${nf(one * 1.15, 2)} ${w('sar')}`;
-  $('#p-basic').textContent = nf(C.basic.monthly * k);
+  $('#s-one').textContent = cur(one * (sa ? 1 + C.vat / 100 : 1));
+  $('#p-name').textContent = w(P ? 'prem' : 'std');
+  $('#p-basic').textContent = nf(conv(P ? PREM.monthly : C.basic.monthly) * k);
   $('#p-per').textContent = w(y ? 'yr' : 'mo');
-  const msg = [w('wa_plan'), `${w('basic_l')} (${w(y ? 'bill_y' : 'bill_m')})`,
-    ...lines.slice(1).map(l => `+ ${l[lang]}`),
-    `${w(y ? 'tot_y' : 'tot_m')}: ${nf(sub + vat, 2)} ${w('sar')} (${w('incl')})`,
-    one ? `${w('once')}: ${nf(one * 1.15, 2)} ${w('sar')} (${w('incl')})` : ''].filter(Boolean).join('\n');
-  $('#send').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
-  plan = {y, lines, sub, vat, one}; planWa = msg;
+  $('#t-sp').textContent = mny(conv(C.basic.monthly) * k);
+  $('#t-pp').textContent = mny(conv(PREM.monthly) * k);
+  plan = {y, P, sa, lines, sub, vat, one};
+  planWa = [w('wa_plan'), `${w('d_country')}: ${cName(lang)}`, ...planRows(lang).map(([a, b]) => `${a}: ${b}`)].join('\n');
+  $('#send').href = `https://wa.me/${WA}?text=${encodeURIComponent(planWa)}`;
 };
 $('.pg').addEventListener('input', e => {
   const t = e.target;
-  if (t.dataset.q) { const cb = $(`#a-${t.dataset.q}`); if (!cb.checked) cb.checked = true; }
+  if (t.dataset.q) { const cb = $(`#a-${t.dataset.q}`); if (!cb.checked && !cb.disabled) cb.checked = true; }
   if (t.id === 'a-subcon' && t.checked) $('#a-mfg').checked = true;
-  if (t.id === 'a-mfg' && !t.checked) $('#a-subcon').checked = false;
+  if (t.id === 'a-mfg' && !t.checked && !$('#a-subcon').disabled) $('#a-subcon').checked = false;
+  if (t.id === 'a-bio' && t.checked) $('#a-hr').checked = true;
+  if (t.id === 'a-hr' && !t.checked && !$('#a-bio').disabled) $('#a-bio').checked = false;
   calc();
 });
-$('.pg').addEventListener('change', calc);
+$('.pg').addEventListener('change', e => {
+  if (e.target.name === 'tier') { syncBuild(); applyText($('.pg')); }
+  calc(); syncAdd();
+});
 
 /* ---------- Book a Demo (21 Dec 2026) and Request This Plan (22 Dec 2026, owner: a quotation request as Company - every
    detail a ZATCA tax invoice needs, all required - or as Individual - name and mobile only) are saved in the erppluss CRM
@@ -427,8 +695,13 @@ const SRC = (() => {
   try { const o = JSON.parse(store.get('erpl_src') || 'null'); return o && o.v && Date.now() - o.t < 30 * 864e5 ? o.v : ''; } catch (e) { return ''; }
 })();
 const dm = $('#demo'), DF = {name: '#dm-name', org: '#dm-org', city: '#dm-city', phone: '#dm-phone', email: '#dm-email',
-  vat: '#dm-vat', cr: '#dm-cr', bno: '#dm-bno', street: '#dm-street', district: '#dm-district', zip: '#dm-zip'};
+  vat: '#dm-vat', cr: '#dm-cr', bno: '#dm-bno', street: '#dm-street', district: '#dm-district', zip: '#dm-zip', ctry: '#dm-ctry'};
 const ERRM = {phone: 'bad_phone', email: 'bad_email', vat: 'bad_vat', cr: 'bad_cr', bno: 'bad_bno', zip: 'bad_zip'};
+const errKey = k => k === 'vat' && K.id !== 'SA' ? 'bad_tax' : ERRM[k] || 'need';
+/* mobile numbers: Saudi 9 digits or more; Qatar, Kuwait, Bahrain, Oman and others can be shorter */
+const pmin = () => K.id === 'SA' ? 9 : 7;
+/* a tax number is asked where there is a tax (not in Qatar and Kuwait, which have no VAT yet) */
+const hasTax = () => K.id === 'SA' || K.id === 'XX' || !!K.tax;
 let withPlan = false, dmBusy = false, dmSt = null, dmCt = 'company';
 const me = () => { try { return JSON.parse(store.get('erpl_me') || '{}') || {}; } catch (e) { return {}; } };
 const meSet = o => { const m = me(); Object.assign(m, o); store.set('erpl_me', JSON.stringify(m)); };
@@ -459,12 +732,12 @@ const drawTypes = () => {
 };
 /* the plan built on the page: rows for the form, and text for the CRM (always English, the team reads it there) */
 const planRows = L => {
-  const p = plan, V = W[L], sar = v => `${nf(v, 2)} ${V.sar}`;
-  return [[`${V.basic_l} (${V[p.y ? 'bill_y' : 'bill_m']})`, sar(p.lines[0].p)], ...p.lines.slice(1).map(l => [`+ ${l[L]}`, sar(l.p)]),
-    [V.bvat, sar(p.sub)], [`${V[p.y ? 'tot_y' : 'tot_m']} (${V.incl})`, sar(p.sub + p.vat)],
-    ...(p.one ? [[`${V.once} (${V.incl})`, sar(p.one * 1.15)]] : [])];
+  const p = plan, V = W[L], cur = v => `${nf(v, 2)} ${CC[L]}`, per = V[p.y ? 'tot_y' : 'tot_m'];
+  return [[`${p.lines[0][L]} (${V[p.y ? 'bill_y' : 'bill_m']})`, cur(p.lines[0].p)], ...p.lines.slice(1).map(l => [`+ ${l[L]}`, l.p == null ? V.incd : cur(l.p)]),
+    ...(p.sa ? [[V.bvat, cur(p.sub)], [`${per} (${V.incl})`, cur(p.sub + p.vat)]] : [[per, cur(p.sub)]]),
+    ...(p.one ? [[p.sa ? `${V.once} (${V.incl})` : V.once, cur(p.one * (p.sa ? 1 + C.vat / 100 : 1))]] : [])];
 };
-const planText = L => planRows(L).map(([a, b]) => `${a}: ${b}`).join('\n');
+const planText = L => [`${W[L].d_country}: ${cName(L)}`, ...planRows(L).map(([a, b]) => `${a}: ${b}`)].join('\n');
 const dmPlan = () => {
   $('#dm-plan').hidden = !withPlan;
   if (withPlan && plan) $('#dm-pl').innerHTML = planRows(lang).map(([a, b]) => `<li><span>${esc(a)}</span><b>${esc(b)}</b></li>`).join('');
@@ -472,12 +745,15 @@ const dmPlan = () => {
 /* which fields the dialog shows: Book a Demo, or the quotation request as Company / Individual (in this order) */
 const mode = () => withPlan ? (dmCt === 'individual' ? 'ind' : 'co') : 'demo';
 const box = k => k === 'addr' ? $('#dm-addr') : $(DF[k] || {type: '#dm-type', novat: '#dm-novat'}[k]).closest('label');
-const ORDER = {demo: ['name', 'org', 'city', 'phone', 'email', 'type'],
-  co: ['org', 'vat', 'cr', 'novat', 'addr', 'bno', 'street', 'district', 'city', 'zip', 'name', 'phone', 'email', 'type'],
-  ind: ['name', 'phone', 'type']};
+const ORDER = {demo: ['name', 'org', 'city', 'ctry', 'phone', 'email', 'type'],
+  co: ['org', 'vat', 'cr', 'novat', 'addr', 'bno', 'street', 'district', 'city', 'zip', 'ctry', 'name', 'phone', 'email', 'type'],
+  ind: ['name', 'phone', 'ctry', 'type']};
+/* outside Saudi Arabia: no building number or district; the country box only for Other Country */
+const vis = m => ORDER[m].filter(k => (k !== 'ctry' || K.id === 'XX') && (K.id === 'SA' || (k !== 'bno' && k !== 'district'))
+  && (hasTax() || (k !== 'vat' && k !== 'novat')));
 const novatSync = () => { const n = $('#dm-novat').checked; $('#dm-vat').disabled = n; $('#dm-vatw').classList.toggle('off', n); if (n) $('#dm-vat').classList.remove('bad'); };
 const dmMode = () => {
-  const m = mode(), on = ORDER[m], co = m === 'co', g = $('#dm-g');
+  const m = mode(), on = vis(m), co = m === 'co', g = $('#dm-g');
   ORDER.co.forEach(k => { box(k).hidden = !on.includes(k); });
   on.forEach(k => g.appendChild(box(k)));
   box('org').classList.toggle('w', co);
@@ -496,35 +772,49 @@ const dmWa = () => {
   else {
     add('d_req', w(m === 'co' ? 'd_co' : 'd_in'));
     if (m === 'co') {
-      add('d_coN', dv('org')); add('d_vat', $('#dm-novat').checked ? w('d_novat') : dv('vat')); add('d_cr', dv('cr'));
-      add('d_addr', ['bno', 'street', 'district', 'city', 'zip'].map(k => dv(k)).filter(Boolean).join(lang === 'ar' ? '، ' : ', '));
+      const sa = K.id === 'SA';
+      add('d_coN', dv('org'));
+      if (hasTax()) add(sa ? 'd_vat' : 'd_tax', $('#dm-novat').checked ? w(sa ? 'd_novat' : 'd_notax') : dv('vat'));
+      add(sa ? 'd_cr' : 'd_reg', dv('cr'));
+      add(sa ? 'd_addr' : 'd_caddr', (sa ? ['bno', 'street', 'district', 'city', 'zip'] : ['street', 'city', 'zip']).map(k => dv(k)).filter(Boolean).join(lang === 'ar' ? '، ' : ', '));
     }
     add('d_name', dv('name'));
     if (m === 'co') add('d_email', dv('email'));
   }
+  if (!withPlan) add('d_country', cName(lang));
   const text = [withPlan ? planWa : w('wa_demo'), ...(who.length ? ['', ...who] : [])].join('\n');
   $('#dm-wa').href = `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 };
 const dmBody = () => {
   const m = mode(), b = new URLSearchParams({kind: withPlan ? 'plan' : 'demo'});
   const keys = m === 'demo' ? ['name', 'org', 'city', 'phone', 'email']
-    : m === 'co' ? ['name', 'phone', 'org', 'vat', 'cr', 'bno', 'street', 'district', 'city', 'zip', 'email'] : ['name', 'phone'];
+    : m === 'co' ? (K.id === 'SA' ? ['name', 'phone', 'org', 'vat', 'cr', 'bno', 'street', 'district', 'city', 'zip', 'email']
+      : ['name', 'phone', 'org', 'vat', 'cr', 'street', 'city', 'zip', 'email']) : ['name', 'phone'];
   keys.forEach(k => b.set(k, ERRM[k] && k !== 'email' ? ascii(dv(k)) : dv(k)));
   if (withPlan) b.set('ctype', dmCt);
-  if (m === 'co' && $('#dm-novat').checked) { b.set('novat', '1'); b.set('vat', ''); }
+  if (m === 'co' && (!hasTax() || $('#dm-novat').checked)) { b.set('novat', '1'); b.set('vat', ''); }
+  b.set('country', K.f);
+  if (K.id === 'XX') b.set('country_txt', dv('ctry'));
   b.set('btype', $('#dm-type').value); b.set('plan', withPlan && plan ? planText('en') : ''); b.set('notes', $('#dm-notes').value.trim());
   b.set('lang', lang); b.set('src', SRC); b.set('website', $('#dm-web').value);
   return b;
 };
 /* the first field that is missing or wrong, in the order of the form: [field, message] */
 const dmCheck = () => {
-  const m = mode(), n = digs(dv('phone')).length, short = k => dv(k).length < 2;
+  const m = mode(), n = digs(dv('phone')).length, short = k => dv(k).length < 2, sa = K.id === 'SA', xx = K.id === 'XX' && short('ctry'), pm = pmin();
   if (m === 'demo') {
     for (const k of ['name', 'org', 'city']) if (short(k)) return [k, 'need'];
-    if (n < 9 || n > 15) return ['phone', 'bad_phone'];
+    if (xx) return ['ctry', 'need'];
+    if (n < pm || n > 15) return ['phone', 'bad_phone'];
     return dv('email') && !emailOk(dv('email')) ? ['email', 'bad_email'] : null;
   }
-  if (m === 'co') {
+  if (m === 'co' && !sa) {
+    if (short('org')) return ['org', 'need'];
+    if (hasTax() && !$('#dm-novat').checked) { const t = ascii(dv('vat')).toUpperCase().replace(/[^A-Z0-9]/g, '').length; if (t < 5 || t > 20) return ['vat', 'bad_tax']; }
+    for (const k of ['street', 'city']) if (short(k)) return [k, 'need'];
+    if (xx) return ['ctry', 'need'];
+  }
+  if (m === 'co' && sa) {
     if (short('org')) return ['org', 'need'];
     if (!$('#dm-novat').checked && !/^3\d{13}3$/.test(digs(dv('vat')))) return ['vat', 'bad_vat'];
     if (digs(dv('cr')).length !== 10) return ['cr', 'bad_cr'];
@@ -533,7 +823,8 @@ const dmCheck = () => {
     if (digs(dv('zip')).length !== 5) return ['zip', 'bad_zip'];
   }
   if (short('name')) return ['name', 'need'];
-  if (n < 9 || n > 15) return ['phone', 'bad_phone'];
+  if (n < pm || n > 15) return ['phone', 'bad_phone'];
+  if (m === 'ind' && xx) return ['ctry', 'need'];
   if (m === 'co' && !dv('email')) return ['email', 'need'];
   return m === 'co' && !emailOk(dv('email')) ? ['email', 'bad_email'] : null;
 };
@@ -557,7 +848,7 @@ const openDemo = withP => {
   if (dmSt && dmSt.c === 'bad') { dmSay(null); $('#dm-wa').classList.remove('nudge'); }
   dmPlan(); dmMode(); dmWa(); dmState();
   if (dm.showModal) dm.showModal(); else dm.setAttribute('open', '');
-  const empty = ORDER[mode()].find(k => DF[k] && !dv(k) && !$(DF[k]).disabled);
+  const empty = vis(mode()).find(k => DF[k] && !dv(k) && !$(DF[k]).disabled);
   (withPlan && !dv('name') ? $(`#dm-bt [data-bt="${dmCt}"]`) : empty ? $(DF[empty]) : $('#dm-send')).focus();
 };
 const setCt = v => {
@@ -582,6 +873,7 @@ $('#dm-form').addEventListener('input', e => {
   if (k) meSet({[k]: t.value.slice(0, 140)});
   if (t.id === 'dm-novat') { meSet({nv: t.checked}); novatSync(); }
   if (dmSt && dmSt.c === 'bad') dmSay(null);
+  if (t.id === 'dm-ctry') calc();
   dmWa(); dmState();
 });
 $('#dm-form').addEventListener('submit', async e => {
@@ -595,7 +887,7 @@ $('#dm-form').addEventListener('submit', async e => {
   const r = await post(body);
   dmBusy = false;
   if (r && r.ok) { store.set('erpl_sent', sig); dmSay(withPlan ? 'sent_plan' : 'sent_msg', {ref: r.ref, c: 'ok'}); }
-  else if (r && DF[r.err] && !box(r.err).hidden) bad(r.err, ERRM[r.err] || 'need');
+  else if (r && DF[r.err] && !box(r.err).hidden) bad(r.err, errKey(r.err));
   else if (r && r.err === 'ctype') dmSay('bad_type', {c: 'bad'});
   else { dmSay('fail', {c: 'bad'}); nudge($('#dm-wa')); }
   dmState();
@@ -610,7 +902,7 @@ const EF = {name: '#e-name', phone: '#e-phone', email: '#e-email', org: '#e-org'
 let eBusy = false, eSt = null;
 const ev = k => $(EF[k]).value.trim();
 const eBody = () => new URLSearchParams({kind: 'enquiry', name: ev('name'), phone: ascii(ev('phone')), email: ev('email'), org: ev('org'),
-  notes: ev('notes'), lang, src: SRC, website: $('#e-web').value});
+  notes: ev('notes'), country: K.f, country_txt: K.id === 'XX' ? 'Other' : '', lang, src: SRC, website: $('#e-web').value});
 const eSig = () => { const b = eBody(); b.delete('lang'); return b.toString(); };
 const eDraw = () => {
   const p = $('#e-out');
@@ -646,7 +938,7 @@ $('#eq').addEventListener('submit', async e => {
   const bad = (k, m) => { const i = $(EF[k]); i.classList.add('bad'); i.focus(); eSay(m, {f: k, c: 'bad'}); };
   const n = digs(ev('phone')).length;
   if (ev('name').length < 2) return bad('name', 'need');
-  if (n < 9 || n > 15) return bad('phone', 'bad_phone');
+  if (n < pmin() || n > 15) return bad('phone', 'bad_phone');
   if (!ev('email')) return bad('email', 'need');
   if (!emailOk(ev('email'))) return bad('email', 'bad_email');
   if (ev('notes').length < 2) return bad('notes', 'need');
@@ -662,22 +954,31 @@ $('#eq').addEventListener('submit', async e => {
 
 /* ---------- language ---------- */
 function applyText(root) {
-  (root || document).querySelectorAll('[data-en]').forEach(e => { e.textContent = e.dataset[lang]; });
+  (root || document).querySelectorAll('[data-en]').forEach(e => { e.textContent = fill(e.dataset[lang]); });
 }
 const setLang = l => {
   lang = l;
   document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
-  $$('[data-t]').forEach(e => { const k = e.dataset.t; e.textContent = l === 'ar' ? (AR[k] ?? EN[k]) : EN[k]; });
+  const sa = K.id === 'SA';
+  $$('[data-t]').forEach(e => { const k = !sa && e.dataset.tx ? e.dataset.tx : e.dataset.t; e.textContent = fill(l === 'ar' ? (AR[k] ?? EN[k]) : EN[k]); });
   $('#lang span').textContent = w('lang');
+  drawCountry(); drawInts(); drawApps(); drawSites(); drawFaq(); syncBuild();
   applyText();
   const demo = `https://wa.me/${WA}?text=${encodeURIComponent(w('wa_demo'))}`;
   $$('[data-wa]').forEach(a => { a.href = demo; });
   calc();
-  $$('[data-ph]').forEach(e => { e.placeholder = w(e.dataset.ph); });
+  $$('[data-ph]').forEach(e => { e.placeholder = sa ? w(e.dataset.ph) : e.id === 'dm-vat' && K.tid ? K.tid[l === 'ar' ? 1 : 0] : ''; });
   drawTypes(); dmPlan(); dmMode(); dmWa(); dmDraw(); eWa(); eDraw(); eState(); appsLang();
   tabInd();
   try { localStorage.setItem('erpl_lang', l); } catch (e) {}
 };
+const setCountry = id => {
+  K = KS.find(c => c.id === id) || KS[0]; CC = CUR[K.cur];
+  try { localStorage.setItem('erpl_ctry', K.id); } catch (e) {}
+  setLang(lang);
+};
+$('#ctry').addEventListener('change', e => setCountry(e.target.value));
+$('#k-sel').addEventListener('change', e => setCountry(e.target.value));
 $('#lang').addEventListener('click', () => {
   const go = () => setLang(lang === 'ar' ? 'en' : 'ar');
   if (document.startViewTransition && !RM) document.startViewTransition(go); else go();
@@ -712,13 +1013,12 @@ if ('IntersectionObserver' in window) {
     cio.unobserve(x.target);
     if (RM) return;
     const el = x.target, n = +el.dataset.n, t0 = performance.now();
-    const f = t => { const k = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); };
+    const f = t => { const k = Math.min(1, (t - t0) / 1400); el.textContent = k < 1 ? Math.round(n * (1 - Math.pow(1 - k, 3))) : nf(n); if (k < 1) requestAnimationFrame(f); };
     requestAnimationFrame(f);
   }), {threshold: .6});
   nums.forEach(el => cio.observe(el));
 }
 /* key figures from the price list */
-$('#st-price').dataset.n = $('#st-price').textContent = C.basic.monthly;
 $('#st-users').dataset.n = $('#st-users').textContent = C.basic.users;
 $('#st-types').dataset.n = $('#st-types').textContent = ready.length;
 addEventListener('resize', tabInd, {passive: true});
