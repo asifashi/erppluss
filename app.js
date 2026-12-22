@@ -11,7 +11,7 @@ const nf = (n, d) => n.toLocaleString('en-US', {minimumFractionDigits: d ?? (n %
 
 /* ---------- words used by the script ---------- */
 const W = {
-  en: {x_add: 'Add to Quote', x_in: 'Added', quote: 'Quoted', a_getr: 'Get It With Pro', a_getp: 'Get It With Premium', lang: 'العربية', soon: 'Coming Soon', sar: 'SAR', mo: 'a month', yr: 'a year', tot_m: 'Total a Month', tot_y: 'Total a Year',
+  en: {t_hx: 'Invoice Issued', q_less: 'One less', q_more: 'One more', q_rm: 'Remove', x_add: 'Add to Quote', x_in: 'Added', quote: 'Quoted', a_getr: 'Get It With Pro', a_getp: 'Get It With Premium', lang: 'العربية', soon: 'Coming Soon', sar: 'SAR', mo: 'a month', yr: 'a year', tot_m: 'Total a Month', tot_y: 'Total a Year',
     basic_l: 'Standard Plan', per: 'per', wa_demo: 'Hello, I would like a demo of erppluss.', wa_plan: 'Hello, I am interested in erppluss. This is the plan I built:',
     once: 'One-Time', incl: 'incl. VAT', x: '×', bill_m: 'monthly', bill_y: 'yearly', reported: 'Reported', cleared: 'Cleared', t_h: 'Reported to ZATCA', t_h2: 'Cleared by ZATCA',
     choose: 'Choose…', other: 'Other', bvat: 'Before VAT', sending: 'Sending…',
@@ -32,7 +32,7 @@ const W = {
     std: 'Standard', prem: 'Premium', std_l: 'Standard Plan', prem_l: 'Premium Plan', incd: 'Included', all_inc: 'All apps and connections',
     d_country: 'Country', d_tax: 'Tax number', d_reg: 'Registration number', d_caddr: 'Address', d_notax: 'Not registered for tax',
     bad_tax: 'Please enter your tax number, or tick Not Registered for Tax.', svc_msg: 'I would like a quotation for: {s}', ctry_l: 'Country'},
-  ar: {x_add: 'أضف للعرض', x_in: 'مضافة', quote: 'بعرض سعر', a_getr: 'احصل عليه مع الاحترافية', a_getp: 'احصل عليه مع المميزة', lang: 'English', soon: 'قريبًا', sar: 'ريال', mo: 'شهريًا', yr: 'سنويًا', tot_m: 'الإجمالي شهريًا', tot_y: 'الإجمالي سنويًا',
+  ar: {t_hx: 'صدرت الفاتورة', q_less: 'إنقاص واحد', q_more: 'زيادة واحد', q_rm: 'إزالة', x_add: 'أضف للعرض', x_in: 'مضافة', quote: 'بعرض سعر', a_getr: 'احصل عليه مع الاحترافية', a_getp: 'احصل عليه مع المميزة', lang: 'English', soon: 'قريبًا', sar: 'ريال', mo: 'شهريًا', yr: 'سنويًا', tot_m: 'الإجمالي شهريًا', tot_y: 'الإجمالي سنويًا',
     basic_l: 'الباقة القياسية', per: 'لكل', wa_demo: 'مرحبًا، أرغب في عرض تجريبي لنظام erppluss.', wa_plan: 'مرحبًا، أنا مهتم بنظام erppluss. هذه الباقة التي اخترتها:',
     once: 'لمرة واحدة', incl: 'شامل الضريبة', x: '×', bill_m: 'شهري', bill_y: 'سنوي', reported: 'مُبلّغة', cleared: 'معتمدة', t_h: 'تم الإبلاغ إلى زاتكا', t_h2: 'اعتمدتها زاتكا',
     choose: 'اختر…', other: 'أخرى', bvat: 'قبل الضريبة', sending: 'جارٍ الإرسال…',
@@ -206,10 +206,22 @@ const EN = {};
 $$('[data-t]').forEach(e => { EN[e.dataset.t] ??= e.textContent; });
 /* English text with prices or used outside Saudi Arabia (data-tx) */
 Object.assign(EN, {from_p: `From {p:${C.basic.monthly}} a Month`, from_s_x: '5 users and 5 GB included', st1_x: 'A Month', sum_once_x: 'One-Time',
-  p_p: 'Choose Basic, Pro or Premium. Add-ons and services are quoted for your business. Prices in {cn}{tx}.',
+  p_p: 'Pick Basic, Pro or Premium and send us a request. Add-ons and services are quoted for your business. Prices in {cn}{tx}.',
   f_coN_x: 'Company Name (as Registered)', f_tax: 'Tax Number', f_reg: 'Registration Number (Optional)', f_notax: 'Not Registered for Tax',
   f_caddr: 'Company Address', f_line: 'Address', f_zipo: 'Postal Code (Optional)',
-  zn_x: 'We need these details for your tax invoices: the company name as registered, the tax number if you have one, and the address.'});
+  zn_x: 'We need these details for your tax invoices: the company name as registered, the tax number if you have one, and the address.',
+  t_hx: 'Invoice Issued', r_vat_x: 'Tax', pay_card: 'Card', e_amt_x: 'Total 1,437.50', e_ok_x: 'Sent to the Customer', c2_h_x: 'Tax Invoices',
+  c2_p_x: 'Every invoice carries your tax number and a QR code, in Arabic and English, and the tax report for each period is ready to file.',
+  s3_x: 'Social Insurance', c6_p_x: 'Attendance, leave, payroll with your salary rules, loans and end of service.',
+  c1_p_x: 'Scan, sell and print an 80 mm receipt in seconds. Cash and cards, returns, and a shift close with a cash count. Basic includes one counter, Pro 2 and Premium 3.'});
+/* Arabic for the texts above and the 22 Dec QA changes */
+Object.assign(AR, {t_hx: 'صدرت الفاتورة', r_vat_x: 'الضريبة', pay_cash: 'نقدًا', pay_mada: 'مدى', pay_card: 'بطاقة', e_amt: 'ضريبة 15% · 1,437.50 ريال',
+  e_amt_x: 'الإجمالي 1,437.50', e_ok_x: 'أُرسلت إلى العميل', c2_h_x: 'الفواتير الضريبية',
+  c2_p_x: 'كل فاتورة تحمل رقمك الضريبي ورمز QR بالعربية والإنجليزية، وتقرير الضريبة لكل فترة جاهز للتقديم.',
+  s3_x: 'التأمينات الاجتماعية', c6_p_x: 'الحضور والإجازات والرواتب بقواعد رواتبك والسلف ونهاية الخدمة.',
+  c1_p: 'امسح وبِع واطبع إيصال 80 مم في ثوانٍ. نقدًا ومدى والبطاقات، المرتجعات، وإغلاق الوردية مع عدّ النقد. الأساسية تشمل نقطة بيع واحدة، والاحترافية نقطتين، والمميزة 3.',
+  c1_p_x: 'امسح وبِع واطبع إيصال 80 مم في ثوانٍ. نقدًا وبالبطاقات، المرتجعات، وإغلاق الوردية مع عدّ النقد. الأساسية تشمل نقطة بيع واحدة، والاحترافية نقطتين، والمميزة 3.',
+  p_p: 'اختر الأساسية أو الاحترافية أو المميزة وأرسل لنا طلبك. والإضافات والخدمات بعرض سعر حسب نشاطك. الأسعار {cn}{tx}.'});
 
 /* ---------- content not in the price list ---------- */
 /* plans (22 Dec 2026, owner: "only make basic, pro, premium plan and included services for erp ... for all other things
@@ -283,13 +295,46 @@ const FAQ = [
 ];
 /* add-ons and connections (22 Dec 2026, owner: more companies and branches, National Address, Tabby, Tamara, Salla, Zid ...
    shown apart from the core apps, without prices: we quote them) */
-const INT_GROUPS = [
-  [['company', 'branch', 'pos', 'users', 'storage'], 'Companies, Branches and Users', 'المنشآت والفروع والمستخدمون', 'i-bldg2'],
-  [['tabby', 'tamara', 'softpos', 'paylinks', 'stcpay'], 'Payments', 'المدفوعات', 'i-wallet'],
-  [['salla', 'zid', 'noon', 'trendyol', 'amazon'], 'Online Stores and Marketplaces', 'المتاجر الإلكترونية والأسواق', 'i-cart'],
-  [['shipping', 'whatsapp', 'sms'], 'Shipping and Messages', 'الشحن والرسائل', 'i-send'],
-  [['address', 'bio'], 'National Address and Fingerprint', 'العنوان الوطني والبصمة', 'i-pin']
+/* add-on areas: id, add-ons, tab name, colour of the icons */
+const XG = [
+  ['co', ['company', 'branch', 'pos', 'users', 'storage', 'bio'], 'Company Setup', 'تجهيز المنشأة', 'c-sales'],
+  ['pay', ['tabby', 'tamara', 'softpos', 'paylinks', 'stcpay'], 'Payments', 'المدفوعات', 'c-fin'],
+  ['store', ['salla', 'zid', 'noon', 'trendyol', 'amazon'], 'Sales Channels', 'قنوات البيع', 'c-ecom'],
+  ['ship', ['shipping', 'address', 'whatsapp', 'sms'], 'Delivery and Messages', 'التوصيل والرسائل', 'c-inv'],
+  ['svc', ['sv-setup', 'sv-training', 'sv-support'], 'Setup and Support', 'الإعداد والدعم', 'c-prod']
 ];
+const XI = {company: 'i-bldg', branch: 'i-bldg2', pos: 'i-pos', users: 'i-users', storage: 'i-db', bio: 'i-finger', tabby: 'i-card',
+  tamara: 'i-wallet', softpos: 'i-device', paylinks: 'i-web', stcpay: 'i-qr', salla: 'i-store', zid: 'i-bag', noon: 'i-cart',
+  trendyol: 'i-tag', amazon: 'i-box', shipping: 'i-truck', address: 'i-pin', whatsapp: 'i-wa', sms: 'i-send',
+  'sv-setup': 'i-layers', 'sv-training': 'i-book', 'sv-support': 'i-head'};
+/* short card texts (the longer ones stay in the plan builder) */
+const XS = {
+  company: ['Another company with its own tax number, in the same account.', 'منشأة أخرى برقمها الضريبي في نفس الحساب.'],
+  branch: ['As many as you need, each with its own stock.', 'بالعدد الذي تحتاجه، ولكلٍّ منها مخزونه.'],
+  pos: ['Another till with its own cashier and shift close.', 'صندوق إضافي بكاشير وإغلاق وردية مستقل.'],
+  users: ['One more person who can sign in.', 'شخص إضافي يمكنه تسجيل الدخول.'],
+  storage: ['More room for attachments and history.', 'مساحة أكبر للمرفقات والسجلات.'],
+  bio: ['ZKTeco fingerprint check-ins land in attendance by themselves.', 'تسجيلات بصمة ZKTeco تصل إلى الحضور تلقائيًا.'],
+  tabby: ['Split the bill into 4 payments. You are paid in full.', 'قسّم المبلغ على 4 دفعات، وتستلم المبلغ كاملًا.'],
+  tamara: ['Pay later or in instalments, in the shop and online.', 'ادفع لاحقًا أو على أقساط، في المتجر وأونلاين.'],
+  softpos: ['Take mada and card payments on an Android phone, no terminal.', 'استقبل مدى والبطاقات على جوال أندرويد بدون جهاز شبكة.'],
+  paylinks: ['Send a payment link with the invoice on WhatsApp.', 'أرسل رابط دفع مع الفاتورة عبر واتساب.'],
+  stcpay: ['Customers pay from their STC Pay wallet.', 'العميل يدفع من محفظة STC Pay.'],
+  salla: ['Orders and stock from your Salla store flow into your books.', 'طلبات ومخزون متجرك في سلة تدخل حساباتك مباشرة.'],
+  zid: ['Orders, stock and prices kept in step with your Zid store.', 'الطلبات والمخزون والأسعار متطابقة مع متجرك في زد.'],
+  noon: ['Orders become invoices and returns come back by themselves.', 'الطلبات تتحول إلى فواتير، والمرتجعات تعود تلقائيًا.'],
+  trendyol: ['Orders, stock and prices kept in step with your items.', 'الطلبات والمخزون والأسعار متطابقة مع أصنافك.'],
+  amazon: ['Amazon orders and stock in your books, FBA stock kept apart.', 'طلبات ومخزون أمازون في حساباتك، ومخزون FBA منفصل.'],
+  shipping: ['Courier and tracking number on every order, with the delivery status.', 'شركة الشحن ورقم التتبع لكل طلب، مع حالة التوصيل.'],
+  address: ['Type the short address and the full National Address fills in.', 'اكتب العنوان المختصر فيُعبّأ العنوان الوطني كاملًا.'],
+  whatsapp: ['Invoices, receipts and payment reminders sent on WhatsApp.', 'الفواتير والإيصالات وتذكيرات الدفع تُرسل عبر واتساب.'],
+  sms: ['Payment reminders and one-time codes by SMS.', 'تذكيرات الدفع ورموز التحقق برسائل SMS.'],
+  'sv-setup': ['We set up your company and import your items, customers and opening balances.', 'نجهز منشأتك ونستورد أصنافك وعملاءك وأرصدتك الافتتاحية.'],
+  'sv-training': ['Online training for you and your staff.', 'تدريب عن بعد لك ولموظفيك.'],
+  'sv-support': ['Phone and WhatsApp support with a reply within 2 working hours.', 'دعم عبر الهاتف وواتساب مع رد خلال ساعتين عمل.']
+};
+/* what each plan already includes */
+const XQ = {pos: [1, 2, 3], users: [5, 10, 15], storage: ['5 GB', '15 GB', '25 GB']};
 const BRANCH = {id: 'branch', inc: 1, en: 'Branches and warehouses', ar: 'الفروع والمستودعات',
   de: 'As many branches and warehouses as you need, each with its own stock, in every plan.',
   da: 'ما تحتاجه من الفروع والمستودعات، لكلٍّ منها مخزونه، في كل الباقات.'};
@@ -313,7 +358,9 @@ const item = id => A[id] || SV[id];
 /* ---------- render ---------- */
 const ok = '<svg aria-hidden="true"><use href="#i-ok"/></svg>';
 const drawFaq = () => {
-  $('#qs').innerHTML = FAQ.filter(f => !f[4] || K.id === 'SA').map(([q, p, qa, pa], i) => `<details${i ? '' : ' open'}><summary>${T(q, qa)}</summary>${T(p, pa, 'p')}</details>`).join('');
+  const sa = K.id === 'SA', noZ = (t, z) => sa ? t : t.replace(z, '');
+  $('#qs').innerHTML = FAQ.filter(f => !f[4] || sa).map(([q, p, qa, pa], i) => `<details${i ? '' : ' open'}><summary>${T(q, qa)}</summary>` +
+    `${T(noZ(p, ' ZATCA e-invoicing is for Saudi Arabia.'), noZ(pa, ' الفوترة الإلكترونية لزاتكا خاصة بالسعودية.'), 'p')}</details>`).join('');
 };
 
 const ready = C.cats.filter(c => !c.soon);
@@ -322,20 +369,37 @@ const half = [...ready.slice(Math.ceil(ready.length / 2)), ...ready.slice(0, Mat
 $('#mq2').innerHTML = [...half, ...half].map(c => T(tc(c.en), c.ar)).join('');
 
 let fam = C.fam[0].id;
+/* business-type texts follow the visitor's country: only the stores, marketplaces and payments offered there */
+const catTx = c => {
+  let e = c.de, a = c.da;
+  if (c.id === 'ecommerce' || c.id === 'beauty') {
+    const ids = (c.id === 'ecommerce' ? ['salla', 'zid', 'noon', 'trendyol', 'amazon'] : ['noon', 'trendyol', 'amazon']).filter(avail);
+    const le = joinL(ids.map(i => SHORT[i][0]), 'en'), la = joinL(ids.map(i => SHORT[i][1]), 'ar');
+    if (c.id === 'ecommerce') [e, a] = ids.length ? [`Orders from ${le} become invoices; stock stays in step; returns come back.`, `طلبات ${la} تتحول إلى فواتير؛ المخزون متطابق؛ والمرتجعات تعود.`]
+      : ['Orders from your online store become invoices; stock stays in step; returns come back.', 'طلبات متجرك الإلكتروني تتحول إلى فواتير؛ المخزون متطابق؛ والمرتجعات تعود.'];
+    else [e, a] = [e.replace('marketplace orders from noon, Trendyol and Amazon', ids.length ? `marketplace orders from ${le}` : 'online orders'),
+      a.replace('وطلبات نون وترينديول وأمازون', ids.length ? `وطلبات ${la}` : 'والطلبات الإلكترونية')];
+  }
+  if (K.id !== 'SA') { e = e.replace('cash and Mada', 'cash and cards').replace(' (Rasd)', ''); a = a.replace('نقدًا ومدى', 'نقدًا وبالبطاقات').replace(' (رصد)', ''); }
+  if (!avail('tabby')) { e = e.replace('Tabby and Tamara instalments', 'instalment sales'); a = a.replace('التقسيط عبر تابي وتمارا', 'البيع بالتقسيط'); }
+  return [e, a];
+};
 const drawModels = () => {
   $('#fam').innerHTML = C.fam.map(f => `<button type="button" role="tab" data-f="${f.id}" aria-selected="${f.id === fam}">${T(tc(f.en), f.ar)}</button>`).join('');
   $('#models').innerHTML = C.cats.filter(c => c.f === fam).map((c, i) =>
-    `<div class="m spot" style="animation-delay:${i * 45}ms"><b>${T(tc(c.en), c.ar)}${c.soon ? T('Coming Soon', 'قريبًا', 'span', 'soon') : ''}</b>${T(c.de, c.da, 'p')}</div>`).join('');
+    `<div class="m spot" style="animation-delay:${i * 45}ms"><b>${T(tc(c.en), c.ar)}${c.soon ? T('Coming Soon', 'قريبًا', 'span', 'soon') : ''}</b>${T(...catTx(c), 'p')}</div>`).join('');
   applyText($('#business'));
   tabInd();
 };
 /* sliding indicator under the selected business-type tab */
 const tabs = $('#fam');
 function tabInd() {
-  const b = tabs.querySelector('[aria-selected=true]');
-  if (!b) return;
-  tabs.style.setProperty('--tx', b.offsetLeft + 'px'); tabs.style.setProperty('--ty', b.offsetTop + 'px');
-  tabs.style.setProperty('--tw', b.offsetWidth + 'px'); tabs.style.setProperty('--th', b.offsetHeight + 'px');
+  [tabs, $('#xtabs')].forEach(t => {
+    const b = t && t.querySelector('[aria-selected=true]');
+    if (!b) return;
+    t.style.setProperty('--tx', b.offsetLeft + 'px'); t.style.setProperty('--ty', b.offsetTop + 'px');
+    t.style.setProperty('--tw', b.offsetWidth + 'px'); t.style.setProperty('--th', b.offsetHeight + 'px');
+  });
 }
 tabs.addEventListener('click', e => {
   const b = e.target.closest('[data-f]');
@@ -347,24 +411,50 @@ tabs.addEventListener('click', e => {
   nb.scrollIntoView({block: 'nearest', inline: 'nearest', behavior: RM ? 'auto' : 'smooth'});
 });
 
-const intItem = a => `<li>${T(tc(a.en), a.ar, 'b')}<em>${a.inc ? T('Included', 'مشمولة', 'span', 'inc') : ''}</em>${T(a.de, a.da, 'small')}` +
-  `${a.soon ? T('Coming Soon', 'قريبًا', 'span', 'soon') : a.inc ? '' : `<button type="button" class="aadd xb" data-xadd="${a.id}"></button>`}</li>`;
-const grp = ([ids, en, ar, ic]) => {
-  const list = ids.map(id => id === 'branch' ? BRANCH : A[id]).filter(a => a && avail(a.id));
-  list.sort((x, y) => (x.soon ? 1 : 0) - (y.soon ? 1 : 0));
-  if (ids.includes('address') && !avail('address')) [en, ar] = ['Fingerprint Attendance', 'حضور البصمة'];
-  return list.length ? `<div class="grp spot rv"><div class="gh"><svg aria-hidden="true"><use href="#${ic}"/></svg>${T(en, ar, 'h3')}</div><ul>${list.map(intItem).join('')}</ul></div>` : '';
+let xg = 'all';
+const xCard = (a, g) => {
+  const s = XS[a.id] || [a.de, a.da], q = XQ[a.id];
+  const foot = a.soon ? T('Coming Soon', 'قريبًا', 'span', 'soon')
+    : a.inc ? `<span class="xs">${ok}${T('In Every Plan', 'في كل الباقات')}</span>`
+    : `<button type="button" class="aadd xb" data-xadd="${a.id}"></button>`;
+  return `<article class="xa spot${a.soon ? ' is-soon' : ''}" data-g="${g[0]}">` +
+    `<div class="xt"><span class="ai ${g[4]}"><svg aria-hidden="true"><use href="#${XI[a.id] || 'i-gear'}"/></svg></span>${T(g[2], g[3], 'span', 'xk')}</div>` +
+    `${T(tc(a.en), a.ar, 'h3')}${T(s[0], s[1], 'p')}` +
+    (SVC_IN[a.id] ? `<p class="xi">${ok}${SVC_IN[a.id] === 'r' ? T('Included in Pro and Premium', 'مشمول في الاحترافية والمميزة') : T('Included in Premium', 'مشمول في المميزة')}</p>` : '') +
+    (q ? `<div class="xq">${T('Included in Each Plan', 'المشمول في كل باقة', 'span', 'xqh')}<dl>` +
+      [['Basic', 'الأساسية'], ['Pro', 'الاحترافية'], ['Premium', 'المميزة']].map((t, i) => `<div>${T(t[0], t[1], 'dt')}<dd>${q[i]}</dd></div>`).join('') + '</dl></div>' : '') +
+    `<div class="xf">${foot}</div></article>`;
 };
-/* three columns: companies + National Address | payments | online stores + shipping; then "Need something else?" */
+/* show the cards of the chosen area (all areas: everything ready first, Coming Soon last) */
+const xFilter = anim => {
+  let i = 0;
+  $$('#ints .xa').forEach(c => {
+    const on = xg === 'all' || c.dataset.g === xg;
+    c.hidden = !on;
+    if (on && anim && !RM) { c.classList.remove('xin'); void c.offsetWidth; c.style.animationDelay = `${Math.min(i++, 8) * 40}ms`; c.classList.add('xin'); }
+  });
+  $$('#xtabs [data-xg]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.xg === xg)));
+  $('#ints').scrollLeft = 0;
+  tabInd();
+};
 const drawInts = () => {
-  const g = INT_GROUPS.map(grp), cols = [g[0] + g[4], g[1], g[2] + g[3]].filter(Boolean);
-  $('#ints').style.setProperty('--n', cols.length);
-  $('#ints').innerHTML = cols.map(c => `<div class="icol">${c}</div>`).join('') +
-    `<div class="xc rv"><span class="ai c-mfg"><svg aria-hidden="true"><use href="#i-gear"/></svg></span><div>${T('Need Something Else?', 'تحتاج شيئًا آخر؟', 'h3')}` +
+  const groups = XG.map(g => [g, g[1].map(id => id === 'branch' ? BRANCH : item(id)).filter(a => a && avail(a.id))]).filter(([, l]) => l.length);
+  const cards = groups.flatMap(([g, l]) => l.map(a => [a, g]));
+  if (!groups.some(([g]) => g[0] === xg)) xg = 'all';
+  $('#xtabs').innerHTML = [['all', 'All', 'الكل', cards.length], ...groups.map(([g, l]) => [g[0], g[2], g[3], l.length])]
+    .map(([id, en, ar, n]) => `<button type="button" role="tab" data-xg="${id}" aria-selected="${id === xg}">${T(en, ar)}<span class="n">${n}</span></button>`).join('');
+  $('#ints').innerHTML = [...cards.filter(([x]) => !x.soon), ...cards.filter(([x]) => x.soon)].map(([x, g]) => xCard(x, g)).join('');
+  $('#xmore').innerHTML = `<div class="xc rv"><span class="ai c-mfg"><svg aria-hidden="true"><use href="#i-gear"/></svg></span><div>${T('Need Something Else?', 'تحتاج شيئًا آخر؟', 'h3')}` +
     `${T('We customise erppluss to the way you work and connect it to the other software you use.', 'نخصص erppluss على طريقة عملك ونربطه بالبرامج الأخرى التي تستخدمها.', 'p')}</div>` +
     `<a class="btn gold" href="#services">${T('See Our Services', 'شاهد خدماتنا')}<svg class="fl" aria-hidden="true"><use href="#i-arr"/></svg></a></div>`;
+  xFilter(false);
   syncAdd();
 };
+$('#xtabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-xg]');
+  if (!b || b.dataset.xg === xg) return;
+  xg = b.dataset.xg; xFilter(true);
+});
 /* "Add to Quote" ticks the add-on in the quotation list of the plan builder */
 $('#ints').addEventListener('click', e => {
   const b = e.target.closest('[data-xadd]');
@@ -453,8 +543,10 @@ const syncAdd = () => $$('.aadd').forEach(b => {
   const t = b.dataset.tier, box = t ? null : $(`#a-${b.dataset.xadd}`);
   if (!t && !box) return;
   const on = t ? RANK[tier()] >= RANK[t] : box.checked;
+  if (!t) b.disabled = box.disabled;
   b.classList.toggle('on', on);
-  b.innerHTML = on ? `<svg aria-hidden="true"><use href="#i-ok"/></svg>${esc(w(t ? 'a_in' : 'x_in'))}` : esc(w(t ? (t === 'p' ? 'a_getp' : 'a_getr') : 'x_add'));
+  if (!t) { b.setAttribute('aria-pressed', String(on)); b.closest('.xa')?.classList.toggle('on', on); }
+  b.innerHTML = on ? `<svg aria-hidden="true"><use href="#i-ok"/></svg>${esc(w(t || box.disabled ? 'a_in' : 'x_in'))}` : esc(w(t ? (t === 'p' ? 'a_getp' : 'a_getr') : 'x_add'));
 });
 const aMore = $('#a-more');
 const showAll = open => { $('#a-all').hidden = !open; aMore.setAttribute('aria-expanded', String(open)); aMore.querySelector('span').textContent = w(open ? 'a_less' : 'a_more'); };
@@ -474,7 +566,9 @@ $('#a-all').addEventListener('click', e => {
   if (!b) return;
   if (RANK[tier()] < RANK[b.dataset.tier]) { const r = $(b.dataset.tier === 'p' ? '#t-p' : '#t-r'); r.checked = true; r.dispatchEvent(new Event('change', {bubbles: true})); }
   syncAdd();
-  $('.plan').scrollIntoView({block: 'center', behavior: RM ? 'auto' : 'smooth'});
+  const pc = $(`#pcards [data-pc="${b.dataset.tier}"]`);
+  pc.scrollIntoView({block: 'center', behavior: RM ? 'auto' : 'smooth'});
+  pc.classList.remove('hl'); void pc.offsetWidth; pc.classList.add('hl');
 });
 
 /* ---------- websites, online stores and automations we build (22 Dec 2026): common service names, no prices on the
@@ -582,7 +676,7 @@ const NAMES = [['Cash customer', 'عميل نقدي', 0], ['Al Noor Cafe', 'مق
 let seq = 1838, sales = 12480.5, money = 11920, invs = 86, ni = 0;
 const amt = () => Math.round((12 + Math.random() * (Math.random() < .2 ? 900 : 160)) * 4) / 4;
 const clock = d => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-const row = (n, a, b2b) => `<li><b>${T(n[0], n[1])}</b><strong>${nf(a, 2)}</strong><small>INV-2026-0${seq}<em>${T(b2b ? 'Cleared' : 'Reported', b2b ? 'معتمدة' : 'مُبلّغة')}</em></small></li>`;
+const row = (n, a, b2b) => `<li><b>${T(n[0], n[1])}</b><strong>${nf(a, 2)}</strong><small>INV-2026-0${seq}<em>${K.id !== 'SA' ? T('Issued', 'صادرة') : T(b2b ? 'Cleared' : 'Reported', b2b ? 'معتمدة' : 'مُبلّغة')}</em></small></li>`;
 const ol = $('#inv');
 ol.innerHTML = [0, 1, 2, 3, 4].map(() => { const n = NAMES[ni++ % NAMES.length]; seq++; return row(n, amt(), n[2]); }).reverse().join('');
 const HOURS = [8, 14, 22, 31, 45, 58, 40, 36, 52, 70, 64, 28, 10, 4];
@@ -599,7 +693,7 @@ const tick = () => {
   const bar = $('#bars .now'); HOURS[NOW] = Math.min(98, HOURS[NOW] + 2); bar.style.setProperty('--h', HOURS[NOW] + '%');
   $('#m-time').textContent = clock(new Date());
   $('#t-ref').textContent = `INV-2026-0${seq}`;
-  toast.querySelector('b').textContent = w(n[2] ? 't_h2' : 't_h');
+  toast.querySelector('b').textContent = w(K.id !== 'SA' ? 't_hx' : n[2] ? 't_h2' : 't_h');
   toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 2200);
 };
 if (!RM) setInterval(tick, 3600); else toast.classList.add('on');
@@ -656,8 +750,6 @@ const syncBuild = () => {
     o.querySelector('.ap').textContent = inc ? w('incd') : '';
   });
   $$('#addons .bg').forEach(g => { g.hidden = !g.querySelector('.opt:not([hidden])'); });
-  $('#inc').innerHTML = tierInc(t).map(([e, a]) => `<li>${ok}${T(e, a)}</li>`).join('');
-  $('#p-badge').hidden = t !== 'p';
 };
 const calc = () => {
   const y = yearly(), k = y ? C.yearly : 1, t = tier(), x = TIERS[t], sa = K.id === 'SA', cur = v => `${nf(v, 2)} ${CC[lang]}`;
@@ -670,25 +762,65 @@ const calc = () => {
     (inc ? lines : quote).push({en: tc(a.en) + (n > 1 ? ` × ${n}` : ''), ar: a.ar + (n > 1 ? ` × ${n}` : ''), p: null});
   });
   const vat = sa ? sub * C.vat / 100 : 0;
-  $('#sum-l').innerHTML = lines.map(l => `<li>${T(l.en, l.ar)}<b>${l.p == null ? T(W.en.incd, W.ar.incd) : nf(l.p, 2)}</b></li>`).join('');
-  $('#sum-q').innerHTML = quote.map(l => `<li>${T(l.en, l.ar)}<b>${T(W.en.quote, W.ar.quote)}</b></li>`).join('');
-  $('#s-q').hidden = !quote.length;
-  applyText($('#sum-l')); applyText($('#sum-q'));
-  $('#s-sub-r').hidden = $('#s-vat-r').hidden = !sa;
-  $('#s-sub').textContent = cur(sub);
-  $('#s-vat').textContent = cur(vat);
-  $('#s-tot').textContent = cur(sub + vat);
-  $('#s-per').textContent = w(y ? 'tot_y' : 'tot_m');
-  $('#p-name').textContent = x[lang === 'ar' ? 'ar' : 'en'];
-  $('#p-basic').textContent = nf(conv(x.monthly) * k);
-  $('#p-per').textContent = w(y ? 'yr' : 'mo');
-  $('#t-bp').textContent = mny(conv(TIERS.b.monthly) * k);
-  $('#t-rp').textContent = mny(conv(TIERS.r.monthly) * k);
-  $('#t-pp').textContent = mny(conv(TIERS.p.monthly) * k);
   plan = {y, t, sa, lines, quote, sub, vat};
   planWa = [w('wa_plan'), `${w('d_country')}: ${cName(lang)}`, ...planRows(lang).map(([a, b]) => `${a}: ${b}`)].join('\n');
-  $('#send').href = `https://wa.me/${WA}?text=${encodeURIComponent(planWa)}`;
+  drawPlans(); drawQuote();
 };
+/* the three plan cards */
+const PT = {
+  b: () => K.id === 'SA' ? ['Everything to sell, buy, keep stock and file your VAT, with ZATCA built in.', 'كل ما تحتاجه للبيع والشراء والمخزون والإقرار الضريبي، مع زاتكا.']
+    : ['Everything to sell, buy, keep stock and do your accounts.', 'كل ما تحتاجه للبيع والشراء والمخزون والحسابات.'],
+  r: () => ['For growing companies with a team, customers and projects to manage.', 'للشركات النامية التي لديها فريق وعملاء ومشاريع تديرها.'],
+  p: () => ['Every core app, for manufacturing, online orders and warehouses.', 'كل التطبيقات الأساسية، للتصنيع والطلبات الإلكترونية والمستودعات.']
+};
+const drawPlans = () => {
+  const y = yearly(), k = y ? C.yearly : 1, sa = K.id === 'SA';
+  $('#pcards').innerHTML = ['b', 'r', 'p'].map(t => {
+    const x = TIERS[t], v = conv(x.monthly) * k;
+    const badge = t === 'r' ? T('Recommended', 'موصى بها', 'span', 'pbadge') : t === 'p' ? T('All Core Apps', 'كل التطبيقات الأساسية', 'span', 'pbadge') : '';
+    const note = sa ? T(`${nf(v * 1.15, 2)} SAR ${y ? 'a year' : 'a month'} with 15% VAT`, `${nf(v * 1.15, 2)} ريال ${y ? 'سنويًا' : 'شهريًا'} شاملة ضريبة 15%`)
+      : y ? T(`${nf(conv(x.monthly) * 12)} ${CC.en} if paid monthly`, `${nf(conv(x.monthly) * 12)} ${CC.ar} عند الدفع الشهري`) : T('Before any local tax', 'قبل أي ضرائب محلية');
+    return `<article class="pc pc-${t}" data-pc="${t}"><div class="pch">${T(x.en, x.ar, 'h3')}${badge}</div>${T(...PT[t](), 'p', 'pct')}` +
+      `<p class="pcp"><b>${nf(v)}</b><span>${T(CC.en, CC.ar, 'u')} ${T(y ? 'a year' : 'a month', y ? 'سنويًا' : 'شهريًا')}</span></p><p class="pcv">${note}</p>` +
+      `<button type="button" class="btn ${t === 'r' ? 'gold' : 'dark'} wide" data-pick="${t}"><svg aria-hidden="true"><use href="#i-send"/></svg>${T('Request ' + x.en, 'اطلب ' + x.ar)}</button>` +
+      `<ul class="inc">${tierInc(t).map(([e, a]) => `<li>${ok}${T(e, a)}</li>`).join('')}</ul></article>`;
+  }).join('');
+  applyText($('#pcards'));
+};
+/* the add-ons picked in Add-Ons and Connections: listed under the plans, with how many and a remove button */
+const drawQuote = () => {
+  const on = $$('#addons input[type=checkbox]').filter(cb => cb.checked && !cb.disabled && !cb.closest('.opt').hidden);
+  const li = on.map(cb => {
+    const id = cb.dataset.id, a = item(id), q = $(`#q-${id}`), n = q ? Math.max(1, Math.min(99, parseInt(q.value, 10) || 1)) : 0;
+    return `<li>${T(tc(a.en), a.ar, 'b')}` + (q ? `<span class="qn"><button type="button" data-qd="${id}" data-d="-1" aria-label="${esc(w('q_less'))}">−</button><output>${n}</output>` +
+      `<button type="button" data-qd="${id}" data-d="1" aria-label="${esc(w('q_more'))}">+</button></span>` : '') +
+      `<button type="button" class="qx" data-qx="${id}" aria-label="${esc(w('q_rm'))}"><svg aria-hidden="true"><use href="#i-x"/></svg></button></li>`;
+  });
+  $('#qbar').innerHTML = `<div class="qh"><span class="ai c-prod"><svg aria-hidden="true"><use href="#i-clip"/></svg></span><div>` +
+    `${T('Add-Ons for Your Quotation', 'إضافات لعرض السعر', 'h3')}` +
+    (li.length ? T('They go with your request. We look at your setup and send you a price for them.', 'تُرسل مع طلبك، ونرسل لك سعرها بعد مراجعة احتياجك.', 'p')
+      : T('Need more users, another company, a store connection or setup help? Pick them under Add-Ons and Connections and they are added to your request.',
+        'تحتاج مستخدمين أكثر أو منشأة أخرى أو ربط متجر أو مساعدة في الإعداد؟ اخترها من قسم الإضافات والربط وتُضاف إلى طلبك.', 'p')) + '</div></div>' +
+    (li.length ? `<ul class="qchips">${li.join('')}</ul>` : '') +
+    `<a class="btn ghost sm" href="#connect">${li.length ? T('Add More', 'أضف المزيد') : T('Choose Add-Ons', 'اختر الإضافات')}<svg class="dn" aria-hidden="true"><use href="#i-arr"/></svg></a>`;
+  applyText($('#qbar'));
+};
+$('#pcards').addEventListener('click', e => {
+  const b = e.target.closest('[data-pick]');
+  if (!b) return;
+  const r = $(`#t-${b.dataset.pick}`);
+  if (!r.checked) { r.checked = true; r.dispatchEvent(new Event('change', {bubbles: true})); }
+  openDemo(true);
+});
+$('#qbar').addEventListener('click', e => {
+  const x = e.target.closest('[data-qx]'), d = e.target.closest('[data-qd]');
+  if (x) { const cb = $(`#a-${x.dataset.qx}`); cb.checked = false; cb.dispatchEvent(new Event('change', {bubbles: true})); }
+  else if (d) {
+    const q = $(`#q-${d.dataset.qd}`);
+    q.value = Math.max(1, Math.min(99, (parseInt(q.value, 10) || 1) + +d.dataset.d));
+    q.dispatchEvent(new Event('input', {bubbles: true}));
+  }
+});
 $('.pg').addEventListener('input', e => {
   const t = e.target;
   if (t.dataset.q) { const cb = $(`#a-${t.dataset.q}`); if (!cb.checked && !cb.disabled) cb.checked = true; }
@@ -913,7 +1045,6 @@ $('#dm-form').addEventListener('submit', async e => {
 $('#dm-x').addEventListener('click', () => dm.close());
 dm.addEventListener('click', e => { if (e.target === dm) dm.close(); });
 $$('[data-wa]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openDemo(false); }));
-$('#req').addEventListener('click', () => openDemo(true));
 
 /* ---------- enquiry (22 Dec 2026): name, mobile, e-mail and the question are required -> a Lead in erppluss ---------- */
 const EF = {name: '#e-name', phone: '#e-phone', email: '#e-email', org: '#e-org', notes: '#e-msg'};
@@ -980,7 +1111,8 @@ const setLang = l => {
   const sa = K.id === 'SA';
   $$('[data-t]').forEach(e => { const k = !sa && e.dataset.tx ? e.dataset.tx : e.dataset.t; e.textContent = fill(l === 'ar' ? (AR[k] ?? EN[k]) : EN[k]); });
   $('#lang span').textContent = w('lang');
-  drawCountry(); drawInts(); drawApps(); drawSites(); drawFaq(); syncBuild();
+  $$('[data-reg]').forEach(e => { e.style.display = avail(e.dataset.reg) ? '' : 'none'; });
+  drawCountry(); drawInts(); drawApps(); drawSites(); drawFaq(); drawModels(); syncBuild();
   applyText();
   const demo = `https://wa.me/${WA}?text=${encodeURIComponent(w('wa_demo'))}`;
   $$('[data-wa]').forEach(a => { a.href = demo; });
@@ -1044,6 +1176,6 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(tabInd);
 
 drawModels();
 setLang(lang);
-requestAnimationFrame(() => tabs.classList.add('ready'));
+requestAnimationFrame(() => { tabs.classList.add('ready'); $('#xtabs').classList.add('ready'); });
 addEventListener('claude:export', e => e.detail.setRows('#models', C.cats.map(c => ({Type: c[lang] || c.en, Group: (C.fam.find(f => f.id === c.f) || {})[lang], Details: lang === 'ar' ? c.da : c.de, Status: c.soon ? w('soon') : ''}))));
 }

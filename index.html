@@ -152,11 +152,11 @@
         <small data-t="r_title">Simplified tax invoice</small>
         <p><span data-t="r_i1">Water 330 ml × 12</span><span>18.00</span></p>
         <p><span data-t="r_i2">Dates 1 kg</span><span>42.00</span></p>
-        <p><span data-t="r_vat">VAT 15%</span><span>7.83</span></p>
+        <p><span data-t="r_vat" data-tx="r_vat_x">VAT 15%</span><span>7.83</span></p>
         <p class="t"><span data-t="r_total">Total</span><span>60.00</span></p>
         <svg class="qr" viewBox="0 0 21 21" id="qr"></svg>
       </div>
-      <div class="toast" id="toast" aria-hidden="true"><svg><use href="#i-shield"/></svg><span><b data-t="t_h">Reported to ZATCA</b><small id="t-ref">INV-2026-01842</small></span></div>
+      <div class="toast" id="toast" aria-hidden="true"><svg><use href="#i-shield"/></svg><span><b data-t="t_h" data-tx="t_hx">Reported to ZATCA</b><small id="t-ref">INV-2026-01842</small></span></div>
     </div>
     <p class="note" data-t="sample">Sample Figures</p>
   </div>
@@ -188,7 +188,9 @@
       <div class="sht"><p class="eb" data-t="eb_add">Add-Ons</p><h2 id="i-h" data-t="i_h">Add-Ons and Connections</h2></div>
       <p data-t="i_p">More companies, counters and users, and connections to payments, online stores, delivery and messages. Each one works inside the same system. Tell us what you need and we send you a quotation.</p>
     </div>
-    <div class="ints" id="ints"></div>
+    <div class="tabs xtabs" role="tablist" id="xtabs"></div>
+    <div class="xgrid" id="ints"></div>
+    <div class="xmore" id="xmore"></div>
   </div>
 </section>
 
@@ -217,24 +219,24 @@
             </div>
             <div class="t-cart">
               <p><span data-t="ti2">Dates 1 kg</span><b>42.00</b></p><p><span data-t="ti3">Arabic coffee</span><b>35.00</b></p><p><span data-t="ti1">Water 330 ml</span><b>18.00</b></p>
-              <div class="t-pay"><span>Cash</span><span class="on">mada</span><span>Visa</span><span>Tabby</span><span>Tamara</span></div>
+              <div class="t-pay"><span data-t="pay_cash">Cash</span><span class="on" data-t="pay_mada" data-tx="pay_card">mada</span><span>Visa</span><span data-reg="tabby">Tabby</span><span data-reg="tamara">Tamara</span></div>
               <em><span data-t="t_pay">Pay</span> 95.00 SAR</em>
             </div>
           </div>
         </div>
         <h3 data-t="c1_h">Point of Sale</h3>
-        <p data-t="c1_p">Scan, sell and print an 80 mm receipt in seconds. Cash, mada and cards, Tabby and Tamara, returns, and a shift close with a cash count. Shop plans include one counter.</p>
+        <p data-t="c1_p" data-tx="c1_p_x">Scan, sell and print an 80 mm receipt in seconds. Cash, mada and cards, returns, and a shift close with a cash count. Basic includes one counter, Pro 2 and Premium 3.</p>
       </article>
       <article class="card spot rv c-zatca">
         <div class="vis">
           <div class="einv">
-            <div><small data-t="e_type">Tax invoice</small><b>INV-2026-01841</b><small>15% VAT · 1,437.50 SAR</small></div>
+            <div><small data-t="e_type">Tax invoice</small><b>INV-2026-01841</b><small data-t="e_amt" data-tx="e_amt_x">15% VAT · 1,437.50 SAR</small></div>
             <svg class="qr" viewBox="0 0 21 21" id="qr2"></svg>
-            <span class="stamp"><svg><use href="#i-ok"/></svg><span data-t="e_ok">Cleared by ZATCA</span></span>
+            <span class="stamp"><svg><use href="#i-ok"/></svg><span data-t="e_ok" data-tx="e_ok_x">Cleared by ZATCA</span></span>
           </div>
         </div>
-        <h3 data-t="c2_h">ZATCA Phase 2</h3>
-        <p data-t="c2_p">Every invoice is signed and sent to Fatoora by itself. Tax invoices are cleared, simplified ones reported, and the QR code prints on every receipt.</p>
+        <h3 data-t="c2_h" data-tx="c2_h_x">ZATCA Phase 2</h3>
+        <p data-t="c2_p" data-tx="c2_p_x">Every invoice is signed and sent to Fatoora by itself. Tax invoices are cleared, simplified ones reported, and the QR code prints on every receipt.</p>
       </article>
       <article class="card spot rv c-live">
         <div class="vis"><div class="spark"><b>12,480.50 <u data-t="cur">SAR</u></b><small data-t="m_k1">Today's sales</small><svg id="spark" preserveAspectRatio="none" viewBox="0 0 300 80"></svg></div></div>
@@ -270,12 +272,12 @@
             <p class="h"><b data-t="s_name">Payslip · November</b><span class="tag" data-t="tg_pro">Pro and Premium</span></p>
             <p><span data-t="s1">Basic salary</span><b>6,000.00</b></p>
             <p><span data-t="s2">Housing</span><b>1,500.00</b></p>
-            <p><span data-t="s3">GOSI</span><b>−585.00</b></p>
+            <p><span data-t="s3" data-tx="s3_x">GOSI</span><b>−585.00</b></p>
             <p class="t"><span data-t="s4">Net pay</span><b>6,915.00</b></p>
           </div>
         </div>
         <h3 data-t="c6_h">HR and Payroll</h3>
-        <p data-t="c6_p">Iqama expiry alerts, attendance, leave, payroll with GOSI, the WPS bank file and end of service.</p>
+        <p data-t="c6_p" data-tx="c6_p_x">Iqama expiry alerts, attendance, leave, payroll with GOSI, the WPS bank file and end of service.</p>
       </article>
       <article class="card spot rv c-ai">
         <div class="vis">
@@ -345,40 +347,21 @@
   <div class="wrap">
     <div class="sh rv">
       <div class="sht"><p class="eb" data-t="eb_price">Pricing</p><h2 id="p-h" data-t="p_h">Plans and Prices</h2></div>
-      <p data-t="p_p">Choose Basic, Pro or Premium. Add-ons and services are quoted for your business. Prices in Saudi riyals before 15% VAT.</p>
+      <p data-t="p_p">Pick Basic, Pro or Premium and send us a request. Add-ons and services are quoted for your business. Prices in Saudi riyals before 15% VAT.</p>
     </div>
     <div class="pg">
-      <div class="pl">
-      <div class="plan">
-        <div class="bill tier t3" role="radiogroup" aria-label="Plan">
-          <input type="radio" name="tier" id="t-b" value="b" checked><label for="t-b"><span data-t="t_basic">Basic</span> <em id="t-bp"></em></label>
-          <input type="radio" name="tier" id="t-r" value="r"><label for="t-r"><span data-t="t_pro">Pro</span> <em id="t-rp"></em></label>
-          <input type="radio" name="tier" id="t-p" value="p"><label for="t-p"><span data-t="t_prem">Premium</span> <em id="t-pp"></em></label>
-        </div>
-        <div class="bill" role="radiogroup" aria-label="Billing">
-          <input type="radio" name="bill" id="b-m" value="m" checked><label for="b-m" data-t="monthly">Monthly</label>
-          <input type="radio" name="bill" id="b-y" value="y"><label for="b-y"><span data-t="yearly">Yearly</span> <em data-t="free2">2 Months Free</em></label>
-        </div>
-        <h3 class="pn"><span id="p-name">Basic</span><span class="pbadge" id="p-badge" data-t="pb" hidden>All Core Apps</span></h3>
-        <p class="pr"><b id="p-basic">150</b> <span><u class="cc">SAR</u> <span id="p-per" data-t="per_m">a month</span></span></p>
-        <ul class="inc" id="inc"></ul>
+      <div class="bill bsw" role="radiogroup" aria-label="Billing">
+        <input type="radio" name="bill" id="b-m" value="m" checked><label for="b-m" data-t="monthly">Monthly</label>
+        <input type="radio" name="bill" id="b-y" value="y"><label for="b-y"><span data-t="yearly">Yearly</span> <em data-t="free2">2 Months Free</em></label>
       </div>
-      <aside class="sum" aria-live="polite">
-        <h3 data-t="sum_h">Your Plan</h3>
-        <ul id="sum-l"></ul>
-        <p class="row" id="s-sub-r"><span data-t="sub">Before VAT</span><b id="s-sub"></b></p>
-        <p class="row" id="s-vat-r"><span data-t="vat15">VAT 15%</span><b id="s-vat"></b></p>
-        <p class="row tot"><span id="s-per"></span><b id="s-tot"></b></p>
-        <div class="sq" id="s-q" hidden><h4 data-t="s_qh">Add-Ons for Your Quotation</h4><ul id="sum-q"></ul></div>
-        <button class="btn gold wide" id="req" type="button"><svg aria-hidden="true"><use href="#i-send"/></svg><span data-t="req">Request This Plan</span></button>
-        <a class="btn wa wide" id="send" href="https://wa.me/966510381069" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-t="send">Send on WhatsApp</span></a>
-      </aside>
+      <div class="tiers">
+        <input type="radio" name="tier" id="t-b" value="b" checked tabindex="-1" aria-hidden="true">
+        <input type="radio" name="tier" id="t-r" value="r" tabindex="-1" aria-hidden="true">
+        <input type="radio" name="tier" id="t-p" value="p" tabindex="-1" aria-hidden="true">
+        <div class="pcards" id="pcards"></div>
       </div>
-      <div class="build">
-        <h3 data-t="build_h">Add-Ons for Your Quotation</h3>
-        <p class="bnote" data-t="build_n">Tick what else you need. We look at your setup and send you a quotation for these.</p>
-        <div id="addons"></div>
-      </div>
+      <div class="qbar" id="qbar" aria-live="polite"></div>
+      <div id="addons" hidden></div>
     </div>
   </div>
 </section>
