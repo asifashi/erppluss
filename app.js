@@ -18,7 +18,16 @@ const W = {
     sent_msg: 'Thank you. Your request {ref} has reached our team. We will call you to book your demo.',
     already: 'This request has been sent to our team. Change your details to send a new one.',
     need: 'Please fill in: {f}', bad_phone: 'Please enter a valid mobile number.', bad_email: 'Please check the e-mail address.',
-    fail: 'Could not send right now. Please send it on WhatsApp instead.', d_name: 'Name', d_org: 'Business', d_city: 'City'},
+    fail: 'Could not send right now. Please send it on WhatsApp instead.', d_name: 'Name', d_org: 'Business', d_city: 'City',
+    rq_h: 'Request a Quotation', rq_p: 'Choose Company or Individual. We send you the quotation for this plan and call you.',
+    sent_plan: 'Thank you. Your quotation request {ref} has reached our team. We will send you the quotation and call you.',
+    sent_enq: 'Thank you. Your enquiry {ref} has reached our team. We will call you or reply by e-mail.',
+    e_already: 'This enquiry has been sent to our team. Change your question to send another one.',
+    bad_vat: 'Please enter the 15-digit VAT number (it starts and ends with 3), or tick Not Registered for VAT.',
+    bad_cr: 'Please enter the 10-digit CR number.', bad_bno: 'Please enter the 4-digit building number.', bad_zip: 'Please enter the 5-digit postal code.',
+    bad_type: 'Please choose Company or Individual.', ph_vat: '15 digits', ph_cr: '10 digits', ph_bno: '4 digits', ph_zip: '5 digits',
+    d_req: 'Request as', d_co: 'Company', d_in: 'Individual', d_coN: 'Company (as in CR)', d_vat: 'VAT number', d_novat: 'Not registered for VAT',
+    d_cr: 'CR number', d_addr: 'National address', d_email: 'E-mail', wa_enq: 'Hello, I have a question about erppluss.', e_q: 'Question'},
   ar: {lang: 'English', soon: 'قريبًا', sar: 'ريال', mo: 'شهريًا', yr: 'سنويًا', tot_m: 'الإجمالي شهريًا', tot_y: 'الإجمالي سنويًا',
     basic_l: 'الباقة الأساسية', per: 'لكل', wa_demo: 'مرحبًا، أرغب في عرض تجريبي لنظام erppluss.', wa_plan: 'مرحبًا، أنا مهتم بنظام erppluss. هذه الباقة التي اخترتها:',
     once: 'لمرة واحدة', incl: 'شامل الضريبة', x: '×', bill_m: 'شهري', bill_y: 'سنوي', reported: 'مُبلّغة', cleared: 'معتمدة', t_h: 'تم الإبلاغ إلى زاتكا', t_h2: 'اعتمدتها زاتكا',
@@ -26,7 +35,16 @@ const W = {
     sent_msg: 'شكرًا لك. وصل طلبك {ref} إلى فريقنا، وسنتصل بك لحجز العرض التجريبي.',
     already: 'تم إرسال هذا الطلب إلى فريقنا. عدّل بياناتك لإرسال طلب جديد.',
     need: 'يرجى تعبئة: {f}', bad_phone: 'يرجى إدخال رقم جوال صحيح.', bad_email: 'يرجى التحقق من البريد الإلكتروني.',
-    fail: 'تعذّر الإرسال الآن. يرجى إرساله عبر واتساب.', d_name: 'الاسم', d_org: 'المنشأة', d_city: 'المدينة'}
+    fail: 'تعذّر الإرسال الآن. يرجى إرساله عبر واتساب.', d_name: 'الاسم', d_org: 'المنشأة', d_city: 'المدينة',
+    rq_h: 'اطلب عرض سعر', rq_p: 'اختر شركة أو فرد، وسنرسل لك عرض السعر لهذه الباقة ونتصل بك.',
+    sent_plan: 'شكرًا لك. وصل طلب عرض السعر {ref} إلى فريقنا، وسنرسل لك عرض السعر ونتصل بك.',
+    sent_enq: 'شكرًا لك. وصل استفسارك {ref} إلى فريقنا، وسنتصل بك أو نرد عليك عبر البريد الإلكتروني.',
+    e_already: 'تم إرسال هذا الاستفسار إلى فريقنا. غيّر سؤالك لإرسال استفسار آخر.',
+    bad_vat: 'يرجى إدخال الرقم الضريبي المكوّن من 15 رقمًا (يبدأ وينتهي بالرقم 3)، أو اختيار «غير مسجلة في ضريبة القيمة المضافة».',
+    bad_cr: 'يرجى إدخال رقم السجل التجاري المكوّن من 10 أرقام.', bad_bno: 'يرجى إدخال رقم المبنى المكوّن من 4 أرقام.', bad_zip: 'يرجى إدخال الرمز البريدي المكوّن من 5 أرقام.',
+    bad_type: 'يرجى اختيار شركة أو فرد.', ph_vat: '15 رقمًا', ph_cr: '10 أرقام', ph_bno: '4 أرقام', ph_zip: '5 أرقام',
+    d_req: 'نوع الطلب', d_co: 'شركة أو مؤسسة', d_in: 'فرد', d_coN: 'المنشأة (كما في السجل التجاري)', d_vat: 'الرقم الضريبي', d_novat: 'غير مسجلة في ضريبة القيمة المضافة',
+    d_cr: 'رقم السجل التجاري', d_addr: 'العنوان الوطني', d_email: 'البريد الإلكتروني', wa_enq: 'مرحبًا، لدي سؤال عن نظام erppluss.', e_q: 'السؤال'}
 };
 const w = k => W[lang][k];
 /* Title Case for English names from the price list (AP: short words stay lowercase; brand names as written) */
@@ -84,7 +102,14 @@ const AR = {
   tr1: 'البيانات محفوظة في جدة', tr2: 'نسخة احتياطية كل ليلة', tr3: 'العربية والإنجليزية', tr4: 'الجوال والتابلت والكمبيوتر',
   st1: 'شهريًا، قبل الضريبة', st2: 'مستخدمين و5 جيجابايت ضمن الباقة', st3: 'نشاطًا جاهزًا للعمل اليوم', st4: 'فروع ومستودعات بلا حد',
   ft_prod: 'النظام', ft_data: 'بياناتك', ft_d1: 'محفوظة على خوادم في جدة بالمملكة العربية السعودية', ft_d2: 'نسخة احتياطية كل ليلة',
-  ft_d3: 'قاعدة بيانات مستقلة لكل منشأة', ft_contact: 'تواصل معنا'
+  ft_d3: 'قاعدة بيانات مستقلة لكل منشأة', ft_contact: 'تواصل معنا',
+  n_contact: 'تواصل معنا', e_link: 'أرسل استفسارًا', e_h: 'أرسل لنا سؤالك',
+  e_p: 'أخبرنا بما تريد معرفته، واترك رقم جوالك وبريدك الإلكتروني ليتصل بك فريقنا أو يرد عليك عبر البريد الإلكتروني.',
+  e_email: 'البريد الإلكتروني', e_org: 'اسم المنشأة (اختياري)', e_msg: 'سؤالك', e_send: 'أرسل الاستفسار', e_wa: 'اسأل عبر واتساب',
+  bt_l: 'نوع الطلب', bt_co: 'شركة أو مؤسسة', bt_in: 'فرد',
+  zn: 'نحتاج هذه البيانات لإصدار الفاتورة الإلكترونية للشركات حسب متطلبات هيئة الزكاة والضريبة والجمارك (زاتكا): الاسم كما في السجل التجاري، والرقم الضريبي، ورقم السجل التجاري، والعنوان الوطني.',
+  f_coN: 'اسم المنشأة (كما في السجل التجاري)', f_email2: 'البريد الإلكتروني', f_vat: 'الرقم الضريبي', f_cr: 'رقم السجل التجاري',
+  f_novat: 'غير مسجلة في ضريبة القيمة المضافة', f_addr: 'العنوان الوطني', f_bno: 'رقم المبنى', f_street: 'الشارع', f_district: 'الحي', f_zip: 'الرمز البريدي'
 };
 const EN = {};
 $$('[data-t]').forEach(e => { EN[e.dataset.t] ??= e.textContent; });
@@ -287,8 +312,10 @@ $('.pg').addEventListener('input', e => {
 });
 $('.pg').addEventListener('change', calc);
 
-/* ---------- Book a Demo (21 Dec 2026): the request is saved in the erppluss CRM as Lead + Opportunity for the owner,
-   only when the visitor taps Send Request; WhatsApp stays as the second way ---------- */
+/* ---------- Book a Demo (21 Dec 2026) and Request This Plan (22 Dec 2026, owner: a quotation request as Company - every
+   detail a ZATCA tax invoice needs, all required - or as Individual - name and mobile only) are saved in the erppluss CRM
+   as Lead + Opportunity; the enquiry form (#contact) as a Lead. Only when the visitor taps Send; WhatsApp stays as the
+   second way. erppluss checks the same rules. ---------- */
 const API = 'https://erppluss.com/api/method/erppluss_demo_request';
 const store = {get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }};
 /* campaign of an ad or e-mail link: ?src=<erppluss Campaign> or ?utm_campaign=<...>, kept 30 days in this browser */
@@ -298,13 +325,29 @@ const SRC = (() => {
   if (/^[a-z0-9_-]{1,20}$/.test(p)) { store.set('erpl_src', JSON.stringify({v: p, t: Date.now()})); return p; }
   try { const o = JSON.parse(store.get('erpl_src') || 'null'); return o && o.v && Date.now() - o.t < 30 * 864e5 ? o.v : ''; } catch (e) { return ''; }
 })();
-const dm = $('#demo'), DF = {name: '#dm-name', org: '#dm-org', city: '#dm-city', phone: '#dm-phone', email: '#dm-email'};
-let withPlan = false, dmBusy = false, dmSt = null;
+const dm = $('#demo'), DF = {name: '#dm-name', org: '#dm-org', city: '#dm-city', phone: '#dm-phone', email: '#dm-email',
+  vat: '#dm-vat', cr: '#dm-cr', bno: '#dm-bno', street: '#dm-street', district: '#dm-district', zip: '#dm-zip'};
+const ERRM = {phone: 'bad_phone', email: 'bad_email', vat: 'bad_vat', cr: 'bad_cr', bno: 'bad_bno', zip: 'bad_zip'};
+let withPlan = false, dmBusy = false, dmSt = null, dmCt = 'company';
 const me = () => { try { return JSON.parse(store.get('erpl_me') || '{}') || {}; } catch (e) { return {}; } };
+const meSet = o => { const m = me(); Object.assign(m, o); store.set('erpl_me', JSON.stringify(m)); };
 /* Arabic-Indic and Persian digits typed on a phone keyboard -> 0-9 */
 const ascii = v => String(v ?? '').replace(/[\u0660-\u0669]/g, c => c.charCodeAt(0) - 0x660).replace(/[\u06F0-\u06F9]/g, c => c.charCodeAt(0) - 0x6F0);
+const digs = v => ascii(v).replace(/\D/g, '');
+const emailOk = v => /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z0-9][a-z0-9-]*[a-z0-9]$/i.test(v);
 const dv = k => $(DF[k]).value.trim();
+/* the label shown for a field (org and e-mail have a second label for the company quotation) */
+const lab = i => { const s = [...i.closest('label').children].find(x => x.tagName === 'SPAN' && !x.hidden); return s ? s.textContent : ''; };
+const tx = k => lang === 'ar' ? (AR[k] ?? EN[k]) : EN[k];
 const nudge = a => { a.classList.remove('nudge'); void a.offsetWidth; a.classList.add('nudge'); };
+const post = async body => {
+  try {
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 20000);
+    const res = await fetch(API, {method: 'POST', body, credentials: 'omit', signal: ctl.signal});
+    clearTimeout(tm);
+    return res.ok ? (await res.json()).message : null;
+  } catch (err) { return null; }
+};
 const drawTypes = () => {
   const sel = $('#dm-type'), cur = sel.value;
   const nm = o => lang === 'ar' && o.ar ? o.ar : tc(o.en);
@@ -325,24 +368,85 @@ const dmPlan = () => {
   $('#dm-plan').hidden = !withPlan;
   if (withPlan && plan) $('#dm-pl').innerHTML = planRows(lang).map(([a, b]) => `<li><span>${esc(a)}</span><b>${esc(b)}</b></li>`).join('');
 };
+/* which fields the dialog shows: Book a Demo, or the quotation request as Company / Individual (in this order) */
+const mode = () => withPlan ? (dmCt === 'individual' ? 'ind' : 'co') : 'demo';
+const box = k => k === 'addr' ? $('#dm-addr') : $(DF[k] || {type: '#dm-type', novat: '#dm-novat'}[k]).closest('label');
+const ORDER = {demo: ['name', 'org', 'city', 'phone', 'email', 'type'],
+  co: ['org', 'vat', 'cr', 'novat', 'addr', 'bno', 'street', 'district', 'city', 'zip', 'name', 'phone', 'email', 'type'],
+  ind: ['name', 'phone', 'type']};
+const novatSync = () => { const n = $('#dm-novat').checked; $('#dm-vat').disabled = n; $('#dm-vatw').classList.toggle('off', n); if (n) $('#dm-vat').classList.remove('bad'); };
+const dmMode = () => {
+  const m = mode(), on = ORDER[m], co = m === 'co', g = $('#dm-g');
+  ORDER.co.forEach(k => { box(k).hidden = !on.includes(k); });
+  on.forEach(k => g.appendChild(box(k)));
+  box('org').classList.toggle('w', co);
+  box('type').classList.toggle('w', m === 'ind');
+  ['#dm-org', '#dm-email'].forEach(id => { const s = $(id).closest('label').querySelectorAll('span'); s[0].hidden = co; s[1].hidden = !co; });
+  $('#dm-btw').hidden = !withPlan;
+  $('#dm-zn').hidden = !co;
+  $$('#dm-bt [data-bt]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.bt === dmCt)));
+  $('#dm-h').textContent = withPlan ? w('rq_h') : tx('dm_h');
+  $('#dm-p').textContent = withPlan ? w('rq_p') : tx('dm_p');
+  novatSync();
+};
 const dmWa = () => {
-  const who = [['d_name', dv('name')], ['d_org', dv('org')], ['d_city', dv('city')]].filter(x => x[1]).map(([k, v]) => `${w(k)}: ${v}`);
+  const m = mode(), who = [], add = (k, v) => { if (v) who.push(`${w(k)}: ${v}`); };
+  if (m === 'demo') { add('d_name', dv('name')); add('d_org', dv('org')); add('d_city', dv('city')); }
+  else {
+    add('d_req', w(m === 'co' ? 'd_co' : 'd_in'));
+    if (m === 'co') {
+      add('d_coN', dv('org')); add('d_vat', $('#dm-novat').checked ? w('d_novat') : dv('vat')); add('d_cr', dv('cr'));
+      add('d_addr', ['bno', 'street', 'district', 'city', 'zip'].map(k => dv(k)).filter(Boolean).join(lang === 'ar' ? '، ' : ', '));
+    }
+    add('d_name', dv('name'));
+    if (m === 'co') add('d_email', dv('email'));
+  }
   const text = [withPlan ? planWa : w('wa_demo'), ...(who.length ? ['', ...who] : [])].join('\n');
   $('#dm-wa').href = `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 };
-const dmBody = () => new URLSearchParams({name: dv('name'), org: dv('org'), city: dv('city'), phone: ascii(dv('phone')), email: dv('email'),
-  btype: $('#dm-type').value, plan: withPlan && plan ? planText('en') : '', notes: $('#dm-notes').value.trim(), lang, src: SRC, website: $('#dm-web').value});
+const dmBody = () => {
+  const m = mode(), b = new URLSearchParams({kind: withPlan ? 'plan' : 'demo'});
+  const keys = m === 'demo' ? ['name', 'org', 'city', 'phone', 'email']
+    : m === 'co' ? ['name', 'phone', 'org', 'vat', 'cr', 'bno', 'street', 'district', 'city', 'zip', 'email'] : ['name', 'phone'];
+  keys.forEach(k => b.set(k, ERRM[k] && k !== 'email' ? ascii(dv(k)) : dv(k)));
+  if (withPlan) b.set('ctype', dmCt);
+  if (m === 'co' && $('#dm-novat').checked) { b.set('novat', '1'); b.set('vat', ''); }
+  b.set('btype', $('#dm-type').value); b.set('plan', withPlan && plan ? planText('en') : ''); b.set('notes', $('#dm-notes').value.trim());
+  b.set('lang', lang); b.set('src', SRC); b.set('website', $('#dm-web').value);
+  return b;
+};
+/* the first field that is missing or wrong, in the order of the form: [field, message] */
+const dmCheck = () => {
+  const m = mode(), n = digs(dv('phone')).length, short = k => dv(k).length < 2;
+  if (m === 'demo') {
+    for (const k of ['name', 'org', 'city']) if (short(k)) return [k, 'need'];
+    if (n < 9 || n > 15) return ['phone', 'bad_phone'];
+    return dv('email') && !emailOk(dv('email')) ? ['email', 'bad_email'] : null;
+  }
+  if (m === 'co') {
+    if (short('org')) return ['org', 'need'];
+    if (!$('#dm-novat').checked && !/^3\d{13}3$/.test(digs(dv('vat')))) return ['vat', 'bad_vat'];
+    if (digs(dv('cr')).length !== 10) return ['cr', 'bad_cr'];
+    if (digs(dv('bno')).length !== 4) return ['bno', 'bad_bno'];
+    for (const k of ['street', 'district', 'city']) if (short(k)) return [k, 'need'];
+    if (digs(dv('zip')).length !== 5) return ['zip', 'bad_zip'];
+  }
+  if (short('name')) return ['name', 'need'];
+  if (n < 9 || n > 15) return ['phone', 'bad_phone'];
+  if (m === 'co' && !dv('email')) return ['email', 'need'];
+  return m === 'co' && !emailOk(dv('email')) ? ['email', 'bad_email'] : null;
+};
 const dmSig = () => { const b = dmBody(); b.delete('lang'); return b.toString(); };
 const dmDraw = () => {
   const p = $('#dm-msg');
-  p.textContent = !dmSt ? '' : w(dmSt.k).replace('{f}', dmSt.f ? $(DF[dmSt.f]).previousElementSibling.textContent : '').replace('{ref}', dmSt.ref ? `\u2066${dmSt.ref}\u2069` : '');
+  p.textContent = !dmSt ? '' : w(dmSt.k).replace('{f}', dmSt.f ? lab($(DF[dmSt.f])) : '').replace('{ref}', dmSt.ref ? `\u2066${dmSt.ref}\u2069` : '');
   p.className = 'dm-msg' + (dmSt && dmSt.c ? ' ' + dmSt.c : '');
 };
 const dmSay = (k, o) => { dmSt = k ? {k, ...o} : null; dmDraw(); };
 const dmState = () => {
   const sent = store.get('erpl_sent') === dmSig(), off = dmBusy || sent, b = $('#dm-send');
   b.classList.toggle('dis', off); b.setAttribute('aria-disabled', off ? 'true' : 'false');
-  if (!sent && dmSt && (dmSt.k === 'sent_msg' || dmSt.k === 'already')) dmSay(null);
+  if (!sent && dmSt && ['sent_msg', 'sent_plan', 'already'].includes(dmSt.k)) dmSay(null);
   else if (sent && !dmSt) dmSay('already', {c: 'ok'});
 };
 const openDemo = withP => {
@@ -350,36 +454,48 @@ const openDemo = withP => {
   const m = me();
   Object.keys(DF).forEach(k => { const i = $(DF[k]); if (!i.value && m[k]) i.value = m[k]; });
   if (dmSt && dmSt.c === 'bad') { dmSay(null); $('#dm-wa').classList.remove('nudge'); }
-  dmPlan(); dmWa(); dmState();
+  dmPlan(); dmMode(); dmWa(); dmState();
   if (dm.showModal) dm.showModal(); else dm.setAttribute('open', '');
-  (dv('name') ? $('#dm-send') : $('#dm-name')).focus();
+  const empty = ORDER[mode()].find(k => DF[k] && !dv(k) && !$(DF[k]).disabled);
+  (withPlan && !dv('name') ? $(`#dm-bt [data-bt="${dmCt}"]`) : empty ? $(DF[empty]) : $('#dm-send')).focus();
 };
+const setCt = v => {
+  dmCt = v === 'individual' ? 'individual' : 'company';
+  meSet({ct: dmCt});
+  if (dmSt && dmSt.c === 'bad') dmSay(null);
+  dmMode(); dmWa(); dmState();
+};
+{
+  const m0 = me();
+  dmCt = m0.ct === 'individual' ? 'individual' : 'company';
+  $('#dm-novat').checked = !!m0.nv;
+}
+$('#dm-bt').addEventListener('click', e => { const b = e.target.closest('[data-bt]'); if (b) setCt(b.dataset.bt); });
+$('#dm-bt').addEventListener('keydown', e => {
+  if (!/^Arrow(Left|Right|Up|Down)$/.test(e.key)) return;
+  e.preventDefault(); setCt(dmCt === 'company' ? 'individual' : 'company'); $(`#dm-bt [data-bt="${dmCt}"]`).focus();
+});
 $('#dm-form').addEventListener('input', e => {
   const t = e.target, k = Object.keys(DF).find(x => DF[x] === '#' + t.id);
   t.classList.remove('bad');
-  if (k) { const m = me(); m[k] = t.value.slice(0, 140); store.set('erpl_me', JSON.stringify(m)); }
+  if (k) meSet({[k]: t.value.slice(0, 140)});
+  if (t.id === 'dm-novat') { meSet({nv: t.checked}); novatSync(); }
+  if (dmSt && dmSt.c === 'bad') dmSay(null);
   dmWa(); dmState();
 });
 $('#dm-form').addEventListener('submit', async e => {
   e.preventDefault();
   if (dmBusy || $('#dm-send').classList.contains('dis')) return;
   const bad = (k, m) => { const i = $(DF[k]); i.classList.add('bad'); i.focus(); dmSay(m, {f: k, c: 'bad'}); };
-  for (const k of ['name', 'org', 'city']) if (dv(k).length < 2) return bad(k, 'need');
-  const n = ascii(dv('phone')).replace(/\D/g, '').length;
-  if (n < 9 || n > 15) return bad('phone', 'bad_phone');
-  if (dv('email') && (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(dv('email')) || dv('email').endsWith('.'))) return bad('email', 'bad_email');
+  const c = dmCheck();
+  if (c) return bad(c[0], c[1]);
   const body = dmBody(), sig = dmSig();
   dmBusy = true; dmState(); dmSay('sending');
-  let r = null;
-  try {
-    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 20000);
-    const res = await fetch(API, {method: 'POST', body, credentials: 'omit', signal: ctl.signal});
-    clearTimeout(tm);
-    r = res.ok ? (await res.json()).message : null;
-  } catch (err) { r = null; }
+  const r = await post(body);
   dmBusy = false;
-  if (r && r.ok) { store.set('erpl_sent', sig); dmSay('sent_msg', {ref: r.ref, c: 'ok'}); }
-  else if (r && DF[r.err]) bad(r.err, r.err === 'phone' ? 'bad_phone' : r.err === 'email' ? 'bad_email' : 'need');
+  if (r && r.ok) { store.set('erpl_sent', sig); dmSay(withPlan ? 'sent_plan' : 'sent_msg', {ref: r.ref, c: 'ok'}); }
+  else if (r && DF[r.err] && !box(r.err).hidden) bad(r.err, ERRM[r.err] || 'need');
+  else if (r && r.err === 'ctype') dmSay('bad_type', {c: 'bad'});
   else { dmSay('fail', {c: 'bad'}); nudge($('#dm-wa')); }
   dmState();
 });
@@ -387,6 +503,61 @@ $('#dm-x').addEventListener('click', () => dm.close());
 dm.addEventListener('click', e => { if (e.target === dm) dm.close(); });
 $$('[data-wa]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openDemo(false); }));
 $('#req').addEventListener('click', () => openDemo(true));
+
+/* ---------- enquiry (22 Dec 2026): name, mobile, e-mail and the question are required -> a Lead in erppluss ---------- */
+const EF = {name: '#e-name', phone: '#e-phone', email: '#e-email', org: '#e-org', notes: '#e-msg'};
+let eBusy = false, eSt = null;
+const ev = k => $(EF[k]).value.trim();
+const eBody = () => new URLSearchParams({kind: 'enquiry', name: ev('name'), phone: ascii(ev('phone')), email: ev('email'), org: ev('org'),
+  notes: ev('notes'), lang, src: SRC, website: $('#e-web').value});
+const eSig = () => { const b = eBody(); b.delete('lang'); return b.toString(); };
+const eDraw = () => {
+  const p = $('#e-out');
+  p.textContent = !eSt ? '' : w(eSt.k).replace('{f}', eSt.f ? lab($(EF[eSt.f])) : '').replace('{ref}', eSt.ref ? `\u2066${eSt.ref}\u2069` : '');
+  p.className = 'dm-msg' + (eSt && eSt.c ? ' ' + eSt.c : '');
+};
+const eSay = (k, o) => { eSt = k ? {k, ...o} : null; eDraw(); };
+const eState = () => {
+  const sent = store.get('erpl_esent') === eSig(), off = eBusy || sent, b = $('#e-send');
+  b.classList.toggle('dis', off); b.setAttribute('aria-disabled', off ? 'true' : 'false');
+  if (!sent && eSt && (eSt.k === 'sent_enq' || eSt.k === 'e_already')) eSay(null);
+  else if (sent && !eSt) eSay('e_already', {c: 'ok'});
+};
+const eWa = () => {
+  const lines = [w('wa_enq')], add = (k, v) => { if (v) lines.push(`${w(k)}: ${v}`); };
+  add('d_name', ev('name')); add('d_org', ev('org')); add('e_q', ev('notes'));
+  $('#e-wa').href = `https://wa.me/${WA}?text=${encodeURIComponent(lines.join('\n'))}`;
+};
+{
+  const m0 = me();
+  Object.keys(EF).forEach(k => { if (k !== 'notes' && m0[k] && !ev(k)) $(EF[k]).value = m0[k]; });
+}
+$('#eq').addEventListener('input', e => {
+  const t = e.target, k = Object.keys(EF).find(x => EF[x] === '#' + t.id);
+  t.classList.remove('bad');
+  if (k && k !== 'notes') meSet({[k]: t.value.slice(0, 140)});
+  if (eSt && eSt.c === 'bad') eSay(null);
+  eWa(); eState();
+});
+$('#eq').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (eBusy || $('#e-send').classList.contains('dis')) return;
+  const bad = (k, m) => { const i = $(EF[k]); i.classList.add('bad'); i.focus(); eSay(m, {f: k, c: 'bad'}); };
+  const n = digs(ev('phone')).length;
+  if (ev('name').length < 2) return bad('name', 'need');
+  if (n < 9 || n > 15) return bad('phone', 'bad_phone');
+  if (!ev('email')) return bad('email', 'need');
+  if (!emailOk(ev('email'))) return bad('email', 'bad_email');
+  if (ev('notes').length < 2) return bad('notes', 'need');
+  const body = eBody(), sig = eSig();
+  eBusy = true; eState(); eSay('sending');
+  const r = await post(body);
+  eBusy = false;
+  if (r && r.ok) { store.set('erpl_esent', sig); eSay('sent_enq', {ref: r.ref, c: 'ok'}); }
+  else if (r && EF[r.err]) bad(r.err, ERRM[r.err] || 'need');
+  else { eSay('fail', {c: 'bad'}); nudge($('#e-wa')); }
+  eState();
+});
 
 /* ---------- language ---------- */
 function applyText(root) {
@@ -401,7 +572,8 @@ const setLang = l => {
   const demo = `https://wa.me/${WA}?text=${encodeURIComponent(w('wa_demo'))}`;
   $$('[data-wa]').forEach(a => { a.href = demo; });
   calc();
-  drawTypes(); dmPlan(); dmWa(); dmDraw();
+  $$('[data-ph]').forEach(e => { e.placeholder = w(e.dataset.ph); });
+  drawTypes(); dmPlan(); dmMode(); dmWa(); dmDraw(); eWa(); eDraw(); eState();
   tabInd();
   try { localStorage.setItem('erpl_lang', l); } catch (e) {}
 };

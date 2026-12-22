@@ -50,6 +50,7 @@
       <a href="#zatca" data-t="n_zatca">ZATCA</a>
       <a href="#pricing" data-t="n_pricing">Pricing</a>
       <a href="#faq" data-t="n_faq">Questions</a>
+      <a href="#contact" data-t="n_contact">Contact</a>
     </nav>
     <div class="acts">
       <button class="chip" id="lang" type="button"><svg aria-hidden="true"><use href="#i-globe"/></svg><span data-t="lang">العربية</span></button>
@@ -336,6 +337,30 @@
   </div>
 </section>
 
+<section class="band alt" id="contact" aria-labelledby="e-h">
+  <div class="wrap eg">
+    <div class="sh col rv">
+      <h2 id="e-h" data-t="e_h">Send Us Your Question</h2>
+      <p data-t="e_p">Tell us what you want to know. Leave your mobile and e-mail so our team can call you or reply by e-mail.</p>
+    </div>
+    <form class="eq" id="eq" novalidate>
+      <div class="dm-g">
+        <label for="e-name"><span data-t="f_name">Your Name</span><input id="e-name" type="text" autocomplete="name" maxlength="80"></label>
+        <label for="e-phone"><span data-t="f_phone">Mobile (WhatsApp)</span><input id="e-phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" dir="ltr"></label>
+        <label for="e-email"><span data-t="e_email">E-mail</span><input id="e-email" type="email" autocomplete="email" maxlength="140" dir="ltr"></label>
+        <label for="e-org"><span data-t="e_org">Business Name (Optional)</span><input id="e-org" type="text" autocomplete="organization" maxlength="140"></label>
+      </div>
+      <label for="e-msg"><span data-t="e_msg">Your Question</span><textarea id="e-msg" rows="4" maxlength="1500"></textarea></label>
+      <input class="hp" id="e-web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="dm-act">
+        <button class="btn gold" id="e-send" type="submit"><svg aria-hidden="true"><use href="#i-send"/></svg><span data-t="e_send">Send Enquiry</span></button>
+        <a class="btn wa" id="e-wa" href="https://wa.me/966510381069" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-t="e_wa">Ask on WhatsApp</span></a>
+      </div>
+      <p class="dm-msg" id="e-out" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
 <section class="cta">
   <div class="wrap">
     <div class="cbox">
@@ -361,7 +386,7 @@
       </div>
       <nav aria-label="Footer">
         <p class="fh" data-t="ft_prod">Product</p>
-        <a href="#features" data-t="n_features">Features</a><a href="#business" data-t="n_business">Businesses</a><a href="#zatca" data-t="n_zatca">ZATCA</a><a href="#pricing" data-t="n_pricing">Pricing</a><a href="#faq" data-t="n_faq">Questions</a>
+        <a href="#features" data-t="n_features">Features</a><a href="#business" data-t="n_business">Businesses</a><a href="#zatca" data-t="n_zatca">ZATCA</a><a href="#pricing" data-t="n_pricing">Pricing</a><a href="#faq" data-t="n_faq">Questions</a><a href="#contact" data-t="n_contact">Contact</a>
       </nav>
       <div class="fc">
         <p class="fh" data-t="ft_data">Your Data</p>
@@ -372,6 +397,7 @@
       <div class="fc">
         <p class="fh" data-t="ft_contact">Contact</p>
         <a data-wa href="https://wa.me/966510381069" data-t="demo">Book a Demo</a>
+        <a href="#contact" data-t="e_link">Send an Enquiry</a>
         <a href="https://wa.me/966510381069" target="_blank" rel="noopener" dir="ltr">+966 51 038 1069</a>
       </div>
     </div>
@@ -386,15 +412,27 @@
       <h2 id="dm-h" data-t="dm_h">Book a Demo</h2>
       <button class="dm-x" id="dm-x" type="button" aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
-    <p class="dm-sub" data-t="dm_p">Tell us about your business. We call you and set up a demo with your own items and prices.</p>
+    <p class="dm-sub" id="dm-p" data-t="dm_p">Tell us about your business. We call you and set up a demo with your own items and prices.</p>
     <div class="dm-plan" id="dm-plan" hidden><h3 data-t="dm_plan">Your Plan</h3><ul id="dm-pl"></ul></div>
-    <div class="dm-g">
+    <div class="dm-bt" id="dm-btw" hidden><span id="dm-btl" data-t="bt_l">Request As</span>
+      <div class="seg" id="dm-bt" role="radiogroup" aria-labelledby="dm-btl"><button type="button" role="radio" data-bt="company" aria-checked="true" data-t="bt_co">Company</button><button type="button" role="radio" data-bt="individual" aria-checked="false" data-t="bt_in">Individual</button></div>
+    </div>
+    <p class="zn" id="dm-zn" hidden data-t="zn">We require these details for ZATCA e-invoicing of companies: the name as in the CR, VAT number, CR number and national address.</p>
+    <div class="dm-g" id="dm-g">
       <label for="dm-name"><span data-t="f_name">Your Name</span><input id="dm-name" type="text" autocomplete="name" maxlength="80"></label>
-      <label for="dm-org"><span data-t="f_org">Business Name</span><input id="dm-org" type="text" autocomplete="organization" maxlength="140"></label>
+      <label for="dm-org"><span data-t="f_org">Business Name</span><span data-t="f_coN" hidden>Company Name (as in CR)</span><input id="dm-org" type="text" autocomplete="organization" maxlength="140"></label>
       <label for="dm-city"><span data-t="f_city">City</span><input id="dm-city" type="text" autocomplete="address-level2" maxlength="60"></label>
       <label for="dm-phone"><span data-t="f_phone">Mobile (WhatsApp)</span><input id="dm-phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" dir="ltr"></label>
-      <label for="dm-email"><span data-t="f_email">E-mail (Optional)</span><input id="dm-email" type="email" autocomplete="email" maxlength="140" dir="ltr"></label>
+      <label for="dm-email"><span data-t="f_email">E-mail (Optional)</span><span data-t="f_email2" hidden>E-mail</span><input id="dm-email" type="email" autocomplete="email" maxlength="140" dir="ltr"></label>
       <label for="dm-type"><span data-t="f_type">Kind of Business</span><select id="dm-type"></select></label>
+      <label for="dm-vat" id="dm-vatw" hidden><span data-t="f_vat">VAT Number</span><input id="dm-vat" type="text" inputmode="numeric" maxlength="20" dir="ltr" autocomplete="off" placeholder="15 digits" data-ph="ph_vat"></label>
+      <label for="dm-cr" hidden><span data-t="f_cr">CR Number</span><input id="dm-cr" type="text" inputmode="numeric" maxlength="14" dir="ltr" autocomplete="off" placeholder="10 digits" data-ph="ph_cr"></label>
+      <label class="ck w" for="dm-novat" hidden><input id="dm-novat" type="checkbox"><span data-t="f_novat">Not Registered for VAT</span></label>
+      <p class="sub2 w" id="dm-addr" hidden data-t="f_addr">National Address</p>
+      <label for="dm-bno" hidden><span data-t="f_bno">Building No.</span><input id="dm-bno" type="text" inputmode="numeric" maxlength="6" dir="ltr" autocomplete="off" placeholder="4 digits" data-ph="ph_bno"></label>
+      <label for="dm-street" hidden><span data-t="f_street">Street</span><input id="dm-street" type="text" autocomplete="address-line1" maxlength="140"></label>
+      <label for="dm-district" hidden><span data-t="f_district">District</span><input id="dm-district" type="text" maxlength="80"></label>
+      <label for="dm-zip" hidden><span data-t="f_zip">Postal Code</span><input id="dm-zip" type="text" inputmode="numeric" maxlength="7" dir="ltr" autocomplete="postal-code" placeholder="5 digits" data-ph="ph_zip"></label>
     </div>
     <label class="dm-n" for="dm-notes"><span data-t="f_notes">Notes (Optional)</span><textarea id="dm-notes" rows="2" maxlength="1500"></textarea></label>
     <input class="hp" id="dm-web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
